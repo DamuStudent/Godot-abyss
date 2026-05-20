@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bp10qjasjddjp"]
+
+[ext_resource type="Script" uid="uid://br2by2id0bnpl" path="res://scripts/pages/damageTest/DamageTest.gd" id="1_01ull"]
+[ext_resource type="PackedScene" uid="uid://cqgntba4jq6n0" path="res://scenes/enemies/enemy_test/enemy_test.tscn" id="2_rwf26"]
+
+[node name="DamageTestRoot" type="Node2D" unique_id=288052263]
+script = ExtResource("1_01ull")
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="." unique_id=1311917682]
+position = Vector2(923, 626)
+
+[node name="EnemyTest" parent="." unique_id=1835341086 instance=ExtResource("2_rwf26")]
+position = Vector2(1314, 495)
+
+[node name="Button" type="Button" parent="." unique_id=300834833]
+offset_left = 115.0
+offset_top = 62.0
+offset_right = 287.0
+offset_bottom = 93.0
+text = "点击"
+
+[node name="Button2" type="Button" parent="." unique_id=659302003]
+offset_left = 115.0
+offset_top = 115.0
+offset_right = 287.0
+offset_bottom = 146.0
+text = "切换武器"
+
+[connection signal="button_down" from="Button2" to="." method="_on_button_2_button_down"]

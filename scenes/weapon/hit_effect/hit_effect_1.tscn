@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://nhxni28d70yp"]
+
+[ext_resource type="Texture2D" uid="uid://by06p8cbl8b4y" path="res://assets/art/hit_effect/attack_effect_1.png" id="1_n118p"]
+[ext_resource type="Script" uid="uid://c4tnomlsl2wps" path="res://scripts/entities/hit_effect/hit_effect_1.gd" id="2_esn0p"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wm6xl"]
+atlas = ExtResource("1_n118p")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sv2k4"]
+atlas = ExtResource("1_n118p")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qtx47"]
+atlas = ExtResource("1_n118p")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cayes"]
+atlas = ExtResource("1_n118p")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ftfb6"]
+atlas = ExtResource("1_n118p")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r2c24"]
+atlas = ExtResource("1_n118p")
+region = Rect2(1280, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rq8ce"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wm6xl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sv2k4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qtx47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cayes")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ftfb6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r2c24")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="HitEffect1" type="AnimatedSprite2D" unique_id=288534821]
+sprite_frames = SubResource("SpriteFrames_rq8ce")
+autoplay = "default"
+frame = 5
+frame_progress = 1.0
+script = ExtResource("2_esn0p")
+
+[connection signal="animation_finished" from="." to="." method="_on_animation_finished"]

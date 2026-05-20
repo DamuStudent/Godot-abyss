@@ -1,0 +1,12 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# 导出文件（虽然现在还没有）
+/export/
+
+# 临时文件
+*.tmp
+
+# 数据库
+*.db

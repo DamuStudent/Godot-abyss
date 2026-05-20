@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://f1xoulwf5cqo"]
+
+[ext_resource type="Script" uid="uid://lk22whk2a0xb" path="res://scripts/entities/weapon/weapon.gd" id="1_bgfnb"]
+
+[node name="Weapon" type="Node2D" unique_id=1729980254]
+z_index = 1
+position = Vector2(-119, -378)
+scale = Vector2(8, 8)
+script = ExtResource("1_bgfnb")
+
+[node name="Weapon_Img" type="Sprite2D" parent="." unique_id=870076056]
+offset = Vector2(32, 32)
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=170324051]

@@ -1,0 +1,295 @@
+extends Node
+
+var database : SQLite
+
+
+func _ready() -> void:
+	database = SQLite.new()
+	database.path = "res://database/data.db"
+	if not database.open_db():
+		printerr("数据库无法打开！ ERROR")
+		return
+
+
+## 新建玩家武器表,
+func create_playerWeapons_table() -> void: 
+	print("创建玩家拥有武器表中...")
+	var table = {
+		# 武器 id
+		"weapon_id": {
+		"data_type": "INTEGER",  # SQLite 中整数类型通常用 INTEGER
+		"primary_key": true,
+		"not_null": true,
+		"auto_increment": true  # SQLite 中是 AUTOINCREMENT
+		},
+		# 武器 等级
+		"weapon_level": {
+			"data_type": "INTEGER",  
+			"not_null": true
+		},
+		# 武器 名字
+		"weapon_name": {
+			"data_type": "TEXT",
+			"not_null": true
+		},
+		# 武器 类型
+		"weapon_type": {
+			"data_type": "TEXT",
+			"not_null": true
+		},
+		# 武器 流派
+		"weapon_school": {
+			"data_type": "TEXT",  # 对于数组，SQLite 中通常存储为 JSON 字符串
+			"not_null": true  # 如果允许为空
+		},
+		# 武器 稀有度
+		"weapon_rarity":{
+			"data_type": "INTEGER",
+			"not_null": true	
+		},
+		# 武器 攻击动画
+		"weapon_animation": {
+			"data_type": "TEXT",
+			"not_null": true
+		},
+		# 武器 特殊效果
+		"weapon_special_effect": {
+			"data_type": "TEXT",
+			"not_null": false				# 武器可能有特殊效果
+		},
+		# 武器 特殊效果描述
+		"weapon_special_effect_text": {
+			"data_type": "TEXT",
+			"not_null": false
+		},
+		# 武器 伤害表达式   --   策略模式路径
+		"weapon_calculate_final_damage":{
+			"data_type": "TEXT",
+			"not_null": false
+		},
+		# 武器 伤害表达式描述
+		"weapon_calculate_final_damage_text":{
+			"data_type": "TEXT",
+			"not_null": false
+		},
+		# 武器 图片
+		"weapon_img": {
+			"data_type": "BLOB",
+			"not_null": false					# 开发阶段，不强制要求图片
+		},
+		# 武器 攻击速度
+		"weapon_attack_speed": {
+			"data_type": "REAL",  # SQLite 中浮点数用 REAL
+			"not_null": true
+		},
+		# 武器 基础伤害
+		"weapon_attack_power": {
+			"data_type": "REAL",  # SQLite 中浮点数用 REAL
+			"not_null": true
+		}
+	}
+	database.create_table("playerWeapons", table)
+	
+## 为玩家武器表插入数据
+func insert_playerWeapons_table(weapon_data:Dictionary) -> void:
+	if !weapon_data:
+		return
+		
+	 #伪造数据：
+	#var data = {
+		#"weapon_level": weapon_data.weapon_level,  # 武器等级（整数）
+		#"weapon_name": weapon_data.weapon_name,
+		#"weapon_type": weapon_data.weapon_type,
+		#"weapon_school": weapon_data.weapon_school,
+		#"weapon_rarity": weapon_data.weapon_rarity,
+		#"weapon_animation": weapon_data.weapon_animation,
+		#"weapon_special_effect": weapon_data.weapon_special_effect,
+		#"weapon_special_effect_text": weapon_data.weapon_special_effect_text,  # 特殊效果描述（文本）
+		#"weapon_calculate_final_damage": weapon_data.weapon_calculate_final_damage,  # 伤害表达式（文本，如 "attack_power * 1.5"）
+		#"weapon_calculate_final_damage_text": weapon_data.weapon_calculate_final_damage_text,  # 伤害表达式描述（文本）
+		#"weapon_img": null,  # 图片（BLOB，开发阶段设为 null）
+		#"weapon_attack_speed": 0.8,  # 攻击速度（REAL，浮点数）
+		#"weapon_attack_power": 25.5,  # 基础伤害（REAL，浮点数）
+		#}
+	#var success = database.insert_row("playerWeapons", data)
+	#print(success)
+	
+	var success = database.insert_row("playerWeapons", weapon_data)
+	print(success)
+
+## 根据 id 获取玩家武器表中武器数据
+func select_playerWeapons_table_byId(weapon_id:int) -> Array:
+	var sql:String
+	var bindings:Array
+	if weapon_id:
+		sql = "SELECT * FROM playerWeapons WHERE weapon_id = ? "
+		bindings = [weapon_id]
+		database.query_with_bindings(sql,bindings)
+		#print(database.query_result)
+	return database.query_result
+
+## 在武器表中查询稀有度小于 rarity 同时掉落场景为 canDrop 的武器
+# 普通：1  稀有：2  史诗：3  传说：4  神话：5  神话+：6
+# 必须包含rarity形参，canDrop可选，返回符合条件的所有武器数据数组
+func select_rarity_weapons_table(rarity:int,canDrop:String = "") -> Array:
+	# 查询参数直接写死，查询条件用参数化查询
+	var sql:String
+	var bindings:Array
+	if canDrop != "":
+		sql = "SELECT * FROM weapons WHERE weapon_rarity = ? 
+		 AND ( 
+			 ',' || weapon_drop_scenarios || ',' LIKE '%,' || ? || ',%'  
+			 OR ',' || weapon_drop_scenarios || ',' LIKE ? || ',%'
+			 OR ',' || weapon_drop_scenarios || ',' LIKE '%,' || ? 
+			 OR weapon_drop_scenarios = ?  
+		 )
+		"
+		bindings = [rarity,canDrop,canDrop,canDrop,canDrop]
+	else:
+		sql = "SELECT * FROM weapons WHERE weapon_rarity = ?"
+		bindings = [rarity]
+	var result = database.query_with_bindings(sql,bindings)
+	#print(database.query_result)
+	return database.query_result
+
+	## 从 UI 控件获取数据（注意字段名与数据库表匹配）
+	#var data = {
+		#"weapon_name": 武器名.text,  									# 对应表中的 weapon_name
+		#"weapon_type": 武器类型.text,	  								# 对应表中的 weapon_type
+		#"weapon_school": 武器流派.text,								# 对应表中的 weapon_school（JSON 格式，如 "["fire","ice"]"）
+		#"weapon_animation": 武器动画名.text,  						# 对应表中的 weapon_animation
+		#"weapon_minimum_rarity":武器最低稀有度.text,
+		#"weapon_drop_scenarios":武器可掉落场景.text,
+		#"weapon_special_effect": 武器特殊效果.text, 	 				# 对应表中的 weapon_special_effect
+		#"weapon_special_effect_text": 武器特殊效果描述.text,			# 对应表中的 weapon_special_effect_text
+		#"weapon_attack_speed": float(武器攻击速度.text),				# 对应表中的 weapon_attack_speed（REAL 类型）
+		#"weapon_calculate_final_damage": 武器伤害表达式.text,			# 对应表中的 weapon_calculate_final_damage
+		#"weapon_calculate_final_damage_text": 武器伤害表达式描述.text,	# 对应表中的 weapon_calculate_final_damage_text
+	#}
+#
+	## 调用数据库插入方法（ database 是 SQLite 实例）
+	#var success = database.insert_row("weapons", data)
+	#if success:
+		#print("武器数据插入成功！")
+	#else:
+		#print("错误：武器数据插入失败！")
+#
+#
+	## 搜索数据
+#func _on_select_data_button_down() -> void:
+	## 查询参数直接写死，查询条件用参数化查询
+	#var sql = "SELECT weapon_id,
+		#weapon_name,
+		#weapon_type,
+		#weapon_school,
+		#weapon_animation,
+		#weapon_minimum_rarity,
+		#weapon_drop_scenarios,
+		#weapon_special_effect,
+		#weapon_special_effect_text,
+		#weapon_calculate_final_damage,
+		#weapon_calculate_final_damage_text,
+		#weapon_attack_speed FROM weapons WHERE weapon_name = ?"
+	#var bindings:Array = [武器名.text]
+	#var result = database.query_with_bindings(sql,bindings)
+	#if result:
+		#print(database.query_result)
+	#else:
+		#print("未搜索到武器名为%s的匹配结果" % 武器名.text)
+#
+	## print(database.select_rows("weapons","weapon_name = '"+武器名.text+"'",["weapon_id","weapon_name","weapon_type","weapon_school","weapon_animation","weapon_special_effect","weapon_special_effect_text","weapon_calculate_final_damage","weapon_calculate_final_damage_text","weapon_attack_speed"]))
+#
+#
+## 修改数据
+#func _on_update_data_button_down() -> void:
+	  ## 1. 检查武器ID是否为空（必填）
+	#if 武器id.text.is_empty():
+		#print("错误：武器ID不能为空！")
+		#return
+	#
+	## 2. 构建更新字段和参数（仅非空字段）
+	#var update_fields: Array = []  # 存储需要更新的字段名（如 "weapon_name = ?"）
+	#var bindings: Array = []       # 存储对应的参数值
+	#
+	## 辅助函数：安全添加字段（避免重复添加武器ID到 bindings）
+	#var add_field = func(field_name: String, value):
+		#update_fields.append(field_name + " = ?")
+		#bindings.append(value)
+#
+	## 遍历所有可更新字段（跳过武器ID，因为它用于 WHERE 条件）
+	#if not 武器名.text.is_empty():
+		#add_field.call("weapon_name", 武器名.text)
+	#if not 武器类型.text.is_empty():
+		#add_field.call("weapon_type", 武器类型.text)
+	#if not 武器流派.text.is_empty():
+		#add_field.call("weapon_school", 武器流派.text)
+	#if not 武器动画名.text.is_empty():
+		#add_field.call("weapon_animation", 武器动画名.text)
+	#if not 武器特殊效果.text.is_empty():
+		#add_field.call("weapon_special_effect", 武器特殊效果.text)
+	#if not 武器特殊效果描述.text.is_empty():
+		#add_field.call("weapon_special_effect_text", 武器特殊效果描述.text)
+	#if not 武器攻击速度.text.is_empty():
+		#add_field.call("weapon_attack_speed", float(武器攻击速度.text))  # REAL 类型
+	#if not 武器伤害表达式.text.is_empty():
+		#add_field.call("weapon_calculate_final_damage", 武器伤害表达式.text)
+	#if not 武器伤害表达式描述.text.is_empty():
+		#add_field.call("weapon_calculate_final_damage_text", 武器伤害表达式描述.text)
+	#
+	## 3. 如果没有字段需要更新，直接返回
+	#if update_fields.is_empty():
+		#print("提示：没有需要更新的字段！")
+		#return
+	#
+	## 4. 构建最终 SQL 语句
+	#var weapon_id = int(武器id.text)  # 武器ID应为整数
+	#var sql = "UPDATE weapons SET %s WHERE weapon_id = ?" % ", ".join(update_fields)
+	#bindings.append(weapon_id)  # 将武器ID添加到参数末尾（用于 WHERE 条件）
+	#
+	## 5. 执行更新
+	#var result = database.query_with_bindings(sql, bindings)  # 或使用 database.execute(sql, bindings)
+	#if result:  # 根据插件实际返回值调整判断（部分插件返回受影响行数）
+		#print(database.query_result)  
+		## 如果是自定义插件，可能需要用 database.execute_write() 或检查返回值类型
+		## 示例（如果插件返回受影响行数）: 
+		##   if result > 0: print("更新成功！")
+	#else:
+		#print("错误：武器数据更新失败！请检查武器ID是否存在。")
+	#
+## 删除数据
+#func _on_delete_data_button_down() -> void:
+	#var sql = "DELETE FROM weapons WHERE weapon_id = ?"
+	#var bindings:Array = [武器id.text]
+	#var a = database.query_with_bindings(sql,bindings)
+	#print(database.query_result)
+#
+## 自定义搜索数据
+#func _on_custon_select_button_down() -> void:
+	#database.query("
+	#select weapons.id,weapons.name from weapons
+	#join playerInfo on playerInfo.id = weapons.playerInfoid
+	#where damage > ?
+	#")
+	##print(database.query_result)
+	#pass
+	##for i in database.query_result:
+		##print(i)
+#
+## 根据 图片名 上传图片到 武器名
+#func _on_store_image_button_down() -> void:
+	#var imageUrl = "res://assets/art/weapon/%s.png" % 图片名.text
+	#if !ResourceLoader.exists(imageUrl):
+		#print("没有%s.png！" % 图片名.text)
+		#return
+	#var image := load(imageUrl)
+	#texture_rect.texture = image
+	#var pba = image.get_image().save_png_to_buffer()
+	#database.update_rows("weapons","weapon_name = '" + 武器名.text + "'",{"weapon_img" : pba})
+#
+#func _on_load_image_button_down() -> void:
+	#database.select_rows("weapons","weapon_name = '生锈的菜刀'",["*"])
+	#for i in database.query_result:
+		#var image = Image.new()
+		#image.load_png_from_buffer(i.weapon_img)
+		#var texture = ImageTexture.create_from_image(image)
+		#texture_rect.texture = texture

@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://caa7xrid28egp"]
+
+[ext_resource type="Script" uid="uid://c4g5h0gvd8fan" path="res://database/sql_conrol.gd" id="1_ydos4"]
+
+[node name="Control" type="Control" unique_id=56733141]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1418.0
+offset_bottom = 855.0
+script = ExtResource("1_ydos4")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=882595264]
+
+[node name="Label13" type="Label" parent="Node2D" unique_id=1238497669]
+offset_left = 730.0
+offset_top = 454.0
+offset_right = 843.0
+offset_bottom = 477.0
+text = "图片预览"
+
+[node name="ColorRect" type="ColorRect" parent="Node2D" unique_id=881063791]
+modulate = Color(0.7019608, 1, 1, 0.16078432)
+offset_left = 805.0
+offset_top = 451.0
+offset_right = 983.0
+offset_bottom = 622.0
+
+[node name="TextureRect" type="TextureRect" parent="Node2D" unique_id=1235712277]
+offset_left = 804.0
+offset_top = 449.0
+offset_right = 984.0343
+offset_bottom = 627.0
+
+[node name="Label" type="Label" parent="Node2D" unique_id=332437637]
+offset_left = 260.0
+offset_top = 134.0
+offset_right = 373.0
+offset_bottom = 157.0
+text = "武器名 !!!"
+
+[node name="武器名" type="TextEdit" parent="Node2D" unique_id=1996815661]
+offset_left = 530.0
+offset_top = 127.0
+offset_right = 676.0
+offset_bottom = 162.0
+
+[node name="Label2" type="Label" parent="Node2D" unique_id=1592831864]
+offset_left = 260.0
+offset_top = 186.0
+offset_right = 363.0
+offset_bottom = 209.0
+text = "武器类型 !!!"
+
+[node name="武器类型" type="TextEdit" parent="Node2D" unique_id=1293218017]
+offset_left = 530.0
+offset_top = 179.0
+offset_right = 676.0
+offset_bottom = 214.0
+
+[node name="Label3" type="Label" parent="Node2D" unique_id=491234022]
+offset_left = 260.0
+offset_top = 469.0
+offset_right = 379.0
+offset_bottom = 492.0
+text = "武器流派"
+
+[node name="武器流派" type="TextEdit" parent="Node2D" unique_id=1631658833]
+offset_left = 530.0
+offset_top = 462.0
+offset_right = 676.0
+offset_bottom = 497.0
+
+[node name="Label4" type="Label" parent="Node2D" unique_id=33476416]
+offset_left = 260.0
+offset_top = 411.0
+offset_right = 408.0
+offset_bottom = 434.0
+text = "武器动画"
+
+[node name="武器动画名" type="TextEdit" parent="Node2D" unique_id=88427341]
+offset_left = 530.0
+offset_top = 404.0
+offset_right = 676.0
+offset_bottom = 439.0
+
+[node name="Label5" type="Label" parent="Node2D" unique_id=1177367875]
+offset_left = 260.0
+offset_top = 657.0
+offset_right = 433.0
+offset_bottom = 680.0
+text = "武器特殊效果表达式"
+
+[node name="武器特殊效果" type="TextEdit" parent="Node2D" unique_id=2083465235]
+offset_left = 530.0
+offset_top = 650.0
+offset_right = 676.0
+offset_bottom = 685.0
+
+[node name="Label6" type="Label" parent="Node2D" unique_id=694445296]
+offset_left = 260.0
+offset_top = 527.0
+offset_right = 470.0
+offset_bottom = 550.0
+text = "武器特殊效果描述"
+
+[node name="武器特殊效果描述" type="TextEdit" parent="Node2D" unique_id=1403735023]
+offset_left = 530.0
+offset_top = 520.0
+offset_right = 676.0
+offset_bottom = 633.0
+wrap_mode = 1
+autowrap_mode = 1
+
+[node name="Label7" type="Label" parent="Node2D" unique_id=955645440]
+offset_left = 260.0
+offset_top = 241.0
+offset_right = 430.0
+offset_bottom = 264.0
+text = "武器攻击速度 !!!"
+
+[node name="武器攻击速度" type="TextEdit" parent="Node2D" unique_id=1322004063]
+offset_left = 530.0
+offset_top = 234.0
+offset_right = 676.0
+offset_bottom = 269.0
+
+[node name="Label8" type="Label" parent="Node2D" unique_id=1773995174]
+offset_left = 729.0
+offset_top = 265.0
+offset_right = 902.0
+offset_bottom = 288.0
+text = "武器最终伤害表达式"
+
+[node name="武器伤害表达式" type="TextEdit" parent="Node2D" unique_id=1142849094]
+offset_left = 1047.0
+offset_top = 258.0
+offset_right = 1193.0
+offset_bottom = 293.0
+
+[node name="Label9" type="Label" parent="Node2D" unique_id=1423072101]
+offset_left = 729.0
+offset_top = 135.0
+offset_right = 939.0
+offset_bottom = 158.0
+text = "武器最终伤害表达式描述"
+
+[node name="武器伤害表达式描述" type="TextEdit" parent="Node2D" unique_id=906896097]
+offset_left = 1047.0
+offset_top = 128.0
+offset_right = 1193.0
+offset_bottom = 241.0
+wrap_mode = 1
+autowrap_mode = 1
+
+[node name="Label10" type="Label" parent="Node2D" unique_id=2095461452]
+offset_left = 729.0
+offset_top = 321.0
+offset_right = 902.0
+offset_bottom = 344.0
+text = "图片名"
+
+[node name="Label12" type="Label" parent="Node2D" unique_id=1352261848]
+offset_left = 731.0
+offset_top = 351.0
+offset_right = 1028.0
+offset_bottom = 417.0
+text = "imageUrl = \"res://assets/art/weapon/%s.png\" % 图片名.text"
+autowrap_mode = 1
+
+[node name="图片名" type="TextEdit" parent="Node2D" unique_id=897285197]
+offset_left = 1047.0
+offset_top = 314.0
+offset_right = 1193.0
+offset_bottom = 349.0
+
+[node name="Label11" type="Label" parent="Node2D" unique_id=1575637076]
+offset_left = 260.0
+offset_top = 88.0
+offset_right = 373.0
+offset_bottom = 111.0
+text = "武器id （不支持插入和搜索）"
+
+[node name="武器id" type="TextEdit" parent="Node2D" unique_id=968029657]
+offset_left = 530.0
+offset_top = 81.0
+offset_right = 676.0
+offset_bottom = 116.0
+
+[node name="Label14" type="Label" parent="Node2D" unique_id=1311495582]
+offset_left = 260.0
+offset_top = 356.0
+offset_right = 379.0
+offset_bottom = 379.0
+text = "武器最低稀有度"
+
+[node name="武器最低稀有度" type="TextEdit" parent="Node2D" unique_id=14529669]
+offset_left = 530.0
+offset_top = 349.0
+offset_right = 676.0
+offset_bottom = 384.0
+
+[node name="Label15" type="Label" parent="Node2D" unique_id=1904881643]
+offset_left = 260.0
+offset_top = 298.0
+offset_right = 436.0
+offset_bottom = 321.0
+text = "武器可掉落场景（数组）"
+
+[node name="武器可掉落场景" type="TextEdit" parent="Node2D" unique_id=1481619730]
+offset_left = 530.0
+offset_top = 291.0
+offset_right = 676.0
+offset_bottom = 326.0
+
+[node name="CreateTable" type="Button" parent="." unique_id=94549552]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 110.0
+offset_right = 150.0
+offset_bottom = 153.0
+text = "创建表"
+
+[node name="InsertData" type="Button" parent="." unique_id=263971098]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 179.0
+offset_right = 150.0
+offset_bottom = 222.0
+text = "插入"
+
+[node name="SelectData" type="Button" parent="." unique_id=345647314]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 243.0
+offset_right = 150.0
+offset_bottom = 286.0
+text = "搜索(武器名)"
+
+[node name="UpdateData" type="Button" parent="." unique_id=1590272392]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 320.0
+offset_right = 150.0
+offset_bottom = 363.0
+text = "更新(id)"
+
+[node name="DeleteData" type="Button" parent="." unique_id=1099652888]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 388.0
+offset_right = 150.0
+offset_bottom = 431.0
+text = "删除(id)"
+
+[node name="CustonSelect" type="Button" parent="." unique_id=1261630554]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 458.0
+offset_right = 150.0
+offset_bottom = 501.0
+text = "自定义搜索"
+
+[node name="StoreImage" type="Button" parent="." unique_id=1090419972]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 522.0
+offset_right = 150.0
+offset_bottom = 565.0
+text = "上传图片"
+
+[node name="LoadImage" type="Button" parent="." unique_id=308997585]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 588.0
+offset_right = 150.0
+offset_bottom = 631.0
+text = "加载图片"
+
+[node name="Label" type="Label" parent="." unique_id=297158036]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 47.0
+offset_right = 141.0
+offset_bottom = 92.0
+text = "武器表"
+uppercase = true
+
+[connection signal="button_down" from="CreateTable" to="." method="_on_create_table_button_down"]
+[connection signal="button_down" from="InsertData" to="." method="_on_insert_data_button_down"]
+[connection signal="button_down" from="SelectData" to="." method="_on_select_data_button_down"]
+[connection signal="button_down" from="UpdateData" to="." method="_on_update_data_button_down"]
+[connection signal="button_down" from="DeleteData" to="." method="_on_delete_data_button_down"]
+[connection signal="button_down" from="CustonSelect" to="." method="_on_custon_select_button_down"]
+[connection signal="button_down" from="StoreImage" to="." method="_on_store_image_button_down"]
+[connection signal="button_down" from="LoadImage" to="." method="_on_load_image_button_down"]

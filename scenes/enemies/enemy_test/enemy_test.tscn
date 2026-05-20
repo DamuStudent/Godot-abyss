@@ -1,0 +1,199 @@
+[gd_scene format=3 uid="uid://cqgntba4jq6n0"]
+
+[ext_resource type="Texture2D" uid="uid://cra701uiueb1" path="res://assets/art/enemies/假人靶子.png" id="1_j4bm8"]
+[ext_resource type="Script" uid="uid://g7llx4aymhxe" path="res://scripts/entities/enemies/enemy_test.gd" id="1_u6ljl"]
+[ext_resource type="Script" uid="uid://o54ckwdu3lqe" path="res://scripts/ui/floating_damage_text.gd" id="2_ulsmm"]
+[ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="3_8qhbt"]
+
+[sub_resource type="PackedScene" id="PackedScene_ehbsi"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("FloatingDamageText", "script", "Node2D", "Label", "anchors_preset", "anchor_left", "anchor_top", "anchor_right", "anchor_bottom", "offset_left", "offset_top", "offset_right", "offset_bottom", "grow_horizontal", "grow_vertical", "theme_override_fonts/font", "text", "horizontal_alignment", "vertical_alignment"),
+"node_count": 2,
+"node_ids": PackedInt32Array(2118376492, 748763955),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0, 0, 0, 3, 3, -1, 15, 4, 1, 5, 2, 6, 2, 7, 2, 8, 2, 9, 3, 10, 4, 11, 5, 12, 6, 13, 7, 14, 7, 15, 8, 16, 9, 17, 10, 18, 10, 0),
+"variants": [ExtResource("2_ulsmm"), 8, 0.5, -20.0, -11.5, 20.0, 11.5, 2, ExtResource("3_8qhbt"), "99.9", 1],
+"version": 3
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_j4bm8"]
+radius = 53.0
+height = 146.0
+
+[sub_resource type="Animation" id="Animation_rojqu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyTestImg:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EnemyTestImg:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EnemyTestImg:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EnemyTestImg:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ulsmm"]
+resource_name = "idle"
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyTestImg:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EnemyTestImg:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8qhbt"]
+resource_name = "take_damage"
+length = 0.35
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyTestImg:vframes")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("EnemyTestImg:hframes")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [3]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("EnemyTestImg:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.3, 0.35),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 1, 1, 2]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("EnemyTestImg:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.35),
+"transitions": PackedFloat32Array(0.5, 2, 0.5),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.6, 0.6), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ehbsi"]
+_data = {
+&"RESET": SubResource("Animation_rojqu"),
+&"idle": SubResource("Animation_ulsmm"),
+&"take_damage": SubResource("Animation_8qhbt")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_u6ljl"]
+radius = 52.0
+height = 146.0
+
+[node name="EnemyTest" type="CharacterBody2D" unique_id=1835341086]
+scale = Vector2(2, 2)
+collision_mask = 0
+script = ExtResource("1_u6ljl")
+floating_text_scene = SubResource("PackedScene_ehbsi")
+
+[node name="EnemyTestImg" type="Sprite2D" parent="." unique_id=353896570]
+texture = ExtResource("1_j4bm8")
+hframes = 3
+region_enabled = true
+region_rect = Rect2(0, 0, 384, 128)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=918041280]
+visible = false
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_j4bm8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2131555031]
+libraries/ = SubResource("AnimationLibrary_ehbsi")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=721186760]
+collision_layer = 4
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=1253639839]
+position = Vector2(0, -10)
+shape = SubResource("CapsuleShape2D_u6ljl")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
