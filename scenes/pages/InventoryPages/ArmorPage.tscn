@@ -1,0 +1,219 @@
+[gd_scene format=3 uid="uid://bw65xrsa0cqrq"]
+
+[ext_resource type="PackedScene" uid="uid://bmjpqo53hcuxl" path="res://scenes/pages/InventoryPages/Slot.tscn" id="2_5vsti"]
+[ext_resource type="Texture2D" uid="uid://ie3eqklxrjv5" path="res://assets/art/pages/inventory/right_panel_001.png" id="3_u48se"]
+[ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="4_wk0qx"]
+
+[node name="ArmorPage" type="Control" unique_id=987506859]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 980.0
+
+[node name="Content" type="HBoxContainer" parent="." unique_id=1286543035]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -832.0
+offset_top = -387.5
+offset_right = 832.0
+offset_bottom = 387.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 48
+
+[node name="LeftPanel" type="VBoxContainer" parent="Content" unique_id=382734970]
+custom_minimum_size = Vector2(540, 700)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/LeftPanel" unique_id=754335047]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 10
+
+[node name="ItemGrid" type="GridContainer" parent="Content/LeftPanel/MarginContainer" unique_id=1291644254]
+custom_minimum_size = Vector2(500, 660)
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="Slot" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=496332781 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot2" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1615078832 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot3" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1337314782 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot4" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=329048210 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot5" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1496963347 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot6" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=2033390966 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot7" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1786991969 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot8" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1074242632 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot9" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=818344768 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot10" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=163609612 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot11" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=104595612 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="Slot12" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1557532455 instance=ExtResource("2_5vsti")]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/LeftPanel" unique_id=706410082]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="PrevButton" type="Button" parent="Content/LeftPanel/HBoxContainer" unique_id=860346902]
+layout_mode = 2
+text = "<"
+
+[node name="PageLabel" type="Label" parent="Content/LeftPanel/HBoxContainer" unique_id=1834362608]
+layout_mode = 2
+text = "第1页 / 共 x 页"
+
+[node name="NextButton" type="Button" parent="Content/LeftPanel/HBoxContainer" unique_id=68279604]
+layout_mode = 2
+text = ">"
+
+[node name="CenterPanel" type="SubViewportContainer" parent="Content" unique_id=1100734604]
+layout_mode = 2
+
+[node name="SubViewport" type="SubViewport" parent="Content/CenterPanel" unique_id=2009361120]
+transparent_bg = true
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(500, 700)
+size_2d_override_stretch = true
+render_target_update_mode = 4
+
+[node name="PreviewWorld" type="Node2D" parent="Content/CenterPanel/SubViewport" unique_id=2101692961]
+
+[node name="SpawnPoint" type="Marker2D" parent="Content/CenterPanel/SubViewport/PreviewWorld" unique_id=1043184168]
+position = Vector2(250, 502.5)
+
+[node name="RightPanel" type="MarginContainer" parent="Content" unique_id=2003148895]
+custom_minimum_size = Vector2(500, 700)
+layout_mode = 2
+theme_override_constants/margin_top = 13
+theme_override_constants/margin_bottom = 27
+
+[node name="ColorRect" type="TextureRect" parent="Content/RightPanel" unique_id=1260697051]
+layout_mode = 2
+texture = ExtResource("3_u48se")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Content/RightPanel" unique_id=1383215025]
+custom_minimum_size = Vector2(450, 700)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RightContent" type="VBoxContainer" parent="Content/RightPanel/ScrollContainer" unique_id=949840538]
+custom_minimum_size = Vector2(450, 700)
+layout_mode = 2
+
+[node name="ArmorName" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=658927022]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("4_wk0qx")
+theme_override_font_sizes/font_size = 48
+text = "NULL"
+horizontal_alignment = 1
+
+[node name="ArmorRarity" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=20645828]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "（NULL）"
+
+[node name="ArmorImage" type="TextureRect" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=304040534]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="ArmorType" type="HBoxContainer" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=1698025249]
+layout_mode = 2
+
+[node name="ArmorType" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/ArmorType" unique_id=1367455840]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "武器类型："
+
+[node name="ArmorTypeValue" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/ArmorType" unique_id=1068031726]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NULL"
+
+[node name="ArmorDescription" type="HBoxContainer" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=1684422731]
+layout_mode = 2
+
+[node name="ArmorDescription" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/ArmorDescription" unique_id=1628899490]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "武器描述："
+
+[node name="ArmorDescriptionValue" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/ArmorDescription" unique_id=725550310]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "null"
+autowrap_mode = 3
+
+[node name="ArmorAttackSpeed" type="HBoxContainer" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=1925753800]
+layout_mode = 2
+
+[node name="ArmorAttackSpeed" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/ArmorAttackSpeed" unique_id=313379831]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "武器攻击速度："
+
+[node name="ArmorAttackSpeedValue" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/ArmorAttackSpeed" unique_id=1237236681]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NULL 次/秒"
+autowrap_mode = 3
+
+[node name="WeaponAttackPower" type="HBoxContainer" parent="Content/RightPanel/ScrollContainer/RightContent" unique_id=197232997]
+layout_mode = 2
+
+[node name="WeaponAttackPower" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/WeaponAttackPower" unique_id=502362359]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "武器基础伤害："
+
+[node name="WeaponAttackPowerValue" type="Label" parent="Content/RightPanel/ScrollContainer/RightContent/WeaponAttackPower" unique_id=1376103150]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "NULL 次/秒"
+autowrap_mode = 3

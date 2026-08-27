@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChestResource" format=3 uid="uid://cninl28i3gsjc"]
+
+[ext_resource type="Texture2D" uid="uid://d0p8qrky03i3o" path="res://assets/art/armors/chest/chest_001/body.png" id="1_00y85"]
+[ext_resource type="Script" uid="uid://jhuru2p402cf" path="res://scripts/resources/chest_resource.gd" id="1_rb5ik"]
+[ext_resource type="Texture2D" uid="uid://bjcoskrrscjnw" path="res://assets/art/armors/chest/chest_001/left_arm_1.png" id="2_rxvm2"]
+[ext_resource type="Texture2D" uid="uid://b7ulwngwdj0pe" path="res://assets/art/armors/chest/chest_001/left_arm_2.png" id="3_yu0ve"]
+[ext_resource type="Texture2D" uid="uid://ds3v25c1nt3mp" path="res://assets/art/armors/chest/chest_001/right_arm_1.png" id="4_w532f"]
+[ext_resource type="Texture2D" uid="uid://byiopexap5otv" path="res://assets/art/armors/chest/chest_001/right_arm_2.png" id="5_bcstj"]
+
+[resource]
+script = ExtResource("1_rb5ik")
+equip_texture_body = ExtResource("1_00y85")
+equip_texture_left_arm_1 = ExtResource("2_rxvm2")
+equip_texture_left_arm_2 = ExtResource("3_yu0ve")
+equip_texture_right_arm_1 = ExtResource("4_w532f")
+equip_texture_right_arm_2 = ExtResource("5_bcstj")
+should_hide = true
+metadata/_custom_type_script = "uid://jhuru2p402cf"

@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="HelmetResource" format=3 uid="uid://cxl57bgo42c67"]
+
+[ext_resource type="Script" uid="uid://dsk8pr44y66bs" path="res://scripts/resources/helmet_resource.gd" id="1_kvm2t"]
+
+[resource]
+script = ExtResource("1_kvm2t")
+metadata/_custom_type_script = "uid://dsk8pr44y66bs"

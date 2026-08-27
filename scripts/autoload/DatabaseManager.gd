@@ -11,6 +11,11 @@ func _ready() -> void:
 		return
 
 
+
+## 数据库测试
+func test() ->void:
+	print(database.get_method_list())
+
 ## 新建玩家武器表,
 func create_playerWeapons_table() -> void: 
 	print("创建玩家拥有武器表中...")
@@ -89,12 +94,18 @@ func create_playerWeapons_table() -> void:
 		}
 	}
 	database.create_table("playerWeapons", table)
-	
+
+
+## =========================
+## 武器
+## =========================
+
 ## 为玩家武器表插入数据
 func insert_playerWeapons_table(weapon_data:Dictionary) -> void:
 	if !weapon_data:
 		return
 		
+	#print("DatabaseManager:获取的武器数据\n",weapon_data)
 	 #伪造数据：
 	#var data = {
 		#"weapon_level": weapon_data.weapon_level,  # 武器等级（整数）
@@ -113,9 +124,48 @@ func insert_playerWeapons_table(weapon_data:Dictionary) -> void:
 		#}
 	#var success = database.insert_row("playerWeapons", data)
 	#print(success)
-	
 	var success = database.insert_row("playerWeapons", weapon_data)
-	print(success)
+	if success:
+		print("DatabaseManager:为玩家武器表插入数据成功")
+	else:
+		print(database.error_message)
+	#print("DatabaseManager:为玩家武器表插入数据",success)
+
+## 获取所有玩家武器表中的数据
+func select_playerWeapons_all() -> Array:
+	var sql:String
+	sql = "SELECT * FROM playerWeapons"
+	database.query(sql)
+	#print(database.query_result)
+	return database.query_result
+
+## 分页获取玩家武器
+func select_playerWeapons_page(page:int,page_size:int = 12) -> Array:
+	var offset:int = (page - 1) * page_size
+
+	var sql:String = """
+	SELECT *
+	FROM playerWeapons
+	ORDER BY weapon_id DESC
+	LIMIT ? OFFSET ?
+	"""
+
+	database.query_with_bindings(sql,[page_size,offset])
+	return database.query_result
+
+## 获取玩家武器总数
+func get_playerWeapons_count() -> int:
+	var sql:String = """
+	SELECT COUNT(*) AS total
+	FROM playerWeapons
+	"""
+
+	database.query(sql)
+
+	if database.query_result.is_empty():
+		return 0
+
+	return database.query_result[0]["total"]
 
 ## 根据 id 获取玩家武器表中武器数据
 func select_playerWeapons_table_byId(weapon_id:int) -> Array:
@@ -128,10 +178,10 @@ func select_playerWeapons_table_byId(weapon_id:int) -> Array:
 		#print(database.query_result)
 	return database.query_result
 
-## 在武器表中查询稀有度小于 rarity 同时掉落场景为 canDrop 的武器
+## 在武器表中查询稀有度为 rarity 同时掉落场景为 canDrop 的武器
 # 普通：1  稀有：2  史诗：3  传说：4  神话：5  神话+：6
 # 必须包含rarity形参，canDrop可选，返回符合条件的所有武器数据数组
-func select_rarity_weapons_table(rarity:int,canDrop:String = "") -> Array:
+func select_weapons_table(rarity:int,canDrop:String = "") -> Array:
 	# 查询参数直接写死，查询条件用参数化查询
 	var sql:String
 	var bindings:Array
@@ -151,6 +201,51 @@ func select_rarity_weapons_table(rarity:int,canDrop:String = "") -> Array:
 	var result = database.query_with_bindings(sql,bindings)
 	#print(database.query_result)
 	return database.query_result
+
+
+
+
+## =========================
+## 防具
+## =========================
+
+
+## 根据 id 获取玩家武器表中防具数据
+func select_playerArmors_table_byId_bySlot(armor_id:int,armor_slot:String) -> Array:
+	var sql:String
+	var bindings:Array
+	if armor_id:
+		sql = "SELECT * FROM playerArmors WHERE armor_id = ? AND armor_slot = ?"
+		bindings = [armor_id,armor_slot]
+		database.query_with_bindings(sql,bindings)
+		#print(database.query_result)
+	return database.query_result
+
+## 在防具表中查询稀有度为 rarity 同时掉落场景为 canDrop 的防具
+# 普通：1  稀有：2  史诗：3  传说：4  神话：5  神话+：6
+# 必须包含rarity形参，canDrop可选，返回符合条件的所有武器数据数组
+func select_armors_table(rarity:int,canDrop:String = "") -> Array:
+	# 查询参数直接写死，查询条件用参数化查询
+	var sql:String
+	var bindings:Array
+	if canDrop != "":
+		sql = "SELECT * FROM armors WHERE armor_rarity = ? 
+		 AND ( 
+			 ',' || armor_drop_scenarios || ',' LIKE '%,' || ? || ',%'  
+			 OR ',' || armor_drop_scenarios || ',' LIKE ? || ',%'
+			 OR ',' || armor_drop_scenarios || ',' LIKE '%,' || ? 
+			 OR armor_drop_scenarios = ?  
+		 )
+		"
+		bindings = [rarity,canDrop,canDrop,canDrop,canDrop]
+	else:
+		sql = "SELECT * FROM armors WHERE armor_rarity = ?"
+		bindings = [rarity]
+	var result = database.query_with_bindings(sql,bindings)
+	#print(database.query_result)
+	return database.query_result
+
+
 
 	## 从 UI 控件获取数据（注意字段名与数据库表匹配）
 	#var data = {
@@ -293,3 +388,34 @@ func select_rarity_weapons_table(rarity:int,canDrop:String = "") -> Array:
 		#image.load_png_from_buffer(i.weapon_img)
 		#var texture = ImageTexture.create_from_image(image)
 		#texture_rect.texture = texture
+
+## 为玩家防具表插入数据
+func insert_playerArmors_table(armor_data:Dictionary) -> void:
+	if !armor_data:
+		return
+		
+	#print("DatabaseManager:获取的武器数据\n",weapon_data)
+	 #伪造数据：
+	#var data = {
+		#"weapon_level": weapon_data.weapon_level,  # 武器等级（整数）
+		#"weapon_name": weapon_data.weapon_name,
+		#"weapon_type": weapon_data.weapon_type,
+		#"weapon_school": weapon_data.weapon_school,
+		#"weapon_rarity": weapon_data.weapon_rarity,
+		#"weapon_animation": weapon_data.weapon_animation,
+		#"weapon_special_effect": weapon_data.weapon_special_effect,
+		#"weapon_special_effect_text": weapon_data.weapon_special_effect_text,  # 特殊效果描述（文本）
+		#"weapon_calculate_final_damage": weapon_data.weapon_calculate_final_damage,  # 伤害表达式（文本，如 "attack_power * 1.5"）
+		#"weapon_calculate_final_damage_text": weapon_data.weapon_calculate_final_damage_text,  # 伤害表达式描述（文本）
+		#"weapon_img": null,  # 图片（BLOB，开发阶段设为 null）
+		#"weapon_attack_speed": 0.8,  # 攻击速度（REAL，浮点数）
+		#"weapon_attack_power": 25.5,  # 基础伤害（REAL，浮点数）
+		#}
+	#var success = database.insert_row("playerWeapons", data)
+	#print(success)
+	var success = database.insert_row("playerArmors", armor_data)
+	if success:
+		print("DatabaseManager:为玩家防具表插入数据成功")
+	else:
+		print(database.error_message)
+	#print("DatabaseManager:为玩家武器表插入数据",success)

@@ -1,0 +1,276 @@
+[gd_scene format=3 uid="uid://sngc7ktopjsp"]
+
+[ext_resource type="Script" uid="uid://dq85vnp63g8tj" path="res://scripts/pages/inventoryPages/inventory_page.gd" id="1_ae5m8"]
+[ext_resource type="Texture2D" uid="uid://dsgy48auts0b8" path="res://assets/art/pages/inventory/Inventory_Background_2.png" id="2_xg6am"]
+[ext_resource type="Texture2D" uid="uid://byaem1ieyynw2" path="res://assets/art/pages/inventory/back_button_002.png" id="3_dvgmn"]
+[ext_resource type="Texture2D" uid="uid://kg2et8pdwi0f" path="res://assets/art/pages/inventory/背景色.png" id="3_plv76"]
+[ext_resource type="Shader" uid="uid://cw17kb18ffcmy" path="res://scripts/pages/inventoryPages/InventoryPage_001.gdshader" id="4_efp8o"]
+[ext_resource type="Texture2D" uid="uid://nwwo6rir6e6a" path="res://assets/art/pages/inventory/页面切换按钮_001.png" id="5_2wffe"]
+[ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="5_rxhxt"]
+[ext_resource type="Texture2D" uid="uid://djlx7hhalocvs" path="res://assets/art/pages/inventory/胃袋内部背景-1.png" id="6_2wffe"]
+[ext_resource type="Texture2D" uid="uid://b1uoc0yvj2ga2" path="res://assets/art/pages/inventory/页面切换按钮_002png.png" id="6_mc0su"]
+[ext_resource type="Texture2D" uid="uid://b5pvm8cfqw0je" path="res://assets/art/pages/inventory/胃壁动画.png" id="7_mc0su"]
+[ext_resource type="Script" uid="uid://6ohi08hm4wcm" path="res://scripts/pages/inventoryPages/acid_debris.gd" id="13_dd74x"]
+[ext_resource type="Texture2D" uid="uid://4mfgfmrfmwkg" path="res://assets/art/pages/inventory/001/渣_001.png" id="14_0xio6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_og6vp"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_efp8o"]
+shader = ExtResource("4_efp8o")
+shader_parameter/acid_color = Color(0.4, 0.9, 0.2, 0.8)
+shader_parameter/surface_height = 0.15
+shader_parameter/wave_strength = 0.03
+shader_parameter/wave_speed = 2.0
+shader_parameter/noise_scale = 18.0
+shader_parameter/bubble_strength = 0.35
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_efp8o"]
+atlas = ExtResource("7_mc0su")
+region = Rect2(0, 0, 468, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_og6vp"]
+atlas = ExtResource("7_mc0su")
+region = Rect2(468, 0, 468, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd74x"]
+atlas = ExtResource("7_mc0su")
+region = Rect2(0, 243, 468, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0xio6"]
+atlas = ExtResource("7_mc0su")
+region = Rect2(468, 243, 468, 243)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o08tb"]
+atlas = ExtResource("7_mc0su")
+region = Rect2(0, 486, 468, 243)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_frh2q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_efp8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_og6vp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd74x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0xio6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o08tb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]
+
+[node name="InventoryPage" type="Control" unique_id=1308703166]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ae5m8")
+
+[node name="Background" type="Control" parent="." unique_id=1572848496]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1879054924]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("2_xg6am")
+offset = Vector2(240, 135)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Background" unique_id=885284543]
+scale = Vector2(4, 4)
+texture = ExtResource("3_plv76")
+offset = Vector2(240, 135)
+
+[node name="TopBar" type="Control" parent="." unique_id=130746271]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 100.0
+
+[node name="BackToMain" type="Button" parent="TopBar" unique_id=1378469399]
+layout_mode = 1
+offset_left = 71.0
+offset_top = 37.0
+offset_right = 158.0
+offset_bottom = 85.0
+text = "返回"
+
+[node name="TextureRect" type="TextureRect" parent="TopBar/BackToMain" unique_id=1459133162]
+material = SubResource("ShaderMaterial_og6vp")
+layout_mode = 0
+offset_left = -71.0
+offset_top = -51.0
+offset_right = 140.0
+offset_bottom = 97.0
+texture = ExtResource("3_dvgmn")
+
+[node name="Buttons" type="HBoxContainer" parent="TopBar" unique_id=908558332]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 0
+offset_left = 1176.0
+offset_top = -60.0
+offset_right = 1866.0
+offset_bottom = 140.0
+theme_override_constants/separation = -10
+
+[node name="Control" type="Control" parent="TopBar/Buttons" unique_id=934240235]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="TextureButton1" type="TextureButton" parent="TopBar/Buttons/Control" unique_id=807931214]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 170.0
+offset_bottom = 200.0
+texture_normal = ExtResource("5_2wffe")
+texture_hover = ExtResource("6_mc0su")
+
+[node name="Label" type="Label" parent="TopBar/Buttons/Control/TextureButton1" unique_id=1823745485]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 67.0
+offset_right = 128.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("5_rxhxt")
+theme_override_font_sizes/font_size = 30
+text = "武 器"
+
+[node name="Control2" type="Control" parent="TopBar/Buttons" unique_id=1569623585]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="TextureButton1" type="TextureButton" parent="TopBar/Buttons/Control2" unique_id=748319181]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 170.0
+offset_bottom = 200.0
+texture_normal = ExtResource("5_2wffe")
+texture_hover = ExtResource("6_mc0su")
+
+[node name="Label" type="Label" parent="TopBar/Buttons/Control2/TextureButton1" unique_id=265062883]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 67.0
+offset_right = 128.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("5_rxhxt")
+theme_override_font_sizes/font_size = 30
+text = "防 具"
+
+[node name="Control3" type="Control" parent="TopBar/Buttons" unique_id=761759176]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="TextureButton1" type="TextureButton" parent="TopBar/Buttons/Control3" unique_id=496105408]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 170.0
+offset_bottom = 200.0
+texture_normal = ExtResource("5_2wffe")
+texture_hover = ExtResource("6_mc0su")
+
+[node name="Label" type="Label" parent="TopBar/Buttons/Control3/TextureButton1" unique_id=143507376]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 67.0
+offset_right = 128.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("5_rxhxt")
+theme_override_font_sizes/font_size = 30
+text = "饰 品"
+
+[node name="Control4" type="Control" parent="TopBar/Buttons" unique_id=1526419377]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="TextureButton1" type="TextureButton" parent="TopBar/Buttons/Control4" unique_id=1123187103]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 170.0
+offset_bottom = 200.0
+texture_normal = ExtResource("5_2wffe")
+texture_hover = ExtResource("6_mc0su")
+
+[node name="Label" type="Label" parent="TopBar/Buttons/Control4/TextureButton1" unique_id=1159836966]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 67.0
+offset_right = 128.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("5_rxhxt")
+theme_override_font_sizes/font_size = 30
+text = "其 他"
+
+[node name="Pages" type="Control" parent="." unique_id=1721587610]
+layout_mode = 1
+anchors_preset = 0
+offset_top = 100.0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Sprite2D" type="Sprite2D" parent="Pages" unique_id=840287904]
+position = Vector2(962.75, 483)
+scale = Vector2(3.8972912, 4.0873785)
+texture = ExtResource("6_2wffe")
+
+[node name="Content" type="Control" parent="Pages" unique_id=981336397]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AcidTransition" type="Control" parent="Pages" unique_id=1780639350]
+anchors_preset = 0
+offset_left = 91.0
+offset_top = 1000.0
+offset_right = 1821.0
+offset_bottom = 1852.0
+
+[node name="ColorRect" type="ColorRect" parent="Pages/AcidTransition" unique_id=1405198578]
+material = SubResource("ShaderMaterial_efp8o")
+layout_mode = 0
+offset_left = 1.0
+offset_top = -139.0
+offset_right = 1745.0
+offset_bottom = 865.0
+mouse_filter = 2
+
+[node name="AcidDebris" type="Node2D" parent="Pages/AcidTransition" unique_id=1024983159]
+position = Vector2(387, 235)
+script = ExtResource("13_dd74x")
+
+[node name="渣001" type="Sprite2D" parent="Pages/AcidTransition/AcidDebris" unique_id=1660742686]
+modulate = Color(1, 1, 1, 0.23529412)
+position = Vector2(19, 89)
+texture = ExtResource("14_0xio6")
+
+[node name="AcidDebris2" type="Node2D" parent="Pages/AcidTransition" unique_id=473129310]
+position = Vector2(1014, 377)
+script = ExtResource("13_dd74x")
+
+[node name="渣001" type="Sprite2D" parent="Pages/AcidTransition/AcidDebris2" unique_id=1180119045]
+modulate = Color(1, 1, 1, 0.23529412)
+position = Vector2(156, 8)
+texture = ExtResource("14_0xio6")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Pages" unique_id=1647624234]
+position = Vector2(0, 887)
+scale = Vector2(4, 0.39629638)
+texture = ExtResource("3_plv76")
+offset = Vector2(240, 135)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Pages" unique_id=1939755719]
+position = Vector2(959.00006, 479)
+scale = Vector2(3.9526749, 3.9526749)
+sprite_frames = SubResource("SpriteFrames_frh2q")
+frame_progress = 0.8629423
+metadata/_edit_lock_ = true
+
+[connection signal="pressed" from="TopBar/BackToMain" to="." method="_on_back_to_main_pressed"]

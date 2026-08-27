@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c2cqfuul1jb3i"]
+
+[ext_resource type="Script" uid="uid://cpljfe1337pxq" path="res://scripts/components/enemy_detection_component.gd" id="1_xw88u"]
+
+[node name="EnemyChaseComponent" type="Node" unique_id=522958544]
+script = ExtResource("1_xw88u")

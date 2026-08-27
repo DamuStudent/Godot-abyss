@@ -7,10 +7,11 @@ signal weapon_affixes_changed
 var current_weapon_id:int = -1
 var weapon_attack_speed:float = 0
 var weapon_data:Dictionary = {}					# 传进来的武器数据
-var weapon_texture:Texture2D = null				# 武器图片
+var weapon_damage_profile:Dictionary = {}		# 武器伤害表达式（元素伤害权重）
 var weapon_damage_script = null					# 武器伤害策略
 var weapon_affixes:Array = []					# 武器词缀
 var weapon_special_effects:Array = []			# 武器特殊效果
+var weapon_resource: WeaponResource = null
 
 # 属性层
 var base_weapon_stats:Dictionary = {}			# 武器基本属性
@@ -32,7 +33,7 @@ func spawn_weapon_instance(new_weapon_id: int, parent: Node2D, position: Vector2
 	# 处理武器的图片，图片的位置，武器的攻击子弹，武器的击中特效
 	var sprite = weapon_instance.get_node("Weapon_Img") as Sprite2D
 	if sprite:
-		sprite.texture = weapon_texture
+		sprite.texture = weapon_resource.equip_texture
 	return weapon_instance
 
 
@@ -44,8 +45,9 @@ func equip_weapon(weapon_id:int):
 	
 	load_weapon_data()				# 加载武器数据
 	weapon_attack_speed = weapon_data.get("weapon_attack_speed",1.0)
-	load_weapon_texture()			# 加载武器图片
+	load_weapon_resource()			# 加载武器资源
 	load_damage_script()			# 加载伤害策略，方便武器攻击时调用
+	load_weapon_damage_profile()	# 加载武器伤害表达式
 	load_weapon_affixes()			# 加载武器词缀
 	rebuild_weapon_stats()			# 构建武器属性
 	
@@ -54,26 +56,38 @@ func equip_weapon(weapon_id:int):
 func load_weapon_data():
 	var result = DatabaseManager.select_playerWeapons_table_byId(current_weapon_id)
 	if result.is_empty():
-		push_error("武器不存在")
+		push_error("WeaponManager:武器不存在")
 		return
 	weapon_data = result[0]
 
-func load_weapon_texture():
-	weapon_texture = null
-	if !weapon_data.has("weapon_img"):									# ！ 数据库字段
+## 加载武器资源
+func load_weapon_resource():
+	weapon_resource = null
+
+	var weapon_id = weapon_data.get("weapon_id", -1)
+	if weapon_id == -1:
+		push_error("WeaponManager:weapon_id 无效")
 		return
-	var image := Image.new()
-	image.load_png_from_buffer(
-		weapon_data["weapon_img"]
-	)
-	weapon_texture = ImageTexture.create_from_image(image)
+
+	var resource_id = weapon_data.get("weapon_resource","001")
+	if resource_id == null:
+		resource_id = "001"
+
+	var path = "res://resources/weapons/weapon_%s.tres" % resource_id
+	print("WeaponManager:正在加载武器资源...资源路径：" + path)
+
+	weapon_resource = load(path)
+
+	if weapon_resource == null:
+		push_error("WeaponManager:武器资源加载失败：" + path)
+
 
 func load_damage_script():
 	weapon_damage_script = null
-	if !weapon_data.has("weapon_calculate_final_damage"):							# ！ 数据库字段
+	if !weapon_data.has("weapon_damage_strategy"):							# ！ 数据库字段
 		return
 	var script = load(
-		weapon_data["weapon_calculate_final_damage"]
+		weapon_data["weapon_damage_strategy"]
 	)
 	if script:
 		weapon_damage_script = Node.new()
@@ -81,7 +95,6 @@ func load_damage_script():
 
 func load_weapon_affixes():
 	weapon_affixes.clear()
-
 	var affix_json = weapon_data.get("weapon_affixes_json")
 	if affix_json == null:
 		affix_json = "[]"
@@ -89,7 +102,11 @@ func load_weapon_affixes():
 	var result = JSON.parse_string(str(affix_json))
 	weapon_affixes = result if result != null else []
 
-
+func load_weapon_damage_profile():
+	var profile_json = weapon_data.get("weapon_damage_profile")
+	var result = JSON.parse_string(str(profile_json))
+	weapon_damage_profile = result if result != null else {}
+	#print(weapon_damage_profile)
 
 
 ## 构建最终属性
@@ -107,15 +124,26 @@ func rebuild_weapon_stats():
 	merge_stat_layer(affix_stats)
 	merge_stat_layer(special_effect_stats)
 
+	print("WeaponManager:武器最终属性：\n" + str(final_weapon_stats))
 	PlayerManager.set_weapon_stats(
 		final_weapon_stats
 	)
 
 	emit_signal("weapon_stats_changed")
+	
+## 设置空手状态
+func set_none_weapon():
+	base_weapon_stats.clear()
+	affix_stats.clear()
+	special_effect_stats.clear()
+	final_weapon_stats.clear()
+	current_weapon_id = -1
+	PlayerManager.set_weapon_stats({})
+	emit_signal("weapon_stats_changed")
 
 # 构建基础属性层
 func build_base_weapon_stats():
-	add_stat(base_weapon_stats,"base_attack_power",weapon_data.get("weapon_attack_power", 0.0))					# 数据库字段！
+	add_stat(base_weapon_stats,"attack_power",weapon_data.get("weapon_base_attack_power", 0.0))					# 数据库字段！
 	#add_stat(base_weapon_stats,"weapon_unique_stat",weapon_data.get("weapon_unique_stat", 0.0))				# 需要更好的算法
 
 # 构建词缀属性层

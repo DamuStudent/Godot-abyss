@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dbxevke75eoal"]
+
+[ext_resource type="Script" uid="uid://c1r5k56csajvl" path="res://scripts/levels/level1/level_1.gd" id="1_mav2h"]
+[ext_resource type="Script" uid="uid://bnm5fv2nsevgo" path="res://scripts/levels/level1/game_play.gd" id="2_n8wv1"]
+[ext_resource type="Texture2D" uid="uid://bdrt8c41cq8kx" path="res://assets/art/level/level_1.png" id="4_5rtqp"]
+[ext_resource type="Script" uid="uid://dl6dmf0svgl3c" path="res://scripts/levels/level1/enemy_spawner.gd" id="4_n8wv1"]
+[ext_resource type="PackedScene" uid="uid://d0pgjosfqdsxn" path="res://scenes/enemies/enemies/normal/Slime.tscn" id="5_ddwrs"]
+
+[node name="Level1" type="Node2D" unique_id=1206208000]
+script = ExtResource("1_mav2h")
+
+[node name="GamePlay" type="Node2D" parent="." unique_id=622312246]
+script = ExtResource("2_n8wv1")
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="GamePlay" unique_id=2113737792]
+position = Vector2(921, 536)
+
+[node name="EnemyContainer" type="Node2D" parent="GamePlay" unique_id=1876018681]
+
+[node name="Background" type="Node2D" parent="." unique_id=1355736483]
+z_index = -1
+
+[node name="Parallax2D" type="Parallax2D" parent="Background" unique_id=2077326238]
+repeat_size = Vector2(1024, 1024)
+
+[node name="TextureRect" type="TextureRect" parent="Background/Parallax2D" unique_id=726411742]
+offset_right = 1926.0
+offset_bottom = 1086.0
+texture = ExtResource("4_5rtqp")
+stretch_mode = 1
+
+[node name="Manager" type="Node" parent="." unique_id=845711684]
+
+[node name="EnemySpawner" type="Node" parent="Manager" unique_id=568965295]
+script = ExtResource("4_n8wv1")
+enemy_pools = Array[PackedScene]([ExtResource("5_ddwrs")])

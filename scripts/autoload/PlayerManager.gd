@@ -1,21 +1,49 @@
 extends Node
+## PlayerManager
+
 
 ## 信号
 
 # 最终属性变化
 signal final_stats_changed
 # 玩家武器变化
-signal player_weapon_id_change(player_weapon_id:int)
-
+signal player_weapon_id_change(player_weapon_id:int)			# 连接至 player.tscn ready()
+# 玩家防具变化
+signal player_helmet_id_change(player_helmet_id:int)
+signal player_chest_id_change(player_chest_id:int)
+signal player_leg_id_change(player_leg_id:int)
 
 ## 玩家基础信息
 @export var player_level:int = 1
-@export var player_weapon_id := 8:
+
+## 如果需要切换装备，则这里为起点
+@export var player_weapon_id := 11:
 	set(value):
 		if player_weapon_id == value:
 			return
 		player_weapon_id = value
 		emit_signal("player_weapon_id_change", value)
+		
+@export var player_helmet_id := -1:
+	set(value):
+		if player_helmet_id == value:
+			return
+		player_helmet_id = value
+		emit_signal("player_helmet_id_change", value)
+		
+@export var player_chest_id := -1:
+	set(value):
+		if player_chest_id == value:
+			return
+		player_chest_id = value
+		emit_signal("player_chest_id_change", value)
+		
+@export var player_leg_id := -1:
+	set(value):
+		if player_leg_id == value:
+			return
+		player_leg_id = value
+		emit_signal("player_leg_id_change", value)
 
 
 ## 属性层（核心）
@@ -50,16 +78,16 @@ var base_stats = {
 
 	# 持续伤害（DOT）
 	"dot_damage": 0.0,						# 所有持续伤害加成
-	"burn_damage": 0.0,						# 点燃伤害加成
+	"burn_dot_damage": 0.0,					# 点燃伤害加成
 	"poison_dot_damage": 0.0,				# 中毒持续伤害加成
-	"bleed_damage": 0.0,					# 流血伤害加成
+	"bleed_dot_damage": 0.0,				# 流血伤害加成
 
 	# 异常状态概率
-	"burn_chance": 0.0,						# 点燃概率
+	"burn_chance": 1.0,						# 点燃概率
 	"freeze_chance": 0.0,					# 冻结概率
 	"shock_chance": 0.0,					# 感电概率
-	"poison_chance": 0.0,					# 中毒概率
-	"bleed_chance": 0.0,					# 流血概率
+	"poison_chance": 1.0,					# 中毒概率
+	"bleed_chance": 1.0,					# 流血概率
 
 	# 投射物属性
 	"projectile_count": 0,					# 额外投射物数量
@@ -80,8 +108,8 @@ var base_stats = {
 }
 # 2. 武器属性层
 var weapon_stats: Dictionary = {}
-# 3. 装备属性层
-var equipment_stats: Dictionary = {}
+# 3. 具属性层
+var armor_stats: Dictionary = {}
 # 4. Buff属性层
 var buff_stats: Dictionary = {}
 # 5. 临时战斗属性层
@@ -102,7 +130,7 @@ func rebuild_final_stats():
 	# 按顺序合并属性层
 	merge_stat_layer(base_stats)		# 基础
 	merge_stat_layer(weapon_stats)		# 武器
-	merge_stat_layer(equipment_stats)	# 装备
+	merge_stat_layer(armor_stats)		# 防具
 	merge_stat_layer(buff_stats)		# buff
 	merge_stat_layer(temporary_stats)	# 临时战斗
 	emit_signal("final_stats_changed")
@@ -124,9 +152,9 @@ func set_weapon_stats(new_weapon_stats: Dictionary):
 	#print_final_stats()
 
 
-## 设置装备属性层
-func set_equipment_stats(new_equipment_stats: Dictionary):
-	equipment_stats = new_equipment_stats.duplicate(true)
+## 设置防具属性层
+func set_armor_stats(new_armor_stats: Dictionary):
+	armor_stats = new_armor_stats.duplicate(true)
 	rebuild_final_stats()
 
 

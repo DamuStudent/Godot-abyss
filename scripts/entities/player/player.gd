@@ -2,6 +2,8 @@ extends CharacterBody2D
 class_name Player
 
 ## 信号
+
+
 @onready var 左腿目标: Marker2D = $视觉容器/IK/左腿目标
 @onready var 右腿目标: Marker2D = $视觉容器/IK/右腿目标
 @onready var 左手目标: Marker2D = $视觉容器/IK/左手目标
@@ -9,17 +11,37 @@ class_name Player
 @onready var 右手目标: Marker2D = $视觉容器/IK/右手目标
 @onready var 头目标: Marker2D = $视觉容器/IK/头目标
 @onready var 身体目标: Marker2D = $视觉容器/IK/身体目标
+
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var 视觉容器: Node2D = $视觉容器
 @onready var 左臂中心: Marker2D = $视觉容器/IK/左臂中心
 @onready var 右臂中心: Marker2D = $视觉容器/IK/右臂中心
-@onready var 左手: Bone2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左手
 @onready var find_enemy: Area2D = $FindEnemy
 @onready var find_enemy_timer: Timer = $FindEnemyTimer
 
+@onready var 头: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/头/头
+@onready var 身体: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/身体
+@onready var 右臂1: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/右臂/右臂1
+@onready var 右臂2: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/右臂/右手/右臂2
+@onready var 左臂1: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左臂1
+@onready var 左臂2: Bone2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左手
+@onready var 右腿: Sprite2D = $视觉容器/Skeleton2D/胯部/右腿/右腿
+@onready var 左腿: Sprite2D = $视觉容器/Skeleton2D/胯部/左腿/左腿
+
+
+@onready var 头盔容器: Node2D = $视觉容器/Skeleton2D/胯部/身体/头/helmet
+@onready var 身体容器: Node2D = $视觉容器/Skeleton2D/胯部/身体/body
+@onready var 右臂1容器: Node2D = $视觉容器/Skeleton2D/胯部/身体/右臂/right_arm_1
+@onready var 右臂2容器: Node2D = $视觉容器/Skeleton2D/胯部/身体/右臂/右手/right_arm_2
+@onready var 左臂1容器: Node2D = $视觉容器/Skeleton2D/胯部/身体/左臂/left_arm_1
+@onready var 左臂2容器: Node2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左手/left_arm_2
+@onready var 右腿容器: Node2D = $视觉容器/Skeleton2D/胯部/右腿/right_leg
+@onready var 左腿容器: Node2D = $视觉容器/Skeleton2D/胯部/左腿/left_leg
+
+
 # 移动参数
-const MAX_SPEED: float = 400.0          # 最大移动速度（像素/秒）
-const ACCELERATION: float = 500.0       # 加速度（像素/秒²，调低避免过冲）
+const MAX_SPEED: float = 200.0          # 最大移动速度（像素/秒）
+const ACCELERATION: float = 30.0       # 加速度（像素/秒²，调低避免过冲）
 const DECELERATION: float = 50.0        # 减速度（像素/秒²，调高更灵敏）
 const LEFTRADIUS: float = 47			# 半径
 const RIGHTRADIUS: float = 45
@@ -41,47 +63,270 @@ var left_hand_rotation_state:Dictionary = {
 var can_move:bool = true			# 是否可以移动
 var can_find_enemies:bool = true	# 是否可以寻找敌人，如果不能寻找敌人，直接把最近敌人一直设为空
 
+enum Mode {
+	GAME,
+	PREVIEW,
+	NOWEAPON
+}
+
+var mode:Mode = Mode.GAME
 
 # 输入方向
 var input_vector: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
-	
 	PlayerManager.player_weapon_id_change.connect(add_weapon_to_hand)
+	PlayerManager.player_helmet_id_change.connect(add_helmet)
+	PlayerManager.player_chest_id_change.connect(add_chest)
+	PlayerManager.player_leg_id_change.connect(add_leg)
 	
 	add_weapon_to_hand(PlayerManager.player_weapon_id)
+	add_helmet(PlayerManager.player_helmet_id)
+	add_chest(PlayerManager.player_chest_id)
+	add_leg(PlayerManager.player_leg_id)
+	
+	
+	
 	animation_player.play("idle")
 	
+	
+	
 	## 设置寻找敌人计时器
-	find_enemy_timer.wait_time = 1.0
+	find_enemy_timer.wait_time = 0.1
 	find_enemy_timer.timeout.connect(_on_find_enemy_timer_timeout)
 	find_enemy_timer.start()
 	find_enemy.body_entered.connect(_on_enemy_entered)
 	find_enemy.body_exited.connect(_on_enemy_exited)
+	#pass
 	
+func set_mode(new_mode:Mode) -> void:
+	mode = new_mode
+
+	match mode:
+		Mode.GAME:
+			can_move = true
+			can_find_enemies = true
+			set_process(true)
+			set_physics_process(true)
+			set_camera_enabled(true)
+
+		Mode.PREVIEW:
+			can_move = false
+			can_find_enemies = false
+			#set_process_input(false)
+			#set_physics_process(false)
+			set_camera_enabled(false)
+		
+		Mode.NOWEAPON:
+			can_move = true
+			can_find_enemies = false
+			set_process(true)
+			set_physics_process(true)
+			set_camera_enabled(true)
+			
 
 ## 方法1：添加新的武器，如果有旧武器则删掉
 func add_weapon_to_hand(weapon_id: int):
-	
-	for child in 左手.get_children():
+	for child in 左臂2.get_children():
 		if child.is_in_group("weapon"):		# 检查节点是否属于 "weapon" 组
 			child.queue_free()				# 删除
 
-	weapon_instance = WeaponManager.spawn_weapon_instance(weapon_id,左手,左手.position)
+	weapon_instance = WeaponManager.spawn_weapon_instance(weapon_id,左臂2,左臂2.position)
 	if not weapon_instance:
 		print(get_scene_file_path()+"：武器实例为空")
 		return
 	# 将武器添加到手部子节点
-	左手.add_child(weapon_instance)
+	左臂2.add_child(weapon_instance)
 	# 调整武器位置（根据手部动画偏移）
 	weapon_instance.position.x = 311
 	weapon_instance.position.y = -55
 	weapon_instance.rotation_degrees = 90
 	
-	if 左手.has_node("Weapon"):
+	if 左臂2.has_node("Weapon"):
 		print(get_scene_file_path()+"： 武器获取正常！")
 	else:
 		printerr(get_scene_file_path()+"：未获取到武器！")
+
+func add_helmet(helmet_id:int):
+	print(helmet_id)
+	for child in 头盔容器.get_children():
+		child.queue_free()
+		
+	if helmet_id == -1:
+		头.visible = true
+		return
+		
+	ArmorManager.equip_armor("helmet",helmet_id)
+	var resource = ArmorManager.helmet_resource
+	if resource == null:
+		printerr("player实例报错：未正确加载头盔资源")
+		return
+		
+	if resource.sprite_frames_head:
+		var anim := AnimatedSprite2D.new()
+		anim.sprite_frames = resource.sprite_frames_head
+		
+		anim.offset = resource.head_offset
+		anim.rotation_degrees = resource.head_rotation_degrees
+		anim.scale = resource.scale
+		anim.play("anim_1") 			# 或 play()，如果默认动画就叫 default
+			
+		头盔容器.add_child(anim)
+	elif resource.equip_texture_head:
+		var sprite := Sprite2D.new()
+		sprite.texture = resource.equip_texture_head
+
+		sprite.offset = resource.head_offset
+		sprite.rotation_degrees = resource.head_rotation_degrees
+		sprite.scale = resource.scale
+
+		头盔容器.add_child(sprite)
+		
+	
+	if resource.should_hide:
+		头.visible = false
+
+
+func add_chest(chest_id:int):
+	# 清空所有胸甲节点
+	for child in 身体容器.get_children():
+		child.queue_free()
+	for child in 左臂1容器.get_children():
+		child.queue_free()
+	for child in 左臂2容器.get_children():
+		child.queue_free()
+	for child in 右臂1容器.get_children():
+		child.queue_free()
+	for child in 右臂2容器.get_children():
+		child.queue_free()
+
+	if chest_id == -1:
+		身体.visible = true
+		左臂1.visible = true
+		左臂2.visible = true
+		右臂1.visible = true
+		右臂2.visible = true
+		return
+
+	ArmorManager.equip_armor("chest", chest_id)
+
+	var resource:ChestResource = ArmorManager.chest_resource
+	if resource == null:
+		printerr("player实例报错：未正确加载胸甲资源")
+		return
+
+	_add_armor_part(
+		身体容器,
+		resource.sprite_frames_body,
+		resource.equip_texture_body,
+		resource.body_offset,
+		0,
+		resource.scale
+	)
+
+	_add_armor_part(
+		左臂1容器,
+		resource.sprite_frames_left_arm_1,
+		resource.equip_texture_left_arm_1,
+		resource.leftarm_1_offset,
+		resource.leftarm_1_rotation_degress,
+		resource.scale
+	)
+
+	_add_armor_part(
+		左臂2容器,
+		resource.sprite_frames_left_arm_2,
+		resource.equip_texture_left_arm_2,
+		resource.leftarm_2_offset,
+		resource.leftarm_2_rotation_degress,
+		resource.scale
+	)
+
+	_add_armor_part(
+		右臂1容器,
+		resource.sprite_frames_right_arm_1,
+		resource.equip_texture_right_arm_1,
+		resource.rightarm_1_offset,
+		resource.rightarm_1_rotation_degress,
+		resource.scale
+	)
+
+	_add_armor_part(
+		右臂2容器,
+		resource.sprite_frames_right_arm_2,
+		resource.equip_texture_right_arm_2,
+		resource.rightarm_2_offset,
+		resource.rightarm_2_rotation_degress,
+		resource.scale
+	)
+
+	if resource.should_hide:
+		身体.visible = false
+
+func add_leg(leg_id:int):
+# 清空所有护腿节点
+	for child in 左腿容器.get_children():
+		child.queue_free()
+	for child in 右腿容器.get_children():
+		child.queue_free()
+
+	if leg_id == -1:
+		左腿.visible = true
+		右腿.visible = true
+		return
+
+	ArmorManager.equip_armor("leg", leg_id)
+
+	var resource:LegResource = ArmorManager.leg_resource
+	if resource == null:
+		printerr("player实例报错：未正确加载护腿资源")
+		return
+
+	_add_armor_part(
+		左腿容器,
+		resource.sprite_frames_left_leg,
+		resource.equip_texture_left_leg,
+		resource.left_leg_offset,
+		resource.left_leg_rotation_degress,
+		resource.scale
+	)
+
+	_add_armor_part(
+		右腿容器,
+		resource.sprite_frames_right_leg,
+		resource.equip_texture_right_leg,
+		resource.right_leg_offset,
+		resource.right_leg_rotation_degress,
+		resource.scale
+	)
+
+	if resource.should_hide:
+		左腿.visible = false
+		右腿.visible = false
+
+## 辅助方法
+func _add_armor_part(container: Node,sprite_frames: SpriteFrames,texture: Texture2D,offset: Vector2,rotation: float,scale: Vector2):
+	for child in container.get_children():
+		child.queue_free()
+
+	if sprite_frames:
+		var anim := AnimatedSprite2D.new()
+		anim.sprite_frames = sprite_frames
+		anim.offset = offset
+		anim.rotation_degrees = rotation
+		anim.scale = scale
+		anim.play("anim_1")
+		container.add_child(anim)
+
+	elif texture:
+		var sprite := Sprite2D.new()
+		sprite.texture = texture
+		sprite.offset = offset
+		sprite.rotation_degrees = rotation
+		sprite.scale = scale
+		container.add_child(sprite)
+
+
 
 ## 方法2：监听所有的输入事件
 func _input(event: InputEvent):
@@ -90,10 +335,12 @@ func _input(event: InputEvent):
 			#print("可否攻击： %s" % weapon_instance.can_attack)
 			pass
 
+
 ## 方法3：每帧判断左手动画调用
 func _process(delta: float):
 	if left_hand_rotation_state.is_rotating:
 		update_left_hand_rotation(delta)
+
 
 ## 方法4：每物理帧调用，更新各骨骼IK点
 func _physics_process(delta: float) -> void:
@@ -114,7 +361,9 @@ func _physics_process(delta: float) -> void:
 			if(weapon_instance.can_attack):
 				weapon_instance.attack(nearest_enemy.global_position)
 				start_left_hand_rotation()
-		elif(global_position.distance_to(nearest_enemy.global_position) < can_attack_length*1.2):
+			else:
+				左手目标.global_position = 左手默认目标.global_position
+		else:
 			左手目标.global_position = 左手默认目标.global_position
 	else:
 		左手目标.global_position = 左手默认目标.global_position
@@ -160,8 +409,6 @@ func idle(delta: float) -> void:
 	smooth_factor = 1.0 - exp(-DECELERATION * delta)
 	velocity = velocity.lerp(Vector2.ZERO, smooth_factor)	
 	move_and_slide()
-
-# 寻找最近敌人方法
 
 
 ## 方法8： 敌人进入检测范围

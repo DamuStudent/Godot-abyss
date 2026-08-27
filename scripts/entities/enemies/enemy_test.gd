@@ -1,6 +1,7 @@
 extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var hurt_box: Area2D = $HurtBox
+@onready var status_effect_component: StatusComponent = $StatusEffectComponent
+@onready var hurt_box: Area2D = $Node2D/HurtBox
 
 ## 伤害飘字
 @export var floating_text_scene: PackedScene = preload("res://scenes/ui/floating_damage_text.tscn")
@@ -44,6 +45,14 @@ var enemy_data = {
 	"enemy_status_immunities": [],        # 免疫的状态（如 ["poison", "stun"]）
 }
 
+var damage_resistances:Dictionary = {
+	"physical": 0.0,		# 物理抗性
+	"fire": 0.0,			# 火焰抗性
+	"ice": 0.0,				# 冰霜抗性
+	"lightning": 0.0,		# 雷电抗性
+	"poison": 0.0			# 毒素抗性
+}
+
 func _ready() -> void:
 	self.add_to_group("enemy")
 	hurt_box.add_to_group("enemy_hurtbox")
@@ -53,14 +62,32 @@ func _physics_process(delta: float) -> void:
 	pass
 
 
-func take_damage(damage_data:Dictionary):
+func take_damage(damage_packet:Dictionary):
 	animation_player.speed_scale = 2
 	animation_player.play("take_damage")
 	
+	var final_damage:Dictionary = DamageManager.resolve_damage_types(damage_packet,damage_resistances,self)			# 返回伤害和抗性作用后的最终伤害
+	
+	damage_text(final_damage) 							# 初步处理后的伤害包，带有是否暴击和最终伤害（用于伤害飘字染色）
+	
+	if(damage_packet.has("status_effects")):
+		#print(damage_packet)
+		process_status_effects(damage_packet.get("status_effects",{}))				# 处理异常状态
+	
+	
+## 伤害飘字
+func damage_text(damage:Dictionary):
 	var floating_text: Node2D = floating_text_scene.instantiate()
-	add_child(floating_text)
+	self.get_parent().add_child(floating_text)
 	floating_text.global_position = global_position + Vector2.UP * 16
-	floating_text.display_damage_text(damage_data)  # 传入伤害值
+	floating_text.display_damage_text(damage)  # 传入伤害值
+	#print("")
+	
+	
+## 异常状态 添加
+func process_status_effects(status_effects:Array):
+	status_effect_component.process_status_effects(status_effects)
+
 	
 func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "take_damage":

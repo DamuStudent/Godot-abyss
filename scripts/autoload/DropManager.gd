@@ -1,106 +1,212 @@
 extends Node
 
-# 武器品质枚举
-enum WeaponRarity {
-	COMMON = 1,
-	RARE = 2,
-	EPIC = 3,
-	LEGENDARY = 4,
-	MYTHIC = 5,
-	MYTHIC_PLUS = 6
+# 关卡掉落配置
+var stage_loot_tables:Dictionary = {}
+
+# 品质配置
+var rarity_data:Dictionary = {}
+enum Rarity {
+	ZERO,					# 起始位为 0 
+	NORMAL,
+	RARE,
+	EPIC,
+	LEGENDARY,
+	MYTHIC,
+	MYTHIC_PLUS
 }
 
-# 品质权重配置 (百分比)
-const RARITY_WEIGHTS = {
-	WeaponRarity.COMMON: 60.0,      # 60% 普通
-	WeaponRarity.RARE: 25.0,        # 25% 稀有
-	WeaponRarity.EPIC: 10.0,        # 10% 史诗
-	WeaponRarity.LEGENDARY: 4.0,    # 4% 传说
-	WeaponRarity.MYTHIC: 0.9,       # 0.9% 神话
-	WeaponRarity.MYTHIC_PLUS: 0.1   # 0.1% 神话+
-}
-
-# 当前场景编号
-var current_scene_id: String = "2"
-
-## 信号：武器掉落
-signal weapon_dropped(weapon_data: Dictionary, position: Vector2)
-
-func _ready():
-	# 连接敌人击败信号 (假设敌人节点会发出这个信号)
-	# 实际项目中可能需要根据敌人父节点或分组来连接
-	# var enemies = get_tree().get_nodes_in_group("enemies")
-	# for enemy in enemies:
-	#     enemy.defeated.connect(_on_enemy_defeated)
-	pass
-
-## 处理敌人被击败的信号				!!!未真正连接敌人!!!
-func _on_enemy_defeated(enemy_position: Vector2):
-	var weapon_data:Dictionary
-	weapon_data = if_weapons_drop(enemy_position)
-	if weapon_data:
-		in_player_weapons(weapon_data)
-
-## 对武器表获取到的数据进行处理，使其可存储至玩家武器表
-func in_player_weapons(weapon_data:Dictionary):
-	print("准备插入武器数据到玩家武器表，数据预处理中")
-	weapon_data.erase("weapon_id")
-	weapon_data.erase("weapon_drop_scenarios")
-	weapon_data.erase("drop_position")
-	weapon_data["weapon_level"] = PlayerManager.player_level		# 设置武器等级
-	var affix_array = WeaponManager.generate_affixes(weapon_data.get("weapon_level"))
-	for key in affix_array:
-		weapon_data[key] = affix_array[key]
-	weapon_data["weapon_attack_power"] = 5 + weapon_data.weapon_level / 2 + randi() % 2 - randi() % 2		# 根据武器等级设置基础攻击力
-	#print(weapon_data)
-	DatabaseManager.insert_playerWeapons_table(weapon_data)
-	return
+# 装备类型权重
+var item_type_weights = {}
 
 
-## 检查是否应该掉落 weapon ,返回空数组代表没有武器掉落
-func if_weapons_drop(enemy_position: Vector2) -> Dictionary:
-	# 10% 概率掉落武器
-	if randf() <= 1.10:  # 10% 概率
-		#print("10%的概率！掉落武器中！！！")
-		var rarity = _determine_weapon_rarity()
-		print("武器稀有度：%d"%rarity)
-		var weapon_data = _get_random_weapon_by_rarity(rarity)
-		#print(weapon_data)
-		if weapon_data:
-			# 添加一些额外的掉落信息 (如掉落位置)
-			weapon_data["drop_position"] = enemy_position
-			# 发出武器掉落信号
-			emit_signal("weapon_dropped", weapon_data, enemy_position)
-			return weapon_data
-			
-	return {}
+func _ready() -> void:
+	_load_stage_loot_tables()
 
-## 根据权重确定武器品质
-func _determine_weapon_rarity() -> int:
-	var random_value = randf() * 100.0  # 0-100之间的随机数
-	var cumulative_weight = 0.0
+func _load_stage_loot_tables() -> void:
+	# 关卡掉落配置表
+	stage_loot_tables = {
+		"stage_1":{
+			# 掉落装备概率（0.1%）
+			"drop_chance":0.5,
+
+			# 品质权重
+			"rarity_weights":{
+				Rarity.NORMAL:7000,			# 普通
+				Rarity.RARE:2000,			# 稀有
+				Rarity.EPIC:700,			# 史诗
+				Rarity.LEGENDARY:250,		# 传说
+				Rarity.MYTHIC:50,			# 神话
+				Rarity.MYTHIC_PLUS:0		# 神话+
+			}
+		}
+	}
+
+	# 品质配置
+	rarity_data = {
+		Rarity.NORMAL:{
+			"variance_min":0.8,
+			"variance_max":1.0
+		},
+		Rarity.RARE:{
+			"variance_min":1.0,
+			"variance_max":1.1
+		},
+		Rarity.EPIC:{
+			"variance_min":1.1,
+			"variance_max":1.2
+		},
+		Rarity.LEGENDARY:{
+			"variance_min":1.2,
+			"variance_max":1.3
+		},
+		Rarity.MYTHIC:{
+			"variance_min":1.3,
+			"variance_max":1.4
+		},
+		Rarity.MYTHIC_PLUS:{
+			"variance_min":1.4,
+			"variance_max":1.5
+		}
+	}
+
+# 物品类型权重表
+	item_type_weights = {
+		"weapon":0,
+		"armor":100,
+		"ring":0,
+		"amulet":0
+	}
+
+
+# 怪物死亡后掉落装备方法，怪物死亡时调用，需要传入当前关卡id
+func generate_drop(stage_id:String,enemy_data:Dictionary) -> bool:
+	# 未通过掉落判定
+	if !_should_drop(stage_id,enemy_data):
+		return false
+
+	# 获取关卡掉落配置
+	var stage_data = stage_loot_tables.get(stage_id)
+
+	if stage_data == null:
+		return false
+
+	# 抽取品质
+	var rarity = _roll_rarity(stage_data["rarity_weights"])
+	print(rarity)
+
+	# 抽取装备类型
+	var item_type = _roll_item_type()
+
+	var templates
+	var template
+	var item_data
 	
-	for rarity in RARITY_WEIGHTS.keys():
-		cumulative_weight += RARITY_WEIGHTS[rarity]
-		if random_value <= cumulative_weight:
-			return rarity
-	
-	# 默认返回普通 (理论上不会执行到这里)
-	return WeaponRarity.COMMON
+	match item_type:
+		"weapon":
+			# 抽取装备模板,这里的template是从数据库拿的未初始化的数据
+			templates = ItemManager.find_weapon_by_rarity_stage_id(rarity,stage_id)
+			template = templates.pick_random()
+			if !template:
+				return false
+			item_data = _set_weapon_template(template,rarity)
+		"armor":
+			templates = ItemManager.find_armor_by_rarity_stage_id(rarity,stage_id)
+			template = templates.pick_random()
+			if !template:
+				return false
+			item_data = _set_armor_template(template,rarity)
+		_:
+			return false
 
-## 根据品质获取随机武器
-func _get_random_weapon_by_rarity(rarity: int) -> Dictionary:
-	# 查询数据库获取该品质的所有可掉落武器
-	var can_drop:String = current_scene_id  # 可以添加额外的过滤条件，如玩家等级等
-	var weapons = DatabaseManager.select_rarity_weapons_table(rarity, can_drop)
-	
-	if weapons.size() > 0:
-		# 从数组中随机选择一个武器
-		var random_index = randi() % weapons.size()
-		return weapons[random_index]
-	
-	return {}  # 没有找到符合条件的武器
 
-## 可选: 直接插入武器到玩家库存 (如果不需要通过信号处理)
-func _insert_weapon_into_inventory(weapon_data: Dictionary):
-	DatabaseManager.insert_player_weapon(weapon_data)
+	# 初始化
+	#item_data = _set_template(template,rarity)
+	
+	ItemManager.add_item(item_type,item_data)
+	
+	return true
+
+## 判断本次死亡是否掉落装备
+func _should_drop(stage_id:String,enemy_data:Dictionary)->bool:
+	var stage_data = stage_loot_tables.get(stage_id)
+
+	if stage_data == null:
+		return false
+
+	# Boss首杀必掉
+	if enemy_data.get("is_boss",false):
+		if enemy_data.get("first_kill",false):
+			return true
+
+	var chance = stage_data.get("drop_chance",0.001)
+
+	# 怪物掉率倍率修正
+	chance *= enemy_data.get("loot_multiplier",1.0)
+
+	return randf() <= chance
+
+
+
+## 根据品质权重抽取品质
+func _roll_rarity(weights:Dictionary) -> int:
+	
+
+	#for value in weights.values():						开发时直接返回普通
+		#total += value
+#
+		#var roll = randi_range(1,total)
+		#var current = 0
+#
+		#for rarity in weights:
+			#current += weights[rarity]
+			#if roll <= current:
+				#return rarity
+
+	return Rarity.LEGENDARY
+	
+
+
+## 根据权重抽取装备类型
+func _roll_item_type()->String:
+	var total = 0
+
+	for value in item_type_weights.values():
+		total += value
+
+	var roll = randi_range(1,total)
+	var current = 0
+
+	for item_type in item_type_weights:
+		current += item_type_weights[item_type]
+
+		if roll <= current:
+			return item_type
+
+	return "weapon"
+	
+	
+func _set_weapon_template(template:Dictionary,rarity:int) -> Dictionary:
+	template["weapon_level"] = 1
+	var d = rarity_data.get(rarity)
+	if d == null:
+		d = rarity_data[Rarity.NORMAL]
+	template["weapon_base_attack_power"] = round(randf_range(d["variance_min"] * 10,d["variance_max"] * 10))			# 一级的武器都是品质权重乘以基础攻击力10
+	template["weapon_affixes_json"] = "[]"
+	template.erase("weapon_drop_scenarios")
+	template.erase("weapon_id")
+	return template
+	
+
+
+func _set_armor_template(template:Dictionary,rarity:int) -> Dictionary:
+	template["armor_level"] = 1
+	var d = rarity_data.get(rarity)
+	if d == null:
+		d = rarity_data[Rarity.NORMAL]
+	template["armor_defense_value"] = round(randf_range(d["variance_min"] * 3,d["variance_max"] * 3))			# 一级的防具都是品质权重乘以基础防御力 3
+	template["armor_affixes_json"] = "[]"
+	template.erase("armor_drop_scenarios")
+	template.erase("armor_id")
+	return template
+
+	

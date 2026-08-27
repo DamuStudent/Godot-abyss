@@ -21,6 +21,9 @@ PlayerManager="*uid://cv4c6bgxb6b4v"
 DatabaseManager="*uid://0x3hf4w8ypbj"
 DropManager="*uid://b6kundtq5okvg"
 SceneManager="*uid://c220d2atrlgu2"
+DamageManager="*uid://dmxj8no1kpc8e"
+ItemManager="*uid://djvwr2nlg6kgc"
+ArmorManager="*uid://b45gjmit0f54p"
 
 [display]
 
@@ -33,6 +36,7 @@ window/size/borderless=true
 folder_colors={
 "res://assets/": "red",
 "res://database/": "orange",
+"res://resources/": "pink",
 "res://scenes/": "purple",
 "res://scripts/": "green"
 }

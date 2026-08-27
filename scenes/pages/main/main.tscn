@@ -122,9 +122,14 @@ script = ExtResource("1_i5p1j")
 
 [node name="MainBackground" type="Node2D" parent="." unique_id=982414110]
 script = ExtResource("2_m7unh")
+metadata/_edit_lock_ = true
 
 [node name="Node2D" type="Node2D" parent="MainBackground" unique_id=537783718]
 position = Vector2(960, 540)
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="MainBackground/Node2D" unique_id=1215149720]
+position = Vector2(-9, 364)
+metadata/_edit_lock_ = true
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="MainBackground/Node2D" unique_id=621784720]
 light_mask = 0
@@ -135,9 +140,6 @@ preprocess = 3.0
 explosiveness = 0.2
 randomness = 0.14
 process_material = SubResource("ParticleProcessMaterial_58qvy")
-
-[node name="PlayerSpawnPoint" type="Marker2D" parent="MainBackground/Node2D" unique_id=307387603]
-position = Vector2(0, 412)
 
 [node name="ColorRect" type="ColorRect" parent="MainBackground/Node2D" unique_id=1903558193]
 custom_minimum_size = Vector2(1920, 1080)
@@ -247,6 +249,7 @@ idle_texture = ExtResource("9_01mgo")
 
 [node name="MenuButton2" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer/LeftScorllMenu" unique_id=1096867301 instance=ExtResource("6_t2up2")]
 layout_mode = 1
+target_scene = "res://scenes/pages/InventoryPages/InventoryPage.tscn"
 
 [node name="MenuButton3" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer/LeftScorllMenu" unique_id=872483503 instance=ExtResource("6_t2up2")]
 layout_mode = 1

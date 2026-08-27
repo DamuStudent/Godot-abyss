@@ -10,7 +10,9 @@ func spawn_player() -> void:
 	var player = player_scene.instantiate()
 	player.global_position = player_spawn_point.global_position
 	add_child(player)
-	player.set_camera_enabled(false)
+	
+	player.add_to_group("player")
+	player.set_mode(1)
 
 
 func _process(delta: float) -> void:

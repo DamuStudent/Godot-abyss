@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WeaponResource" format=3 uid="uid://btrilomnhcbjf"]
+
+[ext_resource type="Texture2D" uid="uid://bxaubxof5cyhr" path="res://assets/art/weapon/weapon_002.png" id="1_ww0cn"]
+[ext_resource type="PackedScene" uid="uid://dhvpng1ay7v4w" path="res://scenes/weapon/weapon_effect/weapon_effect_test.tscn" id="2_xfywd"]
+[ext_resource type="Script" uid="uid://dhydicdkt6ef7" path="res://scripts/resources/weapon_resource.gd" id="3_yqene"]
+
+[resource]
+script = ExtResource("3_yqene")
+icon = ExtResource("1_ww0cn")
+equip_texture = ExtResource("1_ww0cn")
+projectile_scene = ExtResource("2_xfywd")
+metadata/_custom_type_script = "uid://dhydicdkt6ef7"

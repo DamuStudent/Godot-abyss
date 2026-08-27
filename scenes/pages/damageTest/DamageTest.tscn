@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://br2by2id0bnpl" path="res://scripts/pages/damageTest/DamageTest.gd" id="1_01ull"]
 [ext_resource type="PackedScene" uid="uid://cqgntba4jq6n0" path="res://scenes/enemies/enemy_test/enemy_test.tscn" id="2_rwf26"]
+[ext_resource type="PackedScene" uid="uid://d0pgjosfqdsxn" path="res://scenes/enemies/enemies/normal/Slime.tscn" id="3_rwf26"]
 
 [node name="DamageTestRoot" type="Node2D" unique_id=288052263]
 script = ExtResource("1_01ull")
@@ -12,18 +13,40 @@ position = Vector2(923, 626)
 [node name="EnemyTest" parent="." unique_id=1835341086 instance=ExtResource("2_rwf26")]
 position = Vector2(1314, 495)
 
-[node name="Button" type="Button" parent="." unique_id=300834833]
-offset_left = 115.0
-offset_top = 62.0
-offset_right = 287.0
-offset_bottom = 93.0
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=997317268]
+offset_left = 104.0
+offset_top = 76.0
+offset_right = 366.0
+offset_bottom = 271.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=300834833]
+layout_mode = 2
 text = "点击"
 
-[node name="Button2" type="Button" parent="." unique_id=659302003]
-offset_left = 115.0
-offset_top = 115.0
-offset_right = 287.0
-offset_bottom = 146.0
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=659302003]
+layout_mode = 2
 text = "切换武器"
 
-[connection signal="button_down" from="Button2" to="." method="_on_button_2_button_down"]
+[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1469602717]
+layout_mode = 2
+text = "切换头盔"
+
+[node name="Button4" type="Button" parent="VBoxContainer" unique_id=1338955761]
+layout_mode = 2
+text = "切换胸甲"
+
+[node name="Button5" type="Button" parent="VBoxContainer" unique_id=1690233235]
+layout_mode = 2
+text = "切换护腿
+"
+
+[node name="Slime" parent="." unique_id=1318493788 instance=ExtResource("3_rwf26")]
+position = Vector2(1291, 797)
+scale = Vector2(2, 2)
+
+[connection signal="button_down" from="VBoxContainer/Button2" to="." method="_on_button_2_button_down"]
+[connection signal="button_down" from="VBoxContainer/Button3" to="." method="_on_button_3_button_down"]
+[connection signal="button_down" from="VBoxContainer/Button4" to="." method="_on_button_4_button_down"]
+[connection signal="button_down" from="VBoxContainer/Button5" to="." method="_on_button_5_button_down"]
