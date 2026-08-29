@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://baq2is3t82gst" path="res://scripts/resources/leg_resource.gd" id="1_1jl16"]
 [ext_resource type="Texture2D" uid="uid://duh7v2u7yupdt" path="res://assets/art/armors/leg/leg_002/left_leg.png" id="1_3i683"]
 [ext_resource type="Texture2D" uid="uid://dcd06m5s6iktt" path="res://assets/art/armors/leg/leg_002/right_leg.png" id="2_jh00o"]
+[ext_resource type="Texture2D" uid="uid://dkcfo37y00kqi" path="res://assets/art/armors/leg/leg_002/leg_icon.png" id="3_jh00o"]
 
 [resource]
 script = ExtResource("1_1jl16")
+icon = ExtResource("3_jh00o")
 equip_texture_left_leg = ExtResource("1_3i683")
 equip_texture_right_leg = ExtResource("2_jh00o")
 metadata/_custom_type_script = "uid://baq2is3t82gst"

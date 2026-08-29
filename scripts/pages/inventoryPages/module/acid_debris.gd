@@ -1,3 +1,4 @@
+## 背包 - 页面切换中物品随机漂浮代码
 extends Node2D
 
 var speed := 10.0

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bfp6m2qi7yge2"]
 
 [ext_resource type="Script" uid="uid://cl7vfgbiiwrac" path="res://scripts/pages/inventoryPages/weapon_page.gd" id="1_yq1ay"]
-[ext_resource type="PackedScene" uid="uid://bmjpqo53hcuxl" path="res://scenes/pages/InventoryPages/Slot.tscn" id="2_wf63j"]
 [ext_resource type="Texture2D" uid="uid://ie3eqklxrjv5" path="res://assets/art/pages/inventory/right_panel_001.png" id="3_cotj6"]
 [ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="4_wwd6y"]
 
@@ -46,42 +45,6 @@ theme_override_constants/h_separation = 20
 theme_override_constants/v_separation = 20
 columns = 3
 
-[node name="Slot" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=496332781 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot2" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1615078832 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot3" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1337314782 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot4" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=329048210 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot5" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1496963347 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot6" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=2033390966 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot7" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1786991969 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot8" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1074242632 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot9" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=818344768 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot10" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=163609612 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot11" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=104595612 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
-[node name="Slot12" parent="Content/LeftPanel/MarginContainer/ItemGrid" unique_id=1557532455 instance=ExtResource("2_wf63j")]
-layout_mode = 2
-
 [node name="HBoxContainer" type="HBoxContainer" parent="Content/LeftPanel" unique_id=706410082]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -97,6 +60,28 @@ text = "第1页 / 共 x 页"
 [node name="NextButton" type="Button" parent="Content/LeftPanel/HBoxContainer" unique_id=68279604]
 layout_mode = 2
 text = ">"
+
+[node name="MarginContainer" type="MarginContainer" parent="Content/LeftPanel/HBoxContainer" unique_id=937175412]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Content/LeftPanel/HBoxContainer/MarginContainer" unique_id=473552714]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Content/LeftPanel/HBoxContainer/MarginContainer/HBoxContainer" unique_id=49470139]
+layout_mode = 2
+text = "页码："
+
+[node name="PageInput" type="LineEdit" parent="Content/LeftPanel/HBoxContainer/MarginContainer/HBoxContainer" unique_id=1002182227]
+layout_mode = 2
+placeholder_text = "输入..."
+alignment = 1
+virtual_keyboard_type = 2
+
+[node name="ConfirmButton" type="Button" parent="Content/LeftPanel/HBoxContainer" unique_id=323979632]
+layout_mode = 2
+text = "确认"
 
 [node name="CenterPanel" type="SubViewportContainer" parent="Content" unique_id=1100734604]
 layout_mode = 2

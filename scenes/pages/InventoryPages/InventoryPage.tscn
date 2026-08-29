@@ -4,13 +4,13 @@
 [ext_resource type="Texture2D" uid="uid://dsgy48auts0b8" path="res://assets/art/pages/inventory/Inventory_Background_2.png" id="2_xg6am"]
 [ext_resource type="Texture2D" uid="uid://byaem1ieyynw2" path="res://assets/art/pages/inventory/back_button_002.png" id="3_dvgmn"]
 [ext_resource type="Texture2D" uid="uid://kg2et8pdwi0f" path="res://assets/art/pages/inventory/背景色.png" id="3_plv76"]
-[ext_resource type="Shader" uid="uid://cw17kb18ffcmy" path="res://scripts/pages/inventoryPages/InventoryPage_001.gdshader" id="4_efp8o"]
+[ext_resource type="Shader" uid="uid://cw17kb18ffcmy" path="res://scripts/pages/inventoryPages/shader/InventoryPage_001.gdshader" id="4_efp8o"]
 [ext_resource type="Texture2D" uid="uid://nwwo6rir6e6a" path="res://assets/art/pages/inventory/页面切换按钮_001.png" id="5_2wffe"]
 [ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="5_rxhxt"]
 [ext_resource type="Texture2D" uid="uid://djlx7hhalocvs" path="res://assets/art/pages/inventory/胃袋内部背景-1.png" id="6_2wffe"]
 [ext_resource type="Texture2D" uid="uid://b1uoc0yvj2ga2" path="res://assets/art/pages/inventory/页面切换按钮_002png.png" id="6_mc0su"]
 [ext_resource type="Texture2D" uid="uid://b5pvm8cfqw0je" path="res://assets/art/pages/inventory/胃壁动画.png" id="7_mc0su"]
-[ext_resource type="Script" uid="uid://6ohi08hm4wcm" path="res://scripts/pages/inventoryPages/acid_debris.gd" id="13_dd74x"]
+[ext_resource type="Script" uid="uid://6ohi08hm4wcm" path="res://scripts/pages/inventoryPages/module/acid_debris.gd" id="13_dd74x"]
 [ext_resource type="Texture2D" uid="uid://4mfgfmrfmwkg" path="res://assets/art/pages/inventory/001/渣_001.png" id="14_0xio6"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_og6vp"]
@@ -101,6 +101,8 @@ offset_left = 71.0
 offset_top = 37.0
 offset_right = 158.0
 offset_bottom = 85.0
+tooltip_text = "我承认这个按钮长得丑了点，但是你管这么多呢，这是我的胃！
+大胃袋花这么想着..."
 text = "返回"
 
 [node name="TextureRect" type="TextureRect" parent="TopBar/BackToMain" unique_id=1459133162]
@@ -115,9 +117,9 @@ texture = ExtResource("3_dvgmn")
 [node name="Buttons" type="HBoxContainer" parent="TopBar" unique_id=908558332]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 0
-offset_left = 1176.0
+offset_left = 1018.0
 offset_top = -60.0
-offset_right = 1866.0
+offset_right = 1878.0
 offset_bottom = 140.0
 theme_override_constants/separation = -10
 
@@ -200,6 +202,28 @@ texture_normal = ExtResource("5_2wffe")
 texture_hover = ExtResource("6_mc0su")
 
 [node name="Label" type="Label" parent="TopBar/Buttons/Control4/TextureButton1" unique_id=1159836966]
+layout_mode = 0
+offset_left = 51.0
+offset_top = 67.0
+offset_right = 128.0
+offset_bottom = 107.0
+theme_override_fonts/font = ExtResource("5_rxhxt")
+theme_override_font_sizes/font_size = 30
+text = "材 料"
+
+[node name="Control5" type="Control" parent="TopBar/Buttons" unique_id=258548651]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+
+[node name="TextureButton1" type="TextureButton" parent="TopBar/Buttons/Control5" unique_id=1351714640]
+layout_mode = 0
+offset_left = -10.0
+offset_right = 170.0
+offset_bottom = 200.0
+texture_normal = ExtResource("5_2wffe")
+texture_hover = ExtResource("6_mc0su")
+
+[node name="Label" type="Label" parent="TopBar/Buttons/Control5/TextureButton1" unique_id=1142150069]
 layout_mode = 0
 offset_left = 51.0
 offset_top = 67.0

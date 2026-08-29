@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="HelmetResource" format=3 uid="uid://dr8yd8kr57l73"]
 
 [ext_resource type="Script" uid="uid://dsk8pr44y66bs" path="res://scripts/resources/helmet_resource.gd" id="1_84por"]
+[ext_resource type="Texture2D" uid="uid://dw86jlpa8l8lm" path="res://assets/art/armors/helmet/helmet_002/helmet_icon.png" id="1_xdgj0"]
 [ext_resource type="Texture2D" uid="uid://bhang853r67yv" path="res://assets/art/armors/helmet/helmet_002/helmet_002.png" id="2_4kmtg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xdgj0"]
@@ -34,6 +35,7 @@ animations = [{
 
 [resource]
 script = ExtResource("1_84por")
+icon = ExtResource("1_xdgj0")
 sprite_frames_head = SubResource("SpriteFrames_jtytr")
 head_offset = Vector2(0, -40)
 should_hide = true

@@ -37,15 +37,18 @@ func spawn_weapon_instance(new_weapon_id: int, parent: Node2D, position: Vector2
 	return weapon_instance
 
 
-# 初始化新武器数据
+## 初始化新武器数据
 func equip_weapon(weapon_id:int):
-	if current_weapon_id == weapon_id:
-		return
+	# 即便当前武器id和要换的武器id相同也应该刷新一下
 	current_weapon_id = weapon_id
-	
-	load_weapon_data()				# 加载武器数据
+	var t:bool
+	t = load_weapon_data()				# 加载武器数据
+	if !t:
+		return false
 	weapon_attack_speed = weapon_data.get("weapon_attack_speed",1.0)
-	load_weapon_resource()			# 加载武器资源
+	t = load_weapon_resource()			# 加载武器资源
+	if !t:
+		return false
 	load_damage_script()			# 加载伤害策略，方便武器攻击时调用
 	load_weapon_damage_profile()	# 加载武器伤害表达式
 	load_weapon_affixes()			# 加载武器词缀
@@ -53,25 +56,21 @@ func equip_weapon(weapon_id:int):
 	
 	emit_signal("weapon_changed")	# 触发信号
 
-func load_weapon_data():
+func load_weapon_data() -> bool:
 	var result = DatabaseManager.select_playerWeapons_table_byId(current_weapon_id)
 	if result.is_empty():
 		push_error("WeaponManager:武器不存在")
-		return
+		return false
 	weapon_data = result[0]
+	return true
 
 ## 加载武器资源
-func load_weapon_resource():
+func load_weapon_resource() -> bool:
 	weapon_resource = null
 
-	var weapon_id = weapon_data.get("weapon_id", -1)
-	if weapon_id == -1:
-		push_error("WeaponManager:weapon_id 无效")
-		return
-
-	var resource_id = weapon_data.get("weapon_resource","001")
-	if resource_id == null:
-		resource_id = "001"
+	## 如出现故障，则切换为拳头
+	var weapon_id = weapon_data.get("weapon_id", 1)
+	var resource_id = weapon_data.get("weapon_resource","000")
 
 	var path = "res://resources/weapons/weapon_%s.tres" % resource_id
 	print("WeaponManager:正在加载武器资源...资源路径：" + path)
@@ -80,7 +79,9 @@ func load_weapon_resource():
 
 	if weapon_resource == null:
 		push_error("WeaponManager:武器资源加载失败：" + path)
-
+		return false
+	
+	return true
 
 func load_damage_script():
 	weapon_damage_script = null

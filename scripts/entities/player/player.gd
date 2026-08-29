@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name Player
 
-## 信号
-
 
 @onready var 左腿目标: Marker2D = $视觉容器/IK/左腿目标
 @onready var 右腿目标: Marker2D = $视觉容器/IK/右腿目标
@@ -148,7 +146,7 @@ func add_weapon_to_hand(weapon_id: int):
 		printerr(get_scene_file_path()+"：未获取到武器！")
 
 func add_helmet(helmet_id:int):
-	print(helmet_id)
+	#print(helmet_id)
 	for child in 头盔容器.get_children():
 		child.queue_free()
 		

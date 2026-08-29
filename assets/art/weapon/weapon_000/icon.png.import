@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxaubxof5cyhr"
-path="res://.godot/imported/weapon_002.png-1999f260fe103f082f5db464fb1b3e45.ctex"
+uid="uid://bdxx7x72wmidn"
+path="res://.godot/imported/icon.png-41ea7b2dd534761f457bfb85234d862e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/weapon/weapon_002.png"
-dest_files=["res://.godot/imported/weapon_002.png-1999f260fe103f082f5db464fb1b3e45.ctex"]
+source_file="res://assets/art/weapon/weapon_000/icon.png"
+dest_files=["res://.godot/imported/icon.png-41ea7b2dd534761f457bfb85234d862e.ctex"]
 
 [params]
 

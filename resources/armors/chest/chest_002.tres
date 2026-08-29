@@ -6,9 +6,11 @@
 [ext_resource type="Texture2D" uid="uid://d0fepc2hb74wa" path="res://assets/art/armors/chest/chest_002/left_arm_2.png" id="3_3urso"]
 [ext_resource type="Texture2D" uid="uid://cuiygtx6khii" path="res://assets/art/armors/chest/chest_002/right_arm_1.png" id="4_whgce"]
 [ext_resource type="Texture2D" uid="uid://dkyrpfnioskp3" path="res://assets/art/armors/chest/chest_002/right_arm_2.png" id="5_f3lo4"]
+[ext_resource type="Texture2D" uid="uid://dgmw03k2qpmt" path="res://assets/art/armors/chest/chest_002/chest_icon.png" id="6_hycrg"]
 
 [resource]
 script = ExtResource("1_84uuk")
+icon = ExtResource("6_hycrg")
 equip_texture_body = ExtResource("1_3pecy")
 equip_texture_left_arm_1 = ExtResource("2_hycrg")
 equip_texture_left_arm_2 = ExtResource("3_3urso")

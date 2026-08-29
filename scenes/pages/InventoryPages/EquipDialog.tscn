@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ca05jbgc37ofn"]
 
-[ext_resource type="Script" uid="uid://cqg7kq2hu61ko" path="res://scripts/pages/inventoryPages/equip_dialog.gd" id="1_rbr7p"]
+[ext_resource type="Script" uid="uid://cqg7kq2hu61ko" path="res://scripts/pages/inventoryPages/module/equip_dialog.gd" id="1_rbr7p"]
 
 [node name="EquipDialog" type="Control" unique_id=1912617142]
 layout_mode = 3
@@ -28,15 +28,21 @@ grow_vertical = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="EquipButton" type="Button" parent="Background/VBoxContainer" unique_id=987391671]
+[node name="EquipButton1" type="Button" parent="Background/VBoxContainer" unique_id=987391671]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "装备"
+
+[node name="EquipButton2" type="Button" parent="Background/VBoxContainer" unique_id=1318340678]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+text = "卸下"
 
 [node name="CloseButton" type="Button" parent="Background/VBoxContainer" unique_id=203260182]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "取消"
 
-[connection signal="pressed" from="Background/VBoxContainer/EquipButton" to="." method="_on_equip_button_pressed"]
+[connection signal="pressed" from="Background/VBoxContainer/EquipButton1" to="." method="_on_equip_button_1_pressed"]
+[connection signal="pressed" from="Background/VBoxContainer/EquipButton2" to="." method="_on_equip_button_2_pressed"]
 [connection signal="pressed" from="Background/VBoxContainer/CloseButton" to="." method="_on_close_button_pressed"]

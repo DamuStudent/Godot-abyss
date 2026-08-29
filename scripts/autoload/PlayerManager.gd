@@ -19,32 +19,35 @@ signal player_leg_id_change(player_leg_id:int)
 ## 如果需要切换装备，则这里为起点
 @export var player_weapon_id := 11:
 	set(value):
-		if player_weapon_id == value:
-			return
+		#if player_weapon_id == value:
+			#return
+		previous_weapon_id = player_weapon_id
 		player_weapon_id = value
 		emit_signal("player_weapon_id_change", value)
 		
 @export var player_helmet_id := -1:
 	set(value):
-		if player_helmet_id == value:
-			return
+		#if player_helmet_id == value:
+			#return
 		player_helmet_id = value
 		emit_signal("player_helmet_id_change", value)
 		
-@export var player_chest_id := -1:
+@export var player_chest_id := 1:
 	set(value):
-		if player_chest_id == value:
-			return
+		#if player_chest_id == value:
+			#return
 		player_chest_id = value
 		emit_signal("player_chest_id_change", value)
 		
-@export var player_leg_id := -1:
+@export var player_leg_id := 2:
 	set(value):
-		if player_leg_id == value:
-			return
+		#if player_leg_id == value:
+			#return
 		player_leg_id = value
 		emit_signal("player_leg_id_change", value)
 
+## id保护
+var previous_weapon_id:int = 0
 
 ## 属性层（核心）
 # 1. 玩家永久基础属性（升级 / 天赋 / 局外成长）
@@ -52,7 +55,7 @@ var base_stats = {
 	# 生存属性
 	"max_health": 100.0,					# 最大生命值
 	"health_regeneration": 0.0,				# 每秒生命恢复
-	"base_defense": 5.0,					# 基础防御力（用于减伤计算）
+	"base_defense": 0.0,					# 基础防御力（用于减伤计算）
 	"damage_reduction": 0.0,				# 最终减伤比例
 	"max_barrier": 0.0,						# 最大护盾值
 	"barrier_regeneration": 0.0,			# 每秒护盾恢复
@@ -134,6 +137,10 @@ func rebuild_final_stats():
 	merge_stat_layer(buff_stats)		# buff
 	merge_stat_layer(temporary_stats)	# 临时战斗
 	emit_signal("final_stats_changed")
+	#print("\n\n\n玩家属性更新：\n")
+	#for i in final_stats:
+		#if final_stats.get(i) != 0:
+			#print(str(i) + " " + str(final_stats.get(i)))
 
 
 ## 合并属性层

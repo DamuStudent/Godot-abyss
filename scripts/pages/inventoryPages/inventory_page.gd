@@ -2,10 +2,11 @@ extends Control
 ## 背包页面脚本
 
 enum InventoryPage{
-	WEAPON,
-	ARMOR,
-	ACCESSORY,
-	OTHER
+	WEAPON,			# 武器
+	ARMOR,			# 防具
+	ACCESSORY,		# 饰品
+	MATERIAL,		# 材料
+	OTHER			# 其他
 }
 
 const NORMAL_Y := 0.0
@@ -21,12 +22,14 @@ const ACID_TIME := 1.0
 @onready var texture_button_2: TextureButton = $TopBar/Buttons/Control2/TextureButton1
 @onready var texture_button_3: TextureButton = $TopBar/Buttons/Control3/TextureButton1
 @onready var texture_button_4: TextureButton = $TopBar/Buttons/Control4/TextureButton1
+@onready var texture_button_5: TextureButton = $TopBar/Buttons/Control5/TextureButton1
 
 @onready var page_container: Control = $Pages/Content
 @onready var acid_transition: Control = $Pages/AcidTransition
 @onready var animated_001: AnimatedSprite2D = $Pages/AnimatedSprite2D			# 胃壁痉挛
 
 
+## 页面导入
 var weapon_page = preload("res://scenes/pages/InventoryPages/WeaponPage.tscn")
 var armor_page = preload("res://scenes/pages/InventoryPages/ArmorPage.tscn")
 
@@ -46,7 +49,8 @@ func _ready() -> void:
 		texture_button_1,
 		texture_button_2,
 		texture_button_3,
-		texture_button_4
+		texture_button_4,
+		texture_button_5
 	]
 
 
@@ -54,34 +58,35 @@ func _ready() -> void:
 	texture_button_2.pressed.connect(_on_page_button_pressed.bind(1))
 	texture_button_3.pressed.connect(_on_page_button_pressed.bind(2))
 	texture_button_4.pressed.connect(_on_page_button_pressed.bind(3))
+	texture_button_5.pressed.connect(_on_page_button_pressed.bind(4))
 
-
+	# 当前选中按钮的位置初始化
 	page_buttons[current_page_id].position.y = SELECT_Y
 
-
+	# 加载当前页面
 	load_page(InventoryPage.WEAPON)
 
 
 
 ## 点击页面按钮
-
 func _on_page_button_pressed(page_id:int):
+	for dialog in get_tree().get_nodes_in_group("dialog_1"):			# 删上一个被打开的对话窗口
+		dialog.queue_free()
 
 	if is_changing_page:
 		return
-
 	if current_page_id == page_id:
 		return
 
-
+	# 按钮动画
 	switch_button(page_id)
 
+	# 页面切换动画 + 页面切换逻辑
 	await change_page(page_id)
 
 
 
-## 页面切换动画
-
+## 页面切换动画 + 页面切换逻辑
 func change_page(page_id:int):
 
 	is_changing_page = true
@@ -123,6 +128,9 @@ func load_page(page_id:int):
 
 		InventoryPage.ACCESSORY:
 			pass
+			
+		InventoryPage.MATERIAL:
+			pass
 
 		InventoryPage.OTHER:
 			pass
@@ -134,7 +142,6 @@ func load_page(page_id:int):
 
 
 ## 胃酸上涨
-
 func acid_up():
 
 	var tween=create_tween()
@@ -154,7 +161,6 @@ func acid_up():
 
 
 ## 胃酸下降
-
 func acid_down():
 
 	var tween=create_tween()
@@ -174,7 +180,6 @@ func acid_down():
 
 
 ## 顶部按钮动画
-
 func switch_button(page_id:int):
 	# 当前按钮收回
 	create_tween()\
@@ -201,7 +206,5 @@ func switch_button(page_id:int):
 
 
 ## 返回主界面
-
 func _on_back_to_main_pressed() -> void:
-
 	SceneManager.goto_main()

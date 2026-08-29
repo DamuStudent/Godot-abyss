@@ -9,6 +9,8 @@ func _ready() -> void:
 	if not database.open_db():
 		printerr("数据库无法打开！ ERROR")
 		return
+		
+	_init_basic_weapon()
 
 
 
@@ -17,88 +19,119 @@ func test() ->void:
 	print(database.get_method_list())
 
 ## 新建玩家武器表,
-func create_playerWeapons_table() -> void: 
-	print("创建玩家拥有武器表中...")
-	var table = {
-		# 武器 id
-		"weapon_id": {
-		"data_type": "INTEGER",  # SQLite 中整数类型通常用 INTEGER
-		"primary_key": true,
-		"not_null": true,
-		"auto_increment": true  # SQLite 中是 AUTOINCREMENT
-		},
-		# 武器 等级
-		"weapon_level": {
-			"data_type": "INTEGER",  
-			"not_null": true
-		},
-		# 武器 名字
-		"weapon_name": {
-			"data_type": "TEXT",
-			"not_null": true
-		},
-		# 武器 类型
-		"weapon_type": {
-			"data_type": "TEXT",
-			"not_null": true
-		},
-		# 武器 流派
-		"weapon_school": {
-			"data_type": "TEXT",  # 对于数组，SQLite 中通常存储为 JSON 字符串
-			"not_null": true  # 如果允许为空
-		},
-		# 武器 稀有度
-		"weapon_rarity":{
-			"data_type": "INTEGER",
-			"not_null": true	
-		},
-		# 武器 攻击动画
-		"weapon_animation": {
-			"data_type": "TEXT",
-			"not_null": true
-		},
-		# 武器 特殊效果
-		"weapon_special_effect": {
-			"data_type": "TEXT",
-			"not_null": false				# 武器可能有特殊效果
-		},
-		# 武器 特殊效果描述
-		"weapon_special_effect_text": {
-			"data_type": "TEXT",
-			"not_null": false
-		},
-		# 武器 伤害表达式   --   策略模式路径
-		"weapon_calculate_final_damage":{
-			"data_type": "TEXT",
-			"not_null": false
-		},
-		# 武器 伤害表达式描述
-		"weapon_calculate_final_damage_text":{
-			"data_type": "TEXT",
-			"not_null": false
-		},
-		# 武器 图片
-		"weapon_img": {
-			"data_type": "BLOB",
-			"not_null": false					# 开发阶段，不强制要求图片
-		},
-		# 武器 攻击速度
-		"weapon_attack_speed": {
-			"data_type": "REAL",  # SQLite 中浮点数用 REAL
-			"not_null": true
-		},
-		# 武器 基础伤害
-		"weapon_attack_power": {
-			"data_type": "REAL",  # SQLite 中浮点数用 REAL
-			"not_null": true
-		}
-	}
-	database.create_table("playerWeapons", table)
-
+#func create_playerWeapons_table() -> void: 
+	#print("创建玩家拥有武器表中...")
+	#var table = {
+		## 武器 id
+		#"weapon_id": {
+		#"data_type": "INTEGER",  # SQLite 中整数类型通常用 INTEGER
+		#"primary_key": true,
+		#"not_null": true,
+		#"auto_increment": true  # SQLite 中是 AUTOINCREMENT
+		#},
+		## 武器 等级
+		#"weapon_level": {
+			#"data_type": "INTEGER",  
+			#"not_null": true
+		#},
+		## 武器 名字
+		#"weapon_name": {
+			#"data_type": "TEXT",
+			#"not_null": true
+		#},
+		## 武器 类型
+		#"weapon_type": {
+			#"data_type": "TEXT",
+			#"not_null": true
+		#},
+		## 武器 流派
+		#"weapon_school": {
+			#"data_type": "TEXT",  # 对于数组，SQLite 中通常存储为 JSON 字符串
+			#"not_null": true  # 如果允许为空
+		#},
+		## 武器 稀有度
+		#"weapon_rarity":{
+			#"data_type": "INTEGER",
+			#"not_null": true	
+		#},
+		## 武器 攻击动画
+		#"weapon_animation": {
+			#"data_type": "TEXT",
+			#"not_null": true
+		#},
+		## 武器 特殊效果
+		#"weapon_special_effect": {
+			#"data_type": "TEXT",
+			#"not_null": false				# 武器可能有特殊效果
+		#},
+		## 武器 特殊效果描述
+		#"weapon_special_effect_text": {
+			#"data_type": "TEXT",
+			#"not_null": false
+		#},
+		## 武器 伤害表达式   --   策略模式路径
+		#"weapon_calculate_final_damage":{
+			#"data_type": "TEXT",
+			#"not_null": false
+		#},
+		## 武器 伤害表达式描述
+		#"weapon_calculate_final_damage_text":{
+			#"data_type": "TEXT",
+			#"not_null": false
+		#},
+		## 武器 图片
+		#"weapon_img": {
+			#"data_type": "BLOB",
+			#"not_null": false					# 开发阶段，不强制要求图片
+		#},
+		## 武器 攻击速度
+		#"weapon_attack_speed": {
+			#"data_type": "REAL",  # SQLite 中浮点数用 REAL
+			#"not_null": true
+		#},
+		## 武器 基础伤害
+		#"weapon_attack_power": {
+			#"data_type": "REAL",  # SQLite 中浮点数用 REAL
+			#"not_null": true
+		#}
+	#}
+	#database.create_table("playerWeapons", table)
+#
 
 ## =========================
 ## 武器
 ## =========================
+
+## 基础武器（拳头）初始化
+func _init_basic_weapon() -> void:
+	var result = database.select_rows("playerWeapons", "weapon_id = 1", ["*"])
+	print("result:   ",result)
+	if  result.is_empty():
+		var data = {
+		"weapon_id":1,
+		"weapon_level":1,
+		"weapon_name":"拳头",
+		"weapon_type":"近战",
+		"weapon_rarity":-1,
+		"weapon_description":"这是你的拳头，显而易见",
+		"weapon_damage_strategy":"res://scripts/damage_strategies/damage_strategy.gd",
+		"weapon_calculate_damage_text":"每次攻击造成 攻击力 的 30% 的物理伤害",
+		"weapon_attack_speed":1.0,
+		"weapon_base_attack_power":5.0,
+		"weapon_affixes_json":"[]",
+		#"weapon_unique_stats":null,
+		"weapon_damage_profile":
+			"{
+				\"physical\": 1.0
+			}",
+		"weapon_resource":"000",
+		}
+		var success = database.insert_row("playerWeapons",data)
+		if success:
+			print("DatabaseManager:拳头初始化成功")
+		else:
+			print(database.error_message)
+
 
 ## 为玩家武器表插入数据
 func insert_playerWeapons_table(weapon_data:Dictionary) -> void:
@@ -146,7 +179,7 @@ func select_playerWeapons_page(page:int,page_size:int = 12) -> Array:
 	var sql:String = """
 	SELECT *
 	FROM playerWeapons
-	ORDER BY weapon_id DESC
+	ORDER BY weapon_id 
 	LIMIT ? OFFSET ?
 	"""
 
@@ -419,3 +452,32 @@ func insert_playerArmors_table(armor_data:Dictionary) -> void:
 	else:
 		print(database.error_message)
 	#print("DatabaseManager:为玩家武器表插入数据",success)
+
+
+## 分页获取玩家防具
+func select_playerArmors_page(page:int,page_size:int = 12) -> Array:
+	var offset:int = (page - 1) * page_size
+
+	var sql:String = """
+	SELECT *
+	FROM playerArmors
+	ORDER BY armor_id DESC
+	LIMIT ? OFFSET ?
+	"""
+
+	database.query_with_bindings(sql,[page_size,offset])
+	return database.query_result
+
+## 获取玩家防具总数
+func get_playerArmors_count() -> int:
+	var sql:String = """
+	SELECT COUNT(*) AS total
+	FROM playerArmors
+	"""
+
+	database.query(sql)
+
+	if database.query_result.is_empty():
+		return 0
+
+	return database.query_result[0]["total"]

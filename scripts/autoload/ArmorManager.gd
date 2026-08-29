@@ -188,7 +188,7 @@ func rebuild_armor_stats():
 
 		emit_signal("armor_stats_changed")
 	
-	print("ArmorManager:防具最终属性：" + str(final_armor_stats))
+	#print("ArmorManager:防具最终属性：" + str(final_armor_stats))
 
 ## 卸下某个部位
 
