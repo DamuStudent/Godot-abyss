@@ -9,7 +9,7 @@ var chest_change_bool = false
 var leg_change_bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var player_scene = preload("res://scenes/enemies/player/player.tscn")
+	var player_scene = preload("res://scenes/entities/player/player.tscn")
 	var player = player_scene.instantiate()
 	player.global_position = player_spawn_point.global_position
 	add_child(player)

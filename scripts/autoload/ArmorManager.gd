@@ -130,8 +130,9 @@ func load_armor_resource(slot:String):
 			path = "res://resources/armors/leg/leg_%s.tres" % resource_id
 			leg_resource = load(path)
 
-	if path != "":
-		print("ArmorManager:正在加载资源...资源路径：" + path)
+	if path == "":
+		print("ERROR!!!!!!ArmorManager加载路径为空！")
+		#print("ArmorManager:正在加载资源...资源路径：" + path)
 
 
 

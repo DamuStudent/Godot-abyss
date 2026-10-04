@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://cclpagtm84uo1"]
+
+[ext_resource type="Script" uid="uid://ktwrwrdgfglt" path="res://scripts/resources/material/freshness_stage.gd" id="1_aym1i"]
+[ext_resource type="Script" uid="uid://wqioild0rc7q" path="res://scripts/resources/material/material_data.gd" id="1_ppk8j"]
+
+[sub_resource type="Resource" id="Resource_aym1i"]
+script = ExtResource("1_aym1i")
+attributes = Dictionary[String, float]({
+"活性": 2.0,
+"香味": 2.0,
+"魔力": 1.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_f51eu"]
+script = ExtResource("1_aym1i")
+attributes = Dictionary[String, float]({
+"活性": 3.0,
+"香味": 3.0,
+"魔力": 1.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_8y306"]
+script = ExtResource("1_aym1i")
+attributes = Dictionary[String, float]({
+"活性": 1.0,
+"香味": 2.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_fev3m"]
+script = ExtResource("1_aym1i")
+attributes = Dictionary[String, float]({
+"腐烂": 1.0,
+"苦味": 4.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_wa20q"]
+script = ExtResource("1_aym1i")
+attributes = Dictionary[String, float]({
+"苦味": 2.0,
+"香味": 1.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[resource]
+script = ExtResource("1_ppk8j")
+material_id = "ghost_grass"
+material_name = "幽光草"
+description = "生长于腐草平原的奇异植物，传说是月亮的伴生草...叶片散发着微弱而幽冷的冷白色光芒。虽然看起来脆弱，却能在腐败与魔力交织的土地上顽强生长。
+采摘时光芒会迅速黯淡，新鲜时带有淡淡清幽的香气，放置过久后会产生轻微的腐败气息"
+origins = Array[String](["0101", "0102"])
+tags = Array[String](["固体", "基底"])
+hidden_tags = Array[String](["可搅拌"])
+density = 0.3
+is_solid = true
+freshest = SubResource("Resource_f51eu")
+fresh = SubResource("Resource_aym1i")
+normal = SubResource("Resource_8y306")
+stale = SubResource("Resource_wa20q")
+rotten = SubResource("Resource_fev3m")
+metadata/_custom_type_script = "uid://wqioild0rc7q"

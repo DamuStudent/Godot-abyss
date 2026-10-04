@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EcologyState" format=3 uid="uid://ctm0kp64nk0o0"]
+
+[ext_resource type="Script" uid="uid://bee8ijgyww354" path="res://scripts/resources/region/probability_and_rate.gd" id="1_enpxo"]
+[ext_resource type="Script" uid="uid://dyr8s6kcyu1x5" path="res://scripts/resources/region/ecology_state.gd" id="1_v7vr6"]
+
+[sub_resource type="Resource" id="Resource_j2ski"]
+script = ExtResource("1_enpxo")
+special_event_probability_add = 0.05
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[resource]
+script = ExtResource("1_v7vr6")
+state_id = "001"
+state_name = "平静"
+description = "这片区域现在很平静"
+max_activity = 0.8
+probability_and_rate = SubResource("Resource_j2ski")
+metadata/_custom_type_script = "uid://dyr8s6kcyu1x5"

@@ -10,13 +10,22 @@ func _ready() -> void:
 		printerr("数据库无法打开！ ERROR")
 		return
 		
-	_init_basic_weapon()
 
 
 
 ## 数据库测试
 func test() ->void:
 	print(database.get_method_list())
+
+
+
+
+## =========================
+## 初始化
+## =========================
+
+
+
 
 ## 新建玩家武器表,
 #func create_playerWeapons_table() -> void: 
@@ -96,16 +105,12 @@ func test() ->void:
 		#}
 	#}
 	#database.create_table("playerWeapons", table)
-#
 
-## =========================
-## 武器
-## =========================
 
 ## 基础武器（拳头）初始化
 func _init_basic_weapon() -> void:
 	var result = database.select_rows("playerWeapons", "weapon_id = 1", ["*"])
-	print("result:   ",result)
+	#print("result:   ",result)
 	if  result.is_empty():
 		var data = {
 		"weapon_id":1,
@@ -131,6 +136,56 @@ func _init_basic_weapon() -> void:
 			print("DatabaseManager:拳头初始化成功")
 		else:
 			print(database.error_message)
+
+
+## 区域 运行数据初始化
+func _init_basic_region() -> void:
+	var region = preload("res://resources/region/RotgrassPlains/region_001.tres")
+	var result = database.select_rows("regionState","region_id = %s" % region.region_id,["*"])
+	if result.is_empty():
+		var data = {
+			"region_id": region.region_id,
+			"unlocked": 1 if region.region_id == "001" else 0,
+			"activity": 0.25,
+			"today_exploration_count": 0,
+			"current_ecology_state": "平静"
+		}
+		var success = database.insert_row("regionState",data)
+
+		if success:
+			print("DatabaseManager:", region.region_name, "初始化成功")
+		else:
+			print(database.error_message)
+	
+	
+	
+
+## =========================
+## 区域
+## =========================
+
+func get_regionState_byId(region_id:String):
+	var sql:String
+	var bindings:Array
+	if region_id:
+		sql = "SELECT * FROM regionState WHERE region_id = ? "
+		bindings = [region_id]
+		database.query_with_bindings(sql,bindings)
+		#print(database.query_result)
+	return database.query_result
+
+
+
+
+
+
+
+
+
+
+## =========================
+## 武器
+## =========================
 
 
 ## 为玩家武器表插入数据

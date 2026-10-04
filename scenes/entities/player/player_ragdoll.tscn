@@ -1,0 +1,266 @@
+[gd_scene format=3 uid="uid://c6w5tnxcsucrx"]
+
+[ext_resource type="Script" uid="uid://3kclmamddmam" path="res://scripts/entities/player/player_ragdoll.gd" id="1_ganx0"]
+[ext_resource type="Texture2D" uid="uid://daspjnn3w3f07" path="res://assets/art/player/头.png" id="2_yejb4"]
+[ext_resource type="Texture2D" uid="uid://pk3dhwp2pcs5" path="res://assets/art/player/skeleton/左臂.png" id="3_ganx0"]
+[ext_resource type="Texture2D" uid="uid://df7q28npaon8e" path="res://assets/art/player/左手.png" id="4_4w0y7"]
+[ext_resource type="Texture2D" uid="uid://7824evyugt10" path="res://assets/art/player/skeleton/右臂.png" id="5_yejb4"]
+[ext_resource type="Texture2D" uid="uid://c0dglo1ksu5ae" path="res://assets/art/player/右手.png" id="6_ea2x1"]
+[ext_resource type="Texture2D" uid="uid://brmxbcrwwwnjj" path="res://assets/art/player/skeleton/左腿.png" id="7_8fi6v"]
+[ext_resource type="Texture2D" uid="uid://drkycksmg7gta" path="res://assets/art/player/skeleton/右腿.png" id="8_4w0y7"]
+[ext_resource type="Texture2D" uid="uid://8fx5803dbi0c" path="res://assets/art/player/skeleton/身体.png" id="9_3eikj"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_74shm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tjyy4"]
+radius = 55.0
+height = 178.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6poxf"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_n5s0t"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4c58b"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_sogqa"]
+radius = 3.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hykti"]
+radius = 4.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nye6k"]
+radius = 4.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8wmsq"]
+radius = 27.0
+height = 54.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_buhej"]
+radius = 14.0
+
+[node name="PlayerRagdoll" type="Node2D" unique_id=1031558587]
+script = ExtResource("1_ganx0")
+
+[node name="头" type="RigidBody2D" parent="." unique_id=961289344]
+z_index = 4
+mass = 4.0
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="头盔容器" type="Node2D" parent="头" unique_id=16019737]
+
+[node name="头" type="Sprite2D" parent="头" unique_id=552848025]
+scale = Vector2(2, 2)
+texture = ExtResource("2_yejb4")
+offset = Vector2(0, -31.495)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="头" unique_id=908301743]
+position = Vector2(-3, -53)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_tjyy4")
+
+[node name="左臂" type="RigidBody2D" parent="." unique_id=1112261878]
+z_index = 3
+position = Vector2(-21, 8)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="左臂1" type="Sprite2D" parent="左臂" unique_id=480664989]
+scale = Vector2(2, 2)
+texture = ExtResource("3_ganx0")
+offset = Vector2(-7.095, 7.82)
+
+[node name="左臂1容器" type="Node2D" parent="左臂" unique_id=98113828]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="左臂" unique_id=568460550]
+position = Vector2(-18, 20)
+shape = SubResource("CircleShape2D_6poxf")
+
+[node name="左手" type="RigidBody2D" parent="." unique_id=172964603]
+z_index = 2
+position = Vector2(-38, 33)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="左臂2" type="Sprite2D" parent="左手" unique_id=74040093]
+scale = Vector2(2, 2)
+texture = ExtResource("4_4w0y7")
+offset = Vector2(-3.81, 7.015)
+
+[node name="左臂2容器" type="Node2D" parent="左手" unique_id=353364372]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="左手" unique_id=243651900]
+position = Vector2(-1, 8)
+shape = SubResource("CircleShape2D_n5s0t")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="左手" unique_id=1697398431]
+position = Vector2(-11, 0)
+shape = SubResource("CircleShape2D_n5s0t")
+
+[node name="右臂" type="RigidBody2D" parent="." unique_id=458538648]
+z_index = 2
+position = Vector2(15, 8)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="右臂1" type="Sprite2D" parent="右臂" unique_id=260370361]
+position = Vector2(-2, -1)
+scale = Vector2(2, 2)
+texture = ExtResource("5_yejb4")
+offset = Vector2(7.13, 9)
+
+[node name="右臂1容器" type="Node2D" parent="右臂" unique_id=1827751161]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="右臂" unique_id=563153943]
+position = Vector2(25, 22)
+shape = SubResource("CircleShape2D_4c58b")
+
+[node name="右手" type="RigidBody2D" parent="." unique_id=186558677]
+z_index = 1
+position = Vector2(31, 35)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="右臂2" type="Sprite2D" parent="右手" unique_id=1088391891]
+scale = Vector2(2, 2)
+texture = ExtResource("6_ea2x1")
+offset = Vector2(3.975, 5.95)
+
+[node name="右臂2容器" type="Node2D" parent="右手" unique_id=396180475]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="右手" unique_id=1151039347]
+position = Vector2(3, 12)
+shape = SubResource("CircleShape2D_sogqa")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="右手" unique_id=746492519]
+position = Vector2(20, 16)
+shape = SubResource("CircleShape2D_sogqa")
+
+[node name="左腿" type="RigidBody2D" parent="." unique_id=2052650528]
+position = Vector2(-18, 62)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="左腿" type="Sprite2D" parent="左腿" unique_id=1487639109]
+scale = Vector2(2, 2)
+texture = ExtResource("7_8fi6v")
+offset = Vector2(0.765, 5.6)
+
+[node name="左腿容器" type="Node2D" parent="左腿" unique_id=2024041223]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="左腿" unique_id=1197799195]
+position = Vector2(11, 12)
+shape = SubResource("CircleShape2D_hykti")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="左腿" unique_id=659188523]
+position = Vector2(-11, -1)
+shape = SubResource("CircleShape2D_hykti")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="左腿" unique_id=1413556164]
+position = Vector2(10, 26)
+shape = SubResource("CircleShape2D_hykti")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="左腿" unique_id=1625553439]
+position = Vector2(-12, 24)
+shape = SubResource("CircleShape2D_hykti")
+
+[node name="右腿" type="RigidBody2D" parent="." unique_id=1298698343]
+position = Vector2(15, 63)
+mass = 0.5
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="右腿" type="Sprite2D" parent="右腿" unique_id=2075631352]
+scale = Vector2(2, 2)
+texture = ExtResource("8_4w0y7")
+offset = Vector2(0, 4.87)
+
+[node name="右腿容器" type="Node2D" parent="右腿" unique_id=414305850]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="右腿" unique_id=1058486509]
+position = Vector2(-8, 11)
+shape = SubResource("CircleShape2D_nye6k")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="右腿" unique_id=1400095241]
+position = Vector2(9, 2)
+shape = SubResource("CircleShape2D_nye6k")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="右腿" unique_id=1480685334]
+position = Vector2(-10, 25)
+shape = SubResource("CircleShape2D_nye6k")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="右腿" unique_id=1595422541]
+position = Vector2(11, 25)
+shape = SubResource("CircleShape2D_nye6k")
+
+[node name="身体" type="RigidBody2D" parent="." unique_id=1566129437]
+z_index = 2
+position = Vector2(1, 58)
+physics_material_override = SubResource("PhysicsMaterial_74shm")
+
+[node name="身体" type="Sprite2D" parent="身体" unique_id=773091414]
+scale = Vector2(2, 2)
+texture = ExtResource("9_3eikj")
+offset = Vector2(0, -12.46)
+
+[node name="身体容器" type="Node2D" parent="身体" unique_id=19456891]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="身体" unique_id=414005055]
+position = Vector2(-2, -20)
+shape = SubResource("CapsuleShape2D_8wmsq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="身体" unique_id=98669413]
+position = Vector2(11, -35)
+shape = SubResource("CircleShape2D_buhej")
+disabled = true
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="身体" unique_id=474293313]
+position = Vector2(-17, -34)
+shape = SubResource("CircleShape2D_buhej")
+disabled = true
+
+[node name="头_身体" type="PinJoint2D" parent="." unique_id=1840764106]
+position = Vector2(0, 4)
+node_a = NodePath("../头")
+node_b = NodePath("../身体")
+disable_collision = false
+angular_limit_enabled = true
+angular_limit_lower = -0.5235988
+angular_limit_upper = 0.5235988
+
+[node name="身体_左臂" type="PinJoint2D" parent="." unique_id=1485769510]
+position = Vector2(-21, 8)
+node_a = NodePath("../身体")
+node_b = NodePath("../左臂")
+disable_collision = false
+
+[node name="左臂_左手" type="PinJoint2D" parent="." unique_id=1332545929]
+position = Vector2(-39, 36)
+node_a = NodePath("../左臂")
+node_b = NodePath("../左手")
+disable_collision = false
+
+[node name="身体_右臂" type="PinJoint2D" parent="." unique_id=640907046]
+position = Vector2(14, 8)
+node_a = NodePath("../身体")
+node_b = NodePath("../右臂")
+disable_collision = false
+
+[node name="右臂_右手" type="PinJoint2D" parent="." unique_id=1863090052]
+position = Vector2(31, 35)
+node_a = NodePath("../右臂")
+node_b = NodePath("../右手")
+disable_collision = false
+
+[node name="身体_左腿" type="PinJoint2D" parent="." unique_id=2061024276]
+position = Vector2(-18, 62)
+node_a = NodePath("../身体")
+node_b = NodePath("../左腿")
+disable_collision = false
+
+[node name="身体_右腿" type="PinJoint2D" parent="." unique_id=958396033]
+position = Vector2(14, 63)
+node_a = NodePath("../身体")
+node_b = NodePath("../右腿")
+disable_collision = false

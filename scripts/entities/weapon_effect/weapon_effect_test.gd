@@ -41,7 +41,7 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 
 	var damage_packet = weapon_special_effect.build_damage_packet(
 		attacker_stats,
-		enemy.enemy_data,		# 目标属性（敌人）
+		enemy.enemy_data_dic,	# 目标属性（敌人）
 		damage_profile			# 武器伤害表达式
 	)
 

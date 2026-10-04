@@ -30,8 +30,8 @@ const ACID_TIME := 1.0
 
 
 ## 页面导入
-var weapon_page = preload("res://scenes/pages/InventoryPages/WeaponPage.tscn")
-var armor_page = preload("res://scenes/pages/InventoryPages/ArmorPage.tscn")
+var weapon_page = preload("res://scenes/pages/inventory_pages/WeaponPage.tscn")
+var armor_page = preload("res://scenes/pages/inventory_pages/ArmorPage.tscn")
 
 
 var page_buttons:Array[TextureButton]

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://b07w7mbktd2k0"]
+
+[ext_resource type="Script" uid="uid://cufm3373l7j1d" path="res://scripts/entities/enemies/normal/normal_melee_enemy.gd" id="1_f7g32"]
+[ext_resource type="PackedScene" uid="uid://c2cqfuul1jb3i" path="res://scenes/components/EnemyChaseComponent.tscn" id="2_iixx6"]
+[ext_resource type="PackedScene" uid="uid://b1al3ke7vbqyx" path="res://scenes/components/StatusEffectComponent.tscn" id="3_fcvvn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_f7g32"]
+radius = 24.0
+height = 48.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f7g32"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rmlxt"]
+radius = 42.0
+height = 84.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iixx6"]
+radius = 112.0
+height = 224.0
+
+[node name="NormalMeleeEnemy" type="CharacterBody2D" unique_id=698792483]
+script = ExtResource("1_f7g32")
+
+[node name="EnemyChaseComponent" parent="." unique_id=522958544 instance=ExtResource("2_iixx6")]
+
+[node name="StatusEffectComponent" parent="." unique_id=309627511 instance=ExtResource("3_fcvvn")]
+
+[node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=298245879]
+shape = SubResource("CapsuleShape2D_f7g32")
+
+[node name="VisualContainer" type="Node2D" parent="." unique_id=1929792399]
+
+[node name="Animation" type="AnimatedSprite2D" parent="VisualContainer" unique_id=781080157]
+sprite_frames = SubResource("SpriteFrames_f7g32")
+
+[node name="HurtBox" type="Area2D" parent="VisualContainer" unique_id=14302720]
+collision_layer = 16
+collision_mask = 0
+
+[node name="HurtBoxShape" type="CollisionShape2D" parent="VisualContainer/HurtBox" unique_id=1042305854]
+shape = SubResource("CapsuleShape2D_rmlxt")
+debug_color = Color(0.85411674, 0.31453696, 0.50649494, 0.41960785)
+
+[node name="HitBox" type="Area2D" parent="VisualContainer" unique_id=1209028920]
+collision_layer = 0
+collision_mask = 4
+
+[node name="HitBoxShape" type="CollisionShape2D" parent="VisualContainer/HitBox" unique_id=548179248]
+shape = SubResource("CapsuleShape2D_iixx6")
+debug_color = Color(0.36882713, 0.61064106, 0.23834282, 0.41960785)
+
+[connection signal="area_entered" from="VisualContainer/HitBox" to="." method="_on_hit_box_area_entered"]

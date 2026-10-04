@@ -1,4 +1,5 @@
-extends Node2D
+extends Control
+
 @onready var main_background: Node2D = $MainBackground
 
 func _ready() -> void:

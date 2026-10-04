@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="ActivityRule" format=3 uid="uid://dj7elm7ufg6fe"]
+
+[ext_resource type="Script" uid="uid://b00ma5kqlr13p" path="res://scripts/resources/region/activity_rule.gd" id="1_bkset"]
+[ext_resource type="Script" uid="uid://wm30h3nthvx2" path="res://scripts/resources/region/activity_stage.gd" id="2_jobvn"]
+[ext_resource type="Script" uid="uid://bee8ijgyww354" path="res://scripts/resources/region/probability_and_rate.gd" id="3_1wsdv"]
+
+[sub_resource type="Resource" id="Resource_lcd67"]
+script = ExtResource("3_1wsdv")
+enemy_spawn_rate = -0.2
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[sub_resource type="Resource" id="Resource_l6h5w"]
+script = ExtResource("2_jobvn")
+max_activity = 0.24
+probability_and_rate = SubResource("Resource_lcd67")
+metadata/_custom_type_script = "uid://wm30h3nthvx2"
+
+[sub_resource type="Resource" id="Resource_4io4k"]
+script = ExtResource("3_1wsdv")
+enemy_spawn_rate = -0.2
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[sub_resource type="Resource" id="Resource_7kyo6"]
+script = ExtResource("2_jobvn")
+min_activity = 0.25
+max_activity = 0.49
+probability_and_rate = SubResource("Resource_4io4k")
+metadata/_custom_type_script = "uid://wm30h3nthvx2"
+
+[sub_resource type="Resource" id="Resource_b1v35"]
+script = ExtResource("3_1wsdv")
+enemy_material_drop_rate = 1.0
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[sub_resource type="Resource" id="Resource_tjmn2"]
+script = ExtResource("2_jobvn")
+min_activity = 0.5
+max_activity = 0.74
+probability_and_rate = SubResource("Resource_b1v35")
+metadata/_custom_type_script = "uid://wm30h3nthvx2"
+
+[sub_resource type="Resource" id="Resource_d3is3"]
+script = ExtResource("3_1wsdv")
+enemy_material_drop_rate = 2.0
+material_point_drop_rate = 1.0
+enemy_spawn_rate = 0.5
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[sub_resource type="Resource" id="Resource_a53d5"]
+script = ExtResource("2_jobvn")
+min_activity = 0.75
+max_activity = 0.99
+probability_and_rate = SubResource("Resource_d3is3")
+metadata/_custom_type_script = "uid://wm30h3nthvx2"
+
+[sub_resource type="Resource" id="Resource_y8fje"]
+script = ExtResource("3_1wsdv")
+enemy_material_drop_rate = 3.0
+material_point_drop_rate = 1.0
+enemy_spawn_rate = 1.0
+boss_probability_add = 1.0
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[sub_resource type="Resource" id="Resource_gmevv"]
+script = ExtResource("2_jobvn")
+min_activity = 1.0
+max_activity = 1.0
+probability_and_rate = SubResource("Resource_y8fje")
+metadata/_custom_type_script = "uid://wm30h3nthvx2"
+
+[resource]
+script = ExtResource("1_bkset")
+stages = Array[ExtResource("2_jobvn")]([SubResource("Resource_l6h5w"), SubResource("Resource_7kyo6"), SubResource("Resource_tjmn2"), SubResource("Resource_a53d5"), SubResource("Resource_gmevv")])
+metadata/_custom_type_script = "uid://b00ma5kqlr13p"

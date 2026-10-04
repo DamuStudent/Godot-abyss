@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EcologyState" format=3 uid="uid://bx0dsjyxjw300"]
+
+[ext_resource type="Script" uid="uid://bee8ijgyww354" path="res://scripts/resources/region/probability_and_rate.gd" id="1_k0nux"]
+[ext_resource type="Script" uid="uid://dyr8s6kcyu1x5" path="res://scripts/resources/region/ecology_state.gd" id="2_f1elw"]
+
+[sub_resource type="Resource" id="Resource_vjaal"]
+script = ExtResource("1_k0nux")
+metadata/_custom_type_script = "uid://bee8ijgyww354"
+
+[resource]
+script = ExtResource("2_f1elw")
+state_id = "001"
+state_name = "平静"
+description = "风平浪静...看来这片区域对你并不是很上心"
+max_activity = 1.0
+drop_rate = SubResource("Resource_vjaal")
+metadata/_custom_type_script = "uid://dyr8s6kcyu1x5"

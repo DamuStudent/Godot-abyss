@@ -195,7 +195,6 @@ func _set_weapon_template(template:Dictionary,rarity:int) -> Dictionary:
 	template.erase("weapon_drop_scenarios")
 	template.erase("weapon_id")
 	return template
-	
 
 
 func _set_armor_template(template:Dictionary,rarity:int) -> Dictionary:

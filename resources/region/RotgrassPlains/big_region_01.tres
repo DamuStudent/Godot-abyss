@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="BigRegionData" format=3 uid="uid://c354kklwfmp4u"]
+
+[ext_resource type="Script" uid="uid://du5fghagmerux" path="res://scripts/resources/enemy/enemy_data.gd" id="1_7odoj"]
+[ext_resource type="Script" uid="uid://t6wa705yd6gu" path="res://scripts/resources/region/big_region_data.gd" id="2_0ti0x"]
+
+[resource]
+script = ExtResource("2_0ti0x")
+region_name = "腐草平原"
+region_id = "01"
+description = "吾曾行于此地，见幽草随风作浪，见星河照叶成辉。
+
+无人知晓变化始于何日。
+
+这片土地自愿拥抱了力量？
+
+草木于腐朽间再生。
+
+花朵于残骸中绽放。
+
+世人称其为 —— 腐草之原。
+
+然吾不愿如此称之......
+
+【某不愿透露姓名的吟游诗人】"
+metadata/_custom_type_script = "uid://t6wa705yd6gu"

@@ -1,7 +1,7 @@
 extends Control
 
-var player_scene = preload("res://scenes/enemies/player/player.tscn")
-const SLOT_SCENE = preload("res://scenes/pages/InventoryPages/Slot.tscn")
+var player_scene = preload("res://scenes/entities/player/player.tscn")
+const SLOT_SCENE = preload("res://scenes/pages/inventory_pages/Slot.tscn")
 const PAGE_SIZE:int = 12
 
 # 左侧物品栏页

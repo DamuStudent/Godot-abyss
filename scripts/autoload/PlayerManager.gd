@@ -1,7 +1,5 @@
 extends Node
 ## PlayerManager
-
-
 ## 信号
 
 # 最终属性变化
@@ -49,16 +47,18 @@ signal player_leg_id_change(player_leg_id:int)
 ## id保护
 var previous_weapon_id:int = 0
 
+
 ## 属性层（核心）
 # 1. 玩家永久基础属性（升级 / 天赋 / 局外成长）
 var base_stats = {
 	# 生存属性
 	"max_health": 100.0,					# 最大生命值
-	"health_regeneration": 0.0,				# 每秒生命恢复
-	"base_defense": 0.0,					# 基础防御力（用于减伤计算）
+	"health_regeneration": 1.0,				# 每秒生命恢复
+	"defense": 0.0,							# 基础防御力（用于减伤计算）
 	"damage_reduction": 0.0,				# 最终减伤比例
 	"max_barrier": 0.0,						# 最大护盾值
 	"barrier_regeneration": 0.0,			# 每秒护盾恢复
+	"dodge_chance": 0.0,						# 闪避率
 
 	# 攻击属性
 	"attack_power": 10.0,					# 攻击力（参与伤害计算）
@@ -75,7 +75,7 @@ var base_stats = {
 	"physical_damage": 0.0,					# 物理伤害加成
 	"fire_damage": 0.0,						# 火焰伤害加成
 	"ice_damage": 0.0,						# 冰霜伤害加成
-	"lightning_damage": 0.0,				# 雷电伤害加成
+	"electric_damage": 0.0,					# 雷电伤害加成
 	"poison_damage": 0.0,					# 毒素伤害加成
 	"global_elements_damage": 0.0,			# 所有元素伤害加成
 
@@ -91,6 +91,12 @@ var base_stats = {
 	"shock_chance": 0.0,					# 感电概率
 	"poison_chance": 1.0,					# 中毒概率
 	"bleed_chance": 1.0,					# 流血概率
+	
+	"resistance_physical": 0.0,				# 物理抗性
+	"resistance_fire": 0.0,					# 冰冻抗性
+	"resistance_poison": 0.0,				# 中毒抗性
+	"resistance_electric": 0.0,				# 雷电抗性
+	"resistance_ice": 0.0,					# 冰冻抗性
 
 	# 投射物属性
 	"projectile_count": 0,					# 额外投射物数量
@@ -204,6 +210,17 @@ func get_stat(stat_name: String):
 func get_final_stats() -> Dictionary:
 	return final_stats.duplicate(true)
 
+func get_final_resistance() -> Dictionary:
+	var data:Dictionary = {
+		"resistance_physical": get_stat("resistance_physical"),
+		"resistance_fire": get_stat("resistance_fire"),
+		"resistance_poison": get_stat("resistance_poison"),
+		"resistance_electric": get_stat("resistance_electric"),
+		"resistance_ice": get_stat("resistance_ice"),
+		"defense": get_stat("defense"),
+		"dodge_rate": get_stat("dodge_rate"),
+	}
+	return data
 
 ## 调试输出
 func print_final_stats():

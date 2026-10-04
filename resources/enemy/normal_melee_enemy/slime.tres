@@ -1,0 +1,146 @@
+[gd_resource type="Resource" script_class="NormalMeleeEnemyData" format=3 uid="uid://dwfwhvsuge7kh"]
+
+[ext_resource type="Script" uid="uid://dwxvhliwvi1g1" path="res://scripts/resources/enemy/normal_melee_enemy_data.gd" id="1_hxei5"]
+[ext_resource type="Texture2D" uid="uid://c3muslxipcai4" path="res://assets/art/enemies/史莱姆/史莱姆.png" id="2_h8ta8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vvac3"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jrts"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t44bs"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kj7ua"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkvki"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(0, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ja2r7"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(128, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_patsf"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(256, 128, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h8ta8"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(256, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbxtv"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(384, 256, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kugo3"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(0, 384, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5rphg"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(0, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1a131"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(128, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enfbd"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(256, 512, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xgn4t"]
+atlas = ExtResource("2_h8ta8")
+region = Rect2(128, 512, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kugo3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vvac3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jrts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t44bs")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kj7ua")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bkvki")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ja2r7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_patsf")
+}],
+"loop": false,
+"name": &"attack",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_h8ta8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbxtv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kugo3")
+}],
+"loop": false,
+"name": &"die",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5rphg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1a131")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_enfbd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xgn4t")
+}],
+"loop": true,
+"name": &"move",
+"speed": 7.0
+}]
+
+[resource]
+script = ExtResource("1_hxei5")
+enemy_id = "0001"
+display_name = "绿史莱姆"
+description = "史莱姆家族中最最普通的品种，它们平时喜欢吃腐草，偶尔也吃些苔藓、树叶之类的东西。若是有人愿意提供新鲜的肉食，它们自然也不会拒绝。毕竟，挑食是很不利于生存的。
+
+这种史莱姆性情温顺，攻击性一般，智力也一般。
+
+通常情况下，它们不会主动招惹冒险者。
+
+——除非冒险者刚好站在它面前。
+
+届时，它会迅速扑上去，努力把冒险者吃掉。
+
+根据目前的观察来看，冒险者的味道似乎还不错。
+
+【观察者·深渊生物观察记录】"
+sprite_frames = SubResource("SpriteFrames_kugo3")
+default_animation = &"move"
+resistance_physical = 0.5
+damage_profile = Dictionary[String, float]({
+"physical": 1.0
+})
+attack_await = 0.375
+metadata/_custom_type_script = "uid://dwxvhliwvi1g1"

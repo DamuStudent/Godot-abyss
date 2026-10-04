@@ -73,7 +73,7 @@ func load_weapon_resource() -> bool:
 	var resource_id = weapon_data.get("weapon_resource","000")
 
 	var path = "res://resources/weapons/weapon_%s.tres" % resource_id
-	print("WeaponManager:正在加载武器资源...资源路径：" + path)
+	# print("WeaponManager:正在加载武器资源...资源路径：" + path)
 
 	weapon_resource = load(path)
 
@@ -125,7 +125,7 @@ func rebuild_weapon_stats():
 	merge_stat_layer(affix_stats)
 	merge_stat_layer(special_effect_stats)
 
-	print("WeaponManager:武器最终属性：\n" + str(final_weapon_stats))
+	# print("WeaponManager:武器最终属性：\n" + str(final_weapon_stats))
 	PlayerManager.set_weapon_stats(
 		final_weapon_stats
 	)

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dbxevke75eoal"]
+
+[ext_resource type="Script" uid="uid://c1r5k56csajvl" path="res://scripts/region/region_template.gd" id="1_sov5u"]
+[ext_resource type="Script" uid="uid://bnm5fv2nsevgo" path="res://scripts/region/game_play.gd" id="2_7xa78"]
+[ext_resource type="Texture2D" uid="uid://bdrt8c41cq8kx" path="res://assets/art/level/level_1.png" id="3_0e2an"]
+[ext_resource type="Script" uid="uid://dl6dmf0svgl3c" path="res://scripts/region/enemy_spawner.gd" id="4_i5cts"]
+[ext_resource type="PackedScene" uid="uid://b07w7mbktd2k0" path="res://scenes/entities/enemies/normal/NormalMeleeEnemy.tscn" id="5_dvvq4"]
+
+[node name="RegionTemplate" type="Node2D" unique_id=1206208000]
+script = ExtResource("1_sov5u")
+
+[node name="GamePlay" type="Node2D" parent="." unique_id=622312246]
+script = ExtResource("2_7xa78")
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="GamePlay" unique_id=2113737792]
+position = Vector2(921, 536)
+
+[node name="EnemyContainer" type="Node2D" parent="GamePlay" unique_id=1876018681]
+
+[node name="Background" type="Node2D" parent="." unique_id=1355736483]
+z_index = -1
+
+[node name="Parallax2D" type="Parallax2D" parent="Background" unique_id=2077326238]
+repeat_size = Vector2(1024, 1024)
+
+[node name="TextureRect" type="TextureRect" parent="Background/Parallax2D" unique_id=726411742]
+offset_right = 1926.0
+offset_bottom = 1086.0
+texture = ExtResource("3_0e2an")
+stretch_mode = 1
+
+[node name="Manager" type="Node" parent="." unique_id=845711684]
+
+[node name="EnemySpawner" type="Node" parent="Manager" unique_id=568965295]
+script = ExtResource("4_i5cts")
+enemy_pools = Array[PackedScene]([ExtResource("5_dvvq4")])

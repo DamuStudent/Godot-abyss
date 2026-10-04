@@ -3,14 +3,23 @@
 [ext_resource type="Script" uid="uid://o8xc0w5elwm3" path="res://scripts/pages/main/main_root.gd" id="1_i5p1j"]
 [ext_resource type="Script" uid="uid://bprfjsueo5pc4" path="res://scripts/pages/main/main_background.gd" id="2_m7unh"]
 [ext_resource type="Texture2D" uid="uid://n0qtbomkr2wi" path="res://assets/art/light/light_2.png" id="3_k7ch2"]
-[ext_resource type="Texture2D" uid="uid://bv5wdf2qer7ga" path="res://assets/art/pages/main/main_1_1.png" id="4_01mgo"]
+[ext_resource type="Texture2D" uid="uid://df7e7orywvuyp" path="res://assets/art/pages/main/main/窗户后阴影.png" id="4_7ki28"]
+[ext_resource type="Texture2D" uid="uid://dyvoo1cq8tdnw" path="res://assets/art/pages/main/main/背景.png" id="5_ajwhs"]
+[ext_resource type="Texture2D" uid="uid://cwj3jl5syagvg" path="res://assets/art/pages/main/main/门后阴影.png" id="5_d5s7k"]
 [ext_resource type="Script" uid="uid://dhpbkhro7f3r3" path="res://scripts/pages/main/main_ui.gd" id="5_ffufw"]
+[ext_resource type="Texture2D" uid="uid://dmuj10xe811ik" path="res://assets/art/light/256x256 textures (64).png" id="5_t17c3"]
+[ext_resource type="Texture2D" uid="uid://c1bgjuaakknfa" path="res://assets/art/pages/main/main/大地.png" id="5_xt6pk"]
+[ext_resource type="Texture2D" uid="uid://g4ndmyqn1uiy" path="res://assets/art/light/256x256 textures (1).png" id="6_5rlaa"]
 [ext_resource type="Script" uid="uid://cypjtdo0poxn0" path="res://scripts/pages/main/left_menu_container.gd" id="6_k7ch2"]
 [ext_resource type="PackedScene" uid="uid://dsss4kdcmg2ch" path="res://scenes/pages/main/button/MenuButton.tscn" id="6_t2up2"]
+[ext_resource type="Texture2D" uid="uid://bo7m5kthoqw00" path="res://assets/art/pages/main/main/右门框.png" id="7_d5s7k"]
+[ext_resource type="Texture2D" uid="uid://dwhgrsj6qnfwj" path="res://assets/art/pages/main/main/店铺主体.png" id="8_ujhpr"]
 [ext_resource type="Texture2D" uid="uid://cvn0owr0yygec" path="res://assets/art/ui/button/scene_test_1.png" id="9_01mgo"]
 [ext_resource type="Texture2D" uid="uid://q3wpsn3lfo38" path="res://assets/art/ui/border/focus_1.png" id="9_t2up2"]
 [ext_resource type="Texture2D" uid="uid://bb2kn3werd7km" path="res://assets/art/ui/border/border_1.png" id="10_ffufw"]
 [ext_resource type="Texture2D" uid="uid://dyyi4v5hv2iv1" path="res://assets/art/ui/border/箭头按钮_1.png" id="10_t2up2"]
+[ext_resource type="Texture2D" uid="uid://mq72f3p071jm" path="res://assets/art/light/256x256 textures (24).png" id="11_ujhpr"]
+[ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="17_5rlaa"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_58qvy"]
 lifetime_randomness = 0.3
@@ -117,23 +126,119 @@ animations = [{
 "speed": 10.0
 }]
 
-[node name="MainRoot" type="Node2D" unique_id=573436372]
+[node name="MainRoot" type="Control" unique_id=1277834557]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_i5p1j")
 
 [node name="MainBackground" type="Node2D" parent="." unique_id=982414110]
 script = ExtResource("2_m7unh")
 metadata/_edit_lock_ = true
 
-[node name="Node2D" type="Node2D" parent="MainBackground" unique_id=537783718]
-position = Vector2(960, 540)
-
-[node name="PlayerSpawnPoint" type="Marker2D" parent="MainBackground/Node2D" unique_id=1215149720]
-position = Vector2(-9, 364)
+[node name="Shop" type="Node2D" parent="MainBackground" unique_id=1879380375]
 metadata/_edit_lock_ = true
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="MainBackground/Node2D" unique_id=621784720]
+[node name="背景" type="Sprite2D" parent="MainBackground/Shop" unique_id=2079931380]
+z_index = -20
+position = Vector2(0, -25)
+scale = Vector2(4, 4.0925927)
+texture = ExtResource("5_ajwhs")
+offset = Vector2(240, 135)
+metadata/_edit_lock_ = true
+
+[node name="窗户后阴影" type="Sprite2D" parent="MainBackground/Shop" unique_id=1303487650]
+light_mask = 4
+z_index = -10
+position = Vector2(0, -25)
+scale = Vector2(4, 4.0925927)
+texture = ExtResource("4_7ki28")
+offset = Vector2(240, 135)
+metadata/_edit_lock_ = true
+
+[node name="Player1" type="Node2D" parent="MainBackground/Shop" unique_id=1526106597]
+metadata/_edit_lock_ = true
+
+[node name="PlayerSpawnPoint" type="Marker2D" parent="MainBackground/Shop/Player1" unique_id=1215149720]
+position = Vector2(525, 647)
+
+[node name="门后阴影" type="Sprite2D" parent="MainBackground/Shop" unique_id=1046029217]
+light_mask = 4
+z_index = 10
+position = Vector2(0, -25)
+scale = Vector2(4, 4.0925927)
+texture = ExtResource("5_d5s7k")
+offset = Vector2(240, 135)
+metadata/_edit_lock_ = true
+
+[node name="大地" type="Sprite2D" parent="MainBackground/Shop" unique_id=2029231849]
+z_index = 20
+scale = Vector2(4, 4)
+texture = ExtResource("5_xt6pk")
+offset = Vector2(240, 135)
+metadata/_edit_lock_ = true
+
+[node name="右门框" type="Sprite2D" parent="MainBackground/Shop" unique_id=2075529052]
+light_mask = 3
+visibility_layer = 3
+z_index = 30
+position = Vector2(0, -1.9073486e-06)
+scale = Vector2(4, 4.0000005)
+texture = ExtResource("7_d5s7k")
+offset = Vector2(240, 135)
+metadata/_edit_lock_ = true
+
+[node name="Player2" type="Node2D" parent="MainBackground/Shop" unique_id=1473213676]
+z_index = 40
+
+[node name="PlayerFlyPoint" type="Marker2D" parent="MainBackground/Shop/Player2" unique_id=216944752]
+position = Vector2(761, 725)
+
+[node name="店铺主体" type="Sprite2D" parent="MainBackground/Shop" unique_id=1401304208]
+light_mask = 3
+visibility_layer = 3
+z_index = 50
+position = Vector2(0, -1.9073486e-06)
+scale = Vector2(4, 4.0000005)
+texture = ExtResource("8_ujhpr")
+offset = Vector2(240, 135)
+metadata/_edit_lock_ = true
+
+[node name="窗户外暖光" type="PointLight2D" parent="MainBackground/Shop" unique_id=2066624089]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(521.5, 563)
+scale = Vector2(2.0585938, 1.4531246)
+color = Color(1, 1, 0.3882353, 1)
+energy = 1.09
+range_item_cull_mask = 2
+texture = ExtResource("5_t17c3")
+
+[node name="室内光" type="PointLight2D" parent="MainBackground/Shop" unique_id=2139628052]
+light_mask = 2
+visibility_layer = 2
+position = Vector2(525, 388)
+scale = Vector2(1.736328, 2.2324216)
+color = Color(1, 1, 0.3882353, 1)
+energy = 2.48
+range_item_cull_mask = 4
+texture = ExtResource("6_5rlaa")
+
+[node name="特效" type="PointLight2D" parent="MainBackground/Shop" unique_id=676139012]
+position = Vector2(1916.3717, 1075.8228)
+rotation = 1.5707964
+scale = Vector2(8.956135, 7.7789173)
+color = Color(0.77898335, 0, 0.20902273, 1)
+energy = 4.0
+texture = ExtResource("11_ujhpr")
+
+[node name="Effects" type="Node2D" parent="MainBackground" unique_id=537783718]
+position = Vector2(960, 540)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="MainBackground/Effects" unique_id=621784720]
 light_mask = 0
 z_index = 100
+position = Vector2(676, 74.999985)
+rotation = 0.2617994
 amount = 25
 lifetime = 9.0
 preprocess = 3.0
@@ -141,7 +246,8 @@ explosiveness = 0.2
 randomness = 0.14
 process_material = SubResource("ParticleProcessMaterial_58qvy")
 
-[node name="ColorRect" type="ColorRect" parent="MainBackground/Node2D" unique_id=1903558193]
+[node name="ColorRect" type="ColorRect" parent="MainBackground/Effects" unique_id=1903558193]
+visible = false
 custom_minimum_size = Vector2(1920, 1080)
 offset_left = -960.0
 offset_top = -540.0
@@ -149,17 +255,23 @@ offset_right = 960.0
 offset_bottom = 540.0
 color = Color(0, 0, 0, 0.47843137)
 
-[node name="PointLight2D" type="PointLight2D" parent="MainBackground/Node2D" unique_id=2066624089]
-position = Vector2(0, 449)
-scale = Vector2(3.03064, 2.3383791)
+[node name="PointLight2D2" type="PointLight2D" parent="MainBackground/Effects" unique_id=1063617258]
+visible = false
+position = Vector2(-329, 364)
+rotation = 1.0471976
+scale = Vector2(9.188703, 3.762107)
 color = Color(0.23994872, 0.1908252, 0.5943705, 1)
 energy = 5.93
 texture = ExtResource("3_k7ch2")
 
-[node name="Background" type="Sprite2D" parent="MainBackground" unique_id=2115347353]
-scale = Vector2(2, 2)
-texture = ExtResource("4_01mgo")
-offset = Vector2(480, 270)
+[node name="PointLight2D3" type="PointLight2D" parent="MainBackground/Effects" unique_id=1513981207]
+visible = false
+position = Vector2(314, -125)
+rotation = 1.0471976
+scale = Vector2(9.188703, 3.762107)
+color = Color(0.23994872, 0.1908252, 0.5943705, 1)
+energy = 8.2
+texture = ExtResource("3_k7ch2")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1106832859]
 
@@ -171,6 +283,7 @@ offset_bottom = 40.0
 script = ExtResource("5_ffufw")
 
 [node name="Overlay" type="ColorRect" parent="UI/MainUI" unique_id=555241273]
+visible = false
 layout_mode = 0
 offset_left = -91.0
 offset_top = -66.0
@@ -249,7 +362,7 @@ idle_texture = ExtResource("9_01mgo")
 
 [node name="MenuButton2" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer/LeftScorllMenu" unique_id=1096867301 instance=ExtResource("6_t2up2")]
 layout_mode = 1
-target_scene = "res://scenes/pages/InventoryPages/InventoryPage.tscn"
+target_scene = "res://scenes/pages/inventory_pages/InventoryPage.tscn"
 
 [node name="MenuButton3" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer/LeftScorllMenu" unique_id=872483503 instance=ExtResource("6_t2up2")]
 layout_mode = 1
@@ -338,7 +451,30 @@ sprite_frames = SubResource("SpriteFrames_48r2t")
 autoplay = "default"
 frame_progress = 0.097950794
 
+[node name="Button1" type="Button" parent="UI/MainUI" unique_id=1156581204]
+layout_mode = 0
+offset_left = 1376.0
+offset_top = 982.0
+offset_right = 1622.0
+offset_bottom = 1061.0
+theme_override_fonts/font = ExtResource("17_5rlaa")
+theme_override_font_sizes/font_size = 30
+text = "来杯好茶？"
+
+[node name="Button2" type="Button" parent="UI/MainUI" unique_id=86419865]
+layout_mode = 0
+offset_left = 1649.0
+offset_top = 982.0
+offset_right = 1895.0
+offset_bottom = 1061.0
+theme_override_fonts/font = ExtResource("17_5rlaa")
+theme_override_font_sizes/font_size = 30
+text = "直面深渊！"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=972120081]
+
 [connection signal="gui_input" from="UI/MainUI/Overlay" to="UI/MainUI" method="_on_overlay_gui_input"]
 [connection signal="pressed" from="UI/MainUI/LeftButton" to="UI/MainUI" method="_on_left_button_pressed"]
 [connection signal="gui_input" from="UI/MainUI/LeftSideMenu/LeftMenuContainer/UpButton" to="UI/MainUI/LeftSideMenu/LeftMenuContainer" method="_on_up_button_gui_input"]
 [connection signal="gui_input" from="UI/MainUI/LeftSideMenu/LeftMenuContainer/DownButton" to="UI/MainUI/LeftSideMenu/LeftMenuContainer" method="_on_down_button_gui_input"]
+[connection signal="pressed" from="UI/MainUI/Button2" to="MainBackground" method="_on_button_2_pressed"]

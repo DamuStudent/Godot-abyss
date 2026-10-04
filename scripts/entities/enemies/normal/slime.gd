@@ -1,3 +1,13 @@
+
+
+
+
+## 该资源已弃用
+
+
+
+
+
 extends CharacterBody2D
 
 @onready var floating_text_scene: PackedScene = preload("res://scenes/ui/floating_damage_text.tscn")
@@ -8,6 +18,9 @@ extends CharacterBody2D
 @onready var enemy_chase_component: EnemyChaseComponent = $EnemyChaseComponent
 @onready var animation_player: AnimationPlayer = $Node2D/AnimationPlayer
 @onready var sprite: Sprite2D = $Node2D/Sprite2D
+
+
+
 
 # 敌人状态枚举
 enum EnemyState {

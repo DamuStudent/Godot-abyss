@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://b7st4px2p8wmy"]
+
+[ext_resource type="Texture2D" uid="uid://bwvjk7i86ukd1" path="res://assets/art/region/map/map.png" id="1_kulny"]
+[ext_resource type="Script" uid="uid://cqcb7a00l0k4n" path="res://scripts/pages/regionSelectPages/region_select_page.gd" id="1_vfuyt"]
+[ext_resource type="Texture2D" uid="uid://bwwfirld5wkv3" path="res://assets/art/region/map/指南针-1.png" id="2_5ea1t"]
+[ext_resource type="Script" uid="uid://drue7m8icfqmu" path="res://scripts/pages/regionSelectPages/bigRegionMap/big_region_01_map.gd" id="2_7xmjs"]
+[ext_resource type="Texture2D" uid="uid://b3t8wal4uhdbd" path="res://assets/art/region/map/腐草平原.png" id="2_8ifys"]
+[ext_resource type="PackedScene" uid="uid://dbjesqci0d5nk" path="res://scenes/pages/region_select_pages/button/RegionPointButton.tscn" id="3_wmehh"]
+[ext_resource type="Texture2D" uid="uid://hgbu6iwnv1lm" path="res://assets/art/region/map/指南针-2.png" id="5_wmehh"]
+[ext_resource type="Script" uid="uid://cuqmb7hy2656u" path="res://scripts/pages/regionSelectPages/region_detail.gd" id="7_3qg7i"]
+[ext_resource type="FontFile" uid="uid://b2joix2fq0tc6" path="res://assets/fonts/HanYiXiangSu-11px-U/HYPixel11pxU-2.ttf" id="7_blrr6"]
+
+[node name="RegionSelectPage" type="Control" unique_id=1614638693]
+z_index = 10
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("1_vfuyt")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1253400672]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0, 0, 0, 0.43529412)
+
+[node name="Map" type="Control" parent="." unique_id=507294622]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Map" unique_id=1243146026]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 40.0
+offset_bottom = 20.0
+grow_vertical = 2
+texture = ExtResource("1_kulny")
+
+[node name="RotgrassPlains" type="Control" parent="Map" unique_id=870047999]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_7xmjs")
+
+[node name="TextureRect2" type="TextureRect" parent="Map/RotgrassPlains" unique_id=1353450858]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 1920.0
+offset_bottom = 1060.0
+grow_vertical = 2
+texture = ExtResource("2_8ifys")
+
+[node name="RegionPointButton" parent="Map/RotgrassPlains" unique_id=1595514154 instance=ExtResource("3_wmehh")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 560.0
+offset_top = 426.0
+offset_right = 633.0
+offset_bottom = 472.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="SelectButton" type="Control" parent="Map" unique_id=1488845278]
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -560.0
+offset_top = -577.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="指南针" type="TextureRect" parent="Map/SelectButton" unique_id=2018504426]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -273.6
+offset_right = 228.0
+offset_bottom = 273.6
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5ea1t")
+
+[node name="指南针2" type="TextureRect" parent="Map/SelectButton" unique_id=1678306261]
+modulate = Color(1, 1, 1, 0.18039216)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -228.0
+offset_top = -273.6
+offset_right = 228.0
+offset_bottom = 273.6
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_wmehh")
+
+[node name="RegionDetail" type="Control" parent="." unique_id=43139290]
+visible = false
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -667.0
+offset_top = -446.0
+offset_right = 667.0
+offset_bottom = 446.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("7_3qg7i")
+
+[node name="黑幕遮罩" type="ColorRect" parent="RegionDetail" unique_id=536836990]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.34901962)
+
+[node name="ColorRect2" type="ColorRect" parent="RegionDetail" unique_id=618757979]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -738.0
+offset_top = -419.5
+offset_right = 738.0
+offset_bottom = 419.5
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.96724623, 0.77376926, 0.38001272, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RegionDetail/ColorRect2" unique_id=844729409]
+layout_mode = 0
+offset_right = 1476.0
+offset_bottom = 839.5
+
+[node name="RegionName" type="Label" parent="RegionDetail/ColorRect2/VBoxContainer" unique_id=2056287682]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_blrr6")
+theme_override_font_sizes/font_size = 64
+text = "幽光草甸"
+
+[node name="RegionName2" type="Label" parent="RegionDetail/ColorRect2/VBoxContainer" unique_id=475985731]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_blrr6")
+text = "幽光草甸"
+
+[node name="Button" type="Button" parent="RegionDetail/ColorRect2" unique_id=1434047125]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -674.0
+offset_top = -83.5
+offset_right = -584.0
+offset_bottom = -32.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("7_blrr6")
+theme_override_font_sizes/font_size = 32
+text = "前 往"
+
+[node name="Button2" type="Button" parent="RegionDetail/ColorRect2" unique_id=573177884]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 695.0
+offset_top = -838.5
+offset_right = 736.0
+offset_bottom = -787.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("7_blrr6")
+theme_override_font_sizes/font_size = 32
+text = "X"

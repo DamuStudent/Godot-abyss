@@ -7,12 +7,44 @@ var scale_tween: Tween
 
 
 func display_damage_text(final_damage:Dictionary) -> void:
-	if final_damage.is_dot:
-		dot_damage(final_damage)
-	else:	
-		normal_damage(final_damage)
+	if final_damage.get("dodge",false):
+		dodge_text()
+		return
+		
+	if final_damage.get("is_dot",null):
+		dot_damage_text(final_damage)
+	else:
+		if final_damage.get("is_player",false):
+			player_damage_text(final_damage)
+		else:
+			normal_damage_text(final_damage)
+		
 
-func normal_damage(final_damage:Dictionary):
+## 对玩家造成普通伤害
+func player_damage_text(final_damage:Dictionary):
+	
+	scale = Vector2.ZERO
+	
+	var total_damage = str(final_damage.get("total_damage",666))
+	
+	label.text = total_damage
+	label.modulate = Color(0.337, 1.0, 1.0, 1.0)  
+		
+	position_tween = create_tween()
+	scale_tween = create_tween()
+	
+	position_tween.tween_property(self,"global_position",global_position + Vector2.UP * 200,0.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_tween.tween_property(self,"scale",Vector2.ONE * 8,0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_tween.tween_property(self,"scale",Vector2.ONE * 4,0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	
+	position_tween.tween_property(self,"global_position",global_position + Vector2.UP * 320,0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_tween.tween_property(self,"scale",Vector2.ZERO,0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	
+	position_tween.tween_callback(queue_free)
+	
+
+## 对敌人造成普通伤害
+func normal_damage_text(final_damage:Dictionary):
 	
 	scale = Vector2.ZERO
 	
@@ -37,8 +69,8 @@ func normal_damage(final_damage:Dictionary):
 	
 	position_tween.tween_callback(queue_free)
 	
-	
-func dot_damage(final_damage: Dictionary):
+## dot伤害
+func dot_damage_text(final_damage: Dictionary):
 
 	scale = Vector2.ZERO
 
@@ -117,3 +149,23 @@ func dot_damage(final_damage: Dictionary):
 	# 销毁
 	# =====================================================
 	tween.tween_callback(queue_free)
+
+## 闪避
+func dodge_text():
+	
+	scale = Vector2.ZERO
+	
+	label.text = "miss"
+	label.modulate = Color(1, 1, 1, 1.0)  
+		
+	position_tween = create_tween()
+	scale_tween = create_tween()
+	
+	position_tween.tween_property(self,"global_position",global_position + Vector2.UP * 200,0.3).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_tween.tween_property(self,"scale",Vector2.ONE * 5,0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_tween.tween_property(self,"scale",Vector2.ONE * 3,0.15).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	
+	position_tween.tween_property(self,"global_position",global_position + Vector2.UP * 320,0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	scale_tween.tween_property(self,"scale",Vector2.ZERO,0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+	
+	position_tween.tween_callback(queue_free)

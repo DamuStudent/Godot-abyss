@@ -17,6 +17,7 @@ func _physics_process(delta: float) -> void:
 	update_timer = 0.0
 
 
+## 外部异常添加函数
 func process_status_effects(effects:Array) -> void:
 	if effects.is_empty():
 		return
@@ -24,8 +25,10 @@ func process_status_effects(effects:Array) -> void:
 		add_status_effect(effect)
 
 
+## 添加异常
 func add_status_effect(new_effect:Dictionary) -> void:
-	if enemy.enemy_data.get("enemy_status_immunities", []).has(new_effect["type"]):
+	# 是否免疫
+	if enemy.enemy_data_dic.get("enemy_status_immunities", []).has(new_effect["type"]):
 		return
 
 	for effect in active_effects:
@@ -39,6 +42,7 @@ func add_status_effect(new_effect:Dictionary) -> void:
 				effect["remaining_time"] = effect["duration"]
 			return
 
+	# 如果异常库里没有匹配则新建
 	var effect_instance = new_effect.duplicate(true)
 	effect_instance["remaining_time"] = effect_instance["duration"]
 	effect_instance["elapsed"] = 0.0
@@ -47,6 +51,7 @@ func add_status_effect(new_effect:Dictionary) -> void:
 	on_effect_apply(effect_instance)
 
 
+## 每0.1秒更新一次异常状态
 func update_status_effects(delta: float) -> void:
 	for effect in active_effects.duplicate():
 		effect["remaining_time"] -= delta
@@ -60,7 +65,7 @@ func update_status_effects(delta: float) -> void:
 		if effect["remaining_time"] <= 0:
 			remove_status_effect(effect)
 
-
+## 结算一次异常伤害
 func trigger_dot(effect: Dictionary) -> void:
 	var damage_packet = {
 		"damage_types": {
@@ -91,6 +96,7 @@ func on_effect_remove(effect: Dictionary) -> void:
 				enemy.enemy_data["enemy_move_speed"] = effect["original_speed"]
 
 
+## 某一异常状态的层数
 func get_effect_stack(effect_type: String) -> int:
 	for effect in active_effects:
 		if effect["type"] == effect_type:

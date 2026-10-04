@@ -34,13 +34,35 @@ func get_items(item_type: String) -> Array:
 
 
 ## 装备逻辑入口（以后接战斗系统）
-func use_weapon(weapon_id: int) -> void:
+## 选择武器
+func use_weapon(id: int) -> void:
 	# 这里先只做逻辑占位
-	if PlayerManager.player_weapon_id == weapon_id:
-		return
-	else:
-		PlayerManager.player_weapon_id = weapon_id
+	PlayerManager.player_weapon_id = id
 
+## 卸下武器
+func remove_weapon() -> void:
+	# 这里先只做逻辑占位
+	PlayerManager.player_weapon_id = 1
+
+## 穿戴防具
+func use_armor(id:int,slot:String) -> void:
+	match slot:
+		"helmet":
+			PlayerManager.player_helmet_id = id
+		"chest":
+			PlayerManager.player_chest_id = id
+		"leg":
+			PlayerManager.player_leg_id = id
+
+## 卸下防具
+func remove_armor(slot:String) -> void:
+	match slot:
+		"helmet":
+			PlayerManager.player_helmet_id = -1
+		"chest":
+			PlayerManager.player_chest_id = -1
+		"leg":
+			PlayerManager.player_leg_id = -1
 
 # 金币/钻石处理
 func _add_currency(data: Dictionary) -> void:
@@ -50,7 +72,7 @@ func _add_currency(data: Dictionary) -> void:
 
 # 查询所有武器
 func find_all_weapon() -> Array:
-	return DatabaseManager.select_playerWeapons_all()
+	return DatabaseManager.select_playerWeapons_all();
 
 # 查询单个武器（按ID）
 func find_weapon_by_id(id: int) -> Dictionary:
@@ -79,3 +101,11 @@ func find_armor_by_rarity_stage_id(rarity:int,stage_id:String) -> Array:
 	else:
 		#print(p)
 		return p
+		
+		
+		
+## 材料
+
+## 添加材料
+func add_material(instance: MaterialInstance) -> void:
+	items["material"].append(instance)

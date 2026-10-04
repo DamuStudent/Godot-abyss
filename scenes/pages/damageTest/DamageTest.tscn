@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://bp10qjasjddjp"]
 
 [ext_resource type="Script" uid="uid://br2by2id0bnpl" path="res://scripts/pages/damageTest/DamageTest.gd" id="1_01ull"]
-[ext_resource type="PackedScene" uid="uid://cqgntba4jq6n0" path="res://scenes/enemies/enemy_test/enemy_test.tscn" id="2_rwf26"]
-[ext_resource type="PackedScene" uid="uid://d0pgjosfqdsxn" path="res://scenes/enemies/enemies/normal/Slime.tscn" id="3_rwf26"]
+[ext_resource type="PackedScene" uid="uid://cqgntba4jq6n0" path="res://scenes/entities/enemy_test/enemy_test.tscn" id="2_rwf26"]
+[ext_resource type="PackedScene" uid="uid://d0pgjosfqdsxn" path="res://scenes/entities/enemies/normal/Slime_1.tscn" id="3_rwf26"]
 
 [node name="DamageTestRoot" type="Node2D" unique_id=288052263]
 script = ExtResource("1_01ull")

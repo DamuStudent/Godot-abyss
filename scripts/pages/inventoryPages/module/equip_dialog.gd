@@ -21,19 +21,11 @@ func _on_equip_button_1_pressed() -> void:
 			queue_free()
 			return
 		1:
-			PlayerManager.player_weapon_id = id
+			ItemManager.use_weapon(id)
 			queue_free()
 		2:
-			match slot:
-				"helmet":
-					PlayerManager.player_helmet_id = id
-					queue_free()
-				"chest":
-					PlayerManager.player_chest_id = id
-					queue_free()
-				"leg":
-					PlayerManager.player_leg_id = id
-					queue_free()
+			ItemManager.use_armor(id,slot)
+			queue_free()
 			
 ## 卸下
 func _on_equip_button_2_pressed() -> void:
@@ -43,19 +35,11 @@ func _on_equip_button_2_pressed() -> void:
 			queue_free()
 			return
 		1:
-			PlayerManager.player_weapon_id = 1
+			ItemManager.remove_weapon()
 			queue_free()
 		2:
-			match slot:
-				"helmet":
-					PlayerManager.player_helmet_id = -1
-					queue_free()
-				"chest":
-					PlayerManager.player_chest_id = -1
-					queue_free()
-				"leg":
-					PlayerManager.player_leg_id = -1
-					queue_free()
+			ItemManager.remove_armor(slot)
+			queue_free()
 			
 
 

@@ -1,6 +1,11 @@
 extends CharacterBody2D
 class_name Player
 
+# 伤害飘字
+@onready var floating_text_scene: PackedScene = preload("res://scenes/ui/floating_damage_text.tscn")
+# 异常状态
+@onready var status_effect_component: StatusComponent = $StatusEffectComponent
+@onready var hurt_box: Area2D = $HurtBox
 
 @onready var 左腿目标: Marker2D = $视觉容器/IK/左腿目标
 @onready var 右腿目标: Marker2D = $视觉容器/IK/右腿目标
@@ -17,12 +22,15 @@ class_name Player
 @onready var find_enemy: Area2D = $FindEnemy
 @onready var find_enemy_timer: Timer = $FindEnemyTimer
 
+@onready var 左手: Bone2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左手
+
+
 @onready var 头: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/头/头
 @onready var 身体: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/身体
 @onready var 右臂1: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/右臂/右臂1
 @onready var 右臂2: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/右臂/右手/右臂2
 @onready var 左臂1: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左臂1
-@onready var 左臂2: Bone2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左手
+@onready var 左臂2: Sprite2D = $视觉容器/Skeleton2D/胯部/身体/左臂/左手/左臂2
 @onready var 右腿: Sprite2D = $视觉容器/Skeleton2D/胯部/右腿/右腿
 @onready var 左腿: Sprite2D = $视觉容器/Skeleton2D/胯部/左腿/左腿
 
@@ -64,7 +72,6 @@ var can_find_enemies:bool = true	# 是否可以寻找敌人，如果不能寻找
 enum Mode {
 	GAME,
 	PREVIEW,
-	NOWEAPON
 }
 
 var mode:Mode = Mode.GAME
@@ -72,7 +79,15 @@ var mode:Mode = Mode.GAME
 # 输入方向
 var input_vector: Vector2 = Vector2.ZERO
 
+# 战斗数据：
+var player_data_in_fight:Dictionary
+
+
+
 func _ready() -> void:
+	init_fight_data()					# 初始化玩家战斗数据
+	PlayerManager.final_stats_changed.connect(_on_final_stats_changed)
+
 	PlayerManager.player_weapon_id_change.connect(add_weapon_to_hand)
 	PlayerManager.player_helmet_id_change.connect(add_helmet)
 	PlayerManager.player_chest_id_change.connect(add_chest)
@@ -83,6 +98,7 @@ func _ready() -> void:
 	add_chest(PlayerManager.player_chest_id)
 	add_leg(PlayerManager.player_leg_id)
 	
+	hurt_box.add_to_group("player_hurtbox")
 	
 	
 	animation_player.play("idle")
@@ -97,6 +113,7 @@ func _ready() -> void:
 	find_enemy.body_exited.connect(_on_enemy_exited)
 	#pass
 	
+## 设置玩家模式
 func set_mode(new_mode:Mode) -> void:
 	mode = new_mode
 
@@ -114,18 +131,32 @@ func set_mode(new_mode:Mode) -> void:
 			#set_process_input(false)
 			#set_physics_process(false)
 			set_camera_enabled(false)
-		
-		Mode.NOWEAPON:
-			can_move = true
-			can_find_enemies = false
-			set_process(true)
-			set_physics_process(true)
-			set_camera_enabled(true)
-			
+		#
+		#Mode.NOWEAPON:
+			#can_move = true
+			#can_find_enemies = false
+			#set_process(true)
+			#set_physics_process(true)
+			#set_camera_enabled(true)
 
-## 方法1：添加新的武器，如果有旧武器则删掉
+
+## 初始化玩家属性
+func init_fight_data() -> void:
+	player_data_in_fight = PlayerManager.get_final_stats()
+	player_data_in_fight["current_health"] = player_data_in_fight["max_health"]
+	player_data_in_fight["current_barrier"] = player_data_in_fight["max_barrier"]
+
+## 更新玩家属性
+func _on_final_stats_changed() -> void:
+	var data = PlayerManager.get_final_stats()
+	for key in data:
+		player_data_in_fight[key] = data[key]
+	player_data_in_fight["current_health"] = min(player_data_in_fight["current_health"],player_data_in_fight["max_health"])
+	player_data_in_fight["current_barrier"] = min(player_data_in_fight["current_barrier"],player_data_in_fight["max_barrier"])
+
+## 添加新的武器，如果有旧武器则删掉
 func add_weapon_to_hand(weapon_id: int):
-	for child in 左臂2.get_children():
+	for child in 左手.get_children():
 		if child.is_in_group("weapon"):		# 检查节点是否属于 "weapon" 组
 			child.queue_free()				# 删除
 
@@ -134,13 +165,13 @@ func add_weapon_to_hand(weapon_id: int):
 		print(get_scene_file_path()+"：武器实例为空")
 		return
 	# 将武器添加到手部子节点
-	左臂2.add_child(weapon_instance)
+	左手.add_child(weapon_instance)
 	# 调整武器位置（根据手部动画偏移）
 	weapon_instance.position.x = 311
 	weapon_instance.position.y = -55
 	weapon_instance.rotation_degrees = 90
 	
-	if 左臂2.has_node("Weapon"):
+	if 左手.has_node("Weapon"):
 		print(get_scene_file_path()+"： 武器获取正常！")
 	else:
 		printerr(get_scene_file_path()+"：未获取到武器！")
@@ -183,7 +214,8 @@ func add_helmet(helmet_id:int):
 	
 	if resource.should_hide:
 		头.visible = false
-
+	else:
+		头.visible = true
 
 func add_chest(chest_id:int):
 	# 清空所有胸甲节点
@@ -260,6 +292,16 @@ func add_chest(chest_id:int):
 
 	if resource.should_hide:
 		身体.visible = false
+		左臂1.visible = false
+		左臂2.visible = false
+		右臂1.visible = false
+		右臂2.visible = false
+	else:
+		身体.visible = true
+		左臂1.visible = true
+		左臂2.visible = true
+		右臂1.visible = true
+		右臂2.visible = true
 
 func add_leg(leg_id:int):
 # 清空所有护腿节点
@@ -301,6 +343,9 @@ func add_leg(leg_id:int):
 	if resource.should_hide:
 		左腿.visible = false
 		右腿.visible = false
+	else:
+		左腿.visible = true
+		右腿.visible = true
 
 ## 辅助方法
 func _add_armor_part(container: Node,sprite_frames: SpriteFrames,texture: Texture2D,offset: Vector2,rotation: float,scale: Vector2):
@@ -324,7 +369,43 @@ func _add_armor_part(container: Node,sprite_frames: SpriteFrames,texture: Textur
 		sprite.scale = scale
 		container.add_child(sprite)
 
+## 受到伤害
+func take_damage(damage_packet:Dictionary):
+	# 计算最终伤害
+	var final_damage:Dictionary = DamageManager.resolve_damage_types(damage_packet,PlayerManager.get_final_resistance(),self)
+	# 显示伤害飘字
+	damage_text(final_damage)
+	# 处理异常状态
+	if damage_packet.has("status_effects"):
+		process_status_effects(damage_packet.get("status_effects", {}))
+	# 扣除生命值
+	player_data_in_fight["current_health"] -= final_damage["total_damage"]
+	# 死亡检测
+	if player_data_in_fight["current_health"] <= 0:
+		die()
 
+
+## 异常状态添加
+func process_status_effects(status_effects:Array):
+	status_effect_component.process_status_effects(status_effects)
+
+
+## 创建伤害飘字方法
+func damage_text(damage:Dictionary):
+	var floating_text: Node2D = floating_text_scene.instantiate()
+	get_parent().add_child(floating_text)
+	floating_text.global_position = global_position + Vector2.UP * 16
+	damage["is_player"] = true
+	floating_text.display_damage_text(damage)
+
+
+## 死亡方法
+func die():
+	set_process(false)
+	set_physics_process(false)
+	animation_player.play("die")
+	await get_tree().create_timer(1.0).timeout
+	queue_free()
 
 ## 方法2：监听所有的输入事件
 func _input(event: InputEvent):

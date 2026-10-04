@@ -24,12 +24,14 @@ SceneManager="*uid://c220d2atrlgu2"
 DamageManager="*uid://dmxj8no1kpc8e"
 ItemManager="*uid://djvwr2nlg6kgc"
 ArmorManager="*uid://b45gjmit0f54p"
+GameManager="*uid://dusdeocq0lpkq"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/borderless=true
+window/stretch/mode="canvas_items"
 
 [file_customization]
 
@@ -68,7 +70,10 @@ down={
 
 2d_physics/layer_1="enemies"
 2d_physics/layer_2="player_hitbox"
-2d_physics/layer_3="enemy_hurtbox"
+2d_physics/layer_3="player_hurtbox"
+2d_physics/layer_4="enemy_hitbox"
+2d_physics/layer_5="enemy_hurtbox"
+2d_physics/layer_6="player"
 
 [physics]
 

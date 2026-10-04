@@ -16,5 +16,4 @@ equip_texture_left_arm_1 = ExtResource("2_rxvm2")
 equip_texture_left_arm_2 = ExtResource("3_yu0ve")
 equip_texture_right_arm_1 = ExtResource("4_w532f")
 equip_texture_right_arm_2 = ExtResource("5_bcstj")
-should_hide = true
 metadata/_custom_type_script = "uid://jhuru2p402cf"

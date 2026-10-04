@@ -5,7 +5,7 @@ signal slot_pressed(data,resource)
 
 @onready var item_icon: TextureRect = $ItemIcon
 ## 弹窗
-const EQUIP_DIALOG_SCENE = preload("res://scenes/pages/InventoryPages/EquipDialog.tscn")
+const EQUIP_DIALOG_SCENE = preload("res://scenes/pages/inventory_pages/EquipDialog.tscn")
 
 ## 格子类型，1 代表 武器格子，2 代表 防具格子，3 代表 饰品格子，4 代表 材料格子，5 代表 其他格子，0 作为初始化占位符
 var type:int = 0	
