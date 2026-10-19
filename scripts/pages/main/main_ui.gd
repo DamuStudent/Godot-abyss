@@ -4,6 +4,7 @@ extends Control
 @onready var overlay: ColorRect = $Overlay					# 遮罩
 @onready var left_button: Button = $LeftButton				# 按钮
 @onready var main_background: Node2D = $"../../MainBackground"
+@onready var current_time: Label = $CurrentTime
 
 const MENU_WIDTH = 420
 
@@ -18,6 +19,12 @@ func _ready():
 	left_side_menu.position.y = 0
 	overlay.visible = false
 	overlay.modulate.a = 0.0
+	
+	# 初始化时间
+	TimeManager.time_changed.connect(_on_time_changed)
+	_on_time_changed()
+
+	
 
 func toggle_left_menu():
 	if tween:
@@ -49,6 +56,12 @@ func _on_overlay_gui_input(event):
 	if event is InputEventMouseButton and event.pressed:
 		if is_left_open:
 			toggle_left_menu()
+
+## 时间变化
+func _on_time_changed() -> void:
+	current_time.text = TimeManager.get_current_time()
+
+
 
 # 按钮点击
 func _on_left_button_pressed() -> void:

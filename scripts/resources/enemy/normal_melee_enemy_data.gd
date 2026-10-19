@@ -97,8 +97,8 @@ extends EnemyData
 # ==============================
 
 ## 敌人死亡后的材料掉落表
-## 名字 + 掉落概率
-@export var material_drop_table: Dictionary[String,float]
+## 材料数组，应该只有可以掉落的普通材料，然后区域系统分配一个变异几率
+@export var material_drop_table: Array[MaterialData]
 
 ## 返回伤害抗性
 func return_damage_resistances() -> Dictionary:

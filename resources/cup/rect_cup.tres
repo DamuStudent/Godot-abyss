@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CupResource" format=3 uid="uid://mkwbs35tj66i"]
+
+[ext_resource type="Script" uid="uid://dnk3js4dhpb5a" path="res://scripts/resources/drink_crafting/cup_resource.gd" id="1_gqk31"]
+[ext_resource type="Texture2D" uid="uid://6ttls2lllgq3" path="res://assets/art/drink_crafting/cup/cup_inside.png" id="1_ow3r4"]
+[ext_resource type="Texture2D" uid="uid://c1db5lrldq46e" path="res://assets/art/drink_crafting/cup/cup_wall.png" id="2_8aeuw"]
+
+[resource]
+script = ExtResource("1_gqk31")
+name = "新手杯"
+capacity = 1000.0
+magic_tolerance = 10.0
+outline = PackedVector2Array(6, 6, 6, 310, 210, 310, 210, 6)
+cup_wall_sprite = ExtResource("2_8aeuw")
+cup_inside_sprite = ExtResource("1_ow3r4")
+metadata/_custom_type_script = "uid://dnk3js4dhpb5a"

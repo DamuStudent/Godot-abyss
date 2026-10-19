@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c6162jq4vdcac"]
+
+[ext_resource type="Script" uid="uid://d2bhptxoj3bhi" path="res://scripts/region/gathering/target_arrow.gd" id="1_mbdhv"]
+[ext_resource type="Texture2D" uid="uid://b0w7sve7txqd0" path="res://assets/art/region/gathering/arrow.png" id="2_kiklh"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ienak"]
+atlas = ExtResource("2_kiklh")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0q8b"]
+atlas = ExtResource("2_kiklh")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wxsx4"]
+atlas = ExtResource("2_kiklh")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rfo3r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ienak")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0q8b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wxsx4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[node name="TargetArrow" type="CanvasLayer" unique_id=769732638]
+script = ExtResource("1_mbdhv")
+
+[node name="Arrow" type="AnimatedSprite2D" parent="." unique_id=1725127983]
+sprite_frames = SubResource("SpriteFrames_rfo3r")
+autoplay = "default"
+frame_progress = 0.5350549

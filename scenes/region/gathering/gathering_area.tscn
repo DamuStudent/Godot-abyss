@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlf2yvg4n305a"]
+
+[ext_resource type="Script" uid="uid://bu2g7uwf7xwcr" path="res://scripts/region/gathering/gathering_scenes.gd" id="1_gshwm"]
+
+[node name="GatheringArea" type="Node2D" unique_id=528916887]
+script = ExtResource("1_gshwm")

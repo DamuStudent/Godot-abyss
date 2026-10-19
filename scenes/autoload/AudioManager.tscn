@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b4jw6sbn0e1ta"]
+
+[ext_resource type="Script" uid="uid://sl8bh05qr1oe" path="res://scripts/autoload/AudioManager.gd" id="1_g438q"]
+
+[node name="AudioManager" type="Node" unique_id=562992211]
+script = ExtResource("1_g438q")
+
+[node name="BGM" type="AudioStreamPlayer2D" parent="." unique_id=302863477]
+
+[node name="BGMNext" type="AudioStreamPlayer2D" parent="." unique_id=677131593]
+
+[node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=2077722129]
+
+[node name="UI" type="AudioStreamPlayer2D" parent="." unique_id=1291619349]

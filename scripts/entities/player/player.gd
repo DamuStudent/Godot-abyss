@@ -53,8 +53,8 @@ const LEFTRADIUS: float = 47			# 半径
 const RIGHTRADIUS: float = 45
 
 # 找到的敌人数组
-var enemies_in_range: Array[CharacterBody2D] = []  # 存储检测到的敌人
-var nearest_enemy: CharacterBody2D = null  # 最近的敌人
+var enemies_in_range: Array = []  # 存储检测到的敌人
+var nearest_enemy = null  # 最近的敌人
 
 # 攻击相关变量
 var weapon_instance: Weapon
@@ -111,6 +111,8 @@ func _ready() -> void:
 	find_enemy_timer.start()
 	find_enemy.body_entered.connect(_on_enemy_entered)
 	find_enemy.body_exited.connect(_on_enemy_exited)
+	find_enemy.area_entered.connect(_on_enemy_entered)
+	find_enemy.area_exited.connect(_on_enemy_exited)
 	#pass
 	
 ## 设置玩家模式
@@ -123,14 +125,14 @@ func set_mode(new_mode:Mode) -> void:
 			can_find_enemies = true
 			set_process(true)
 			set_physics_process(true)
-			set_camera_enabled(true)
+			#set_camera_enabled(true) 玩家相机已废弃
 
 		Mode.PREVIEW:
 			can_move = false
 			can_find_enemies = false
 			#set_process_input(false)
 			#set_physics_process(false)
-			set_camera_enabled(false)
+			#set_camera_enabled(false)
 		#
 		#Mode.NOWEAPON:
 			#can_move = true
@@ -491,14 +493,14 @@ func idle(delta: float) -> void:
 
 
 ## 方法8： 敌人进入检测范围
-func _on_enemy_entered(body: Node):
-	#print("有东西进入检测范围")
-	if body.is_in_group("enemy"):  # 确保是敌人
+func _on_enemy_entered(body):
+	#print(body.name)
+	if body.is_in_group("enemy") or body.is_in_group("gathering"):  # 确保是敌人
 		enemies_in_range.append(body)
 		_update_nearest_enemy()  # 立即更新最近敌人（可选）
 
 ## 方法9： 敌人离开检测范围
-func _on_enemy_exited(body: Node):
+func _on_enemy_exited(body):
 	if body in enemies_in_range:
 		enemies_in_range.erase(body)
 		_update_nearest_enemy()  # 立即更新最近敌人（可选）
@@ -591,7 +593,3 @@ func update_left_hand_rotation(delta: float):
 	# 计算圆上的新位置（直接应用角度）
 	var offset = Vector2.from_angle(current_angle) * radius
 	左手目标.global_position = left_arm_center + offset
-
-
-func set_camera_enabled(enabled: bool):
-	$Camera2D.enabled = enabled

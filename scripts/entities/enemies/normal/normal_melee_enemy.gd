@@ -1,6 +1,9 @@
 ## 普通 近战 敌人
 extends CharacterBody2D
 
+signal enemy_die
+
+
 @onready var floating_text_scene: PackedScene = preload("res://scenes/ui/floating_damage_text.tscn")
 
 @onready var collision_shape: CollisionShape2D = $CollisionShape
@@ -54,8 +57,8 @@ func _ready() -> void:
 	hit_box.monitoring = false
 	player = get_tree().get_first_node_in_group("player")
 	animation.sprite_frames = enemy_data.sprite_frames
-	animation.animation = enemy_data.default_animation
-	animation.play("move")
+	#animation.animation = enemy_data.default_animation
+	animation.play(enemy_data.default_animation)
 	# 初始化碰撞
 	init_collision()
 	# 初始化移动速度
@@ -64,6 +67,7 @@ func _ready() -> void:
 	#animation.animation_finished.connect(_on_animation_finished)
 	current_hp = enemy_data.max_hp
 	animation.animation_finished.connect(_on_animation_finished)
+
 
 func _physics_process(delta: float) -> void:
 	update_state(delta)
@@ -90,13 +94,13 @@ func init_collision() -> void:
 	hurt_shape.radius = enemy_data.hurt_boxes.x
 	hurt_shape.height = enemy_data.hurt_boxes.y
 
-
-
 func _on_animation_finished():
 	if animation.animation == &"die":
 		queue_free()
+		return
 	elif animation.animation == &"attack":
-		current_state = EnemyState.MOVE
+		change_state(EnemyState.MOVE)
+		#current_state = EnemyState.MOVE
 
 ## 状态机更新
 func update_state(delta:float) -> void:
@@ -118,7 +122,6 @@ func update_state(delta:float) -> void:
 
 # 移动状态
 func move_state(delta:float) -> void:
-	animation.play("move")
 	
 	# 寻敌
 	enemy_chase_component._reacquire_target()
@@ -144,10 +147,8 @@ func attack_state() -> void:
 
 # 死亡状态
 func dead_state() -> void:
-
-	# 死亡后停止移动
-	animation.play("die")
 	pass
+	# 死亡后停止移动
 
 # 状态切换
 func change_state(new_state: EnemyState) -> void:
@@ -159,12 +160,16 @@ func change_state(new_state: EnemyState) -> void:
 	current_state = new_state
 	
 	match new_state:
+		EnemyState.MOVE:
+			animation.play("move")
 		EnemyState.ATTACK:
 			animation.play("attack")
 			attack_hit_start()
+		EnemyState.DEAD:
+			animation.play("die")
+			DropManager.generate_drop(enemy_data_dic)
 
 func attack_hit_start() -> void:
-	animation.play("attack")
 	hit_targets.clear()
 	await get_tree().create_timer(enemy_data.attack_await).timeout
 	hit_box.monitoring = true
@@ -180,7 +185,7 @@ func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area.is_in_group("player_hurtbox"):
 		hit_targets.append(area)
 		attack_target(area)
-		hit_box.monitoring = false
+		hit_box.set_deferred("monitoring", false)
 		
 func attack_target(hurt_box: Area2D) -> void:
 	var damage_profile = enemy_data_dic.get("damage_profile",{"physical":1.0})

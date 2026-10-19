@@ -6,7 +6,7 @@ class_name Weapon
 @onready var weapon_id: int = 0
 @onready var weapon_img: Sprite2D = $Weapon_Img
 @onready var attack_timer: Timer = $AttackTimer
-@onready var collision_shape_2d: CollisionShape2D = $Melee_1/CollisionShape2D
+#@onready var collision_shape_2d: CollisionShape2D = $Melee_1/CollisionShape2D
 
 # 测试剑气
 const SlashScene = preload("res://scenes/weapon/weapon_effect/weapon_effect_test.tscn")

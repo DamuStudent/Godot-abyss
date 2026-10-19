@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="NormalMeleeEnemyData" format=3 uid="uid://dwfwhvsuge7kh"]
 
 [ext_resource type="Script" uid="uid://dwxvhliwvi1g1" path="res://scripts/resources/enemy/normal_melee_enemy_data.gd" id="1_hxei5"]
+[ext_resource type="Script" uid="uid://wqioild0rc7q" path="res://scripts/resources/material/material_data.gd" id="1_kl4in"]
+[ext_resource type="Resource" uid="uid://c653yaygh7jew" path="res://resources/material/slime_mucus.tres" id="2_ay7tq"]
 [ext_resource type="Texture2D" uid="uid://c3muslxipcai4" path="res://assets/art/enemies/史莱姆/史莱姆.png" id="2_h8ta8"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vvac3"]
@@ -143,4 +145,5 @@ damage_profile = Dictionary[String, float]({
 "physical": 1.0
 })
 attack_await = 0.375
+material_drop_table = Array[ExtResource("1_kl4in")]([ExtResource("2_ay7tq")])
 metadata/_custom_type_script = "uid://dwxvhliwvi1g1"

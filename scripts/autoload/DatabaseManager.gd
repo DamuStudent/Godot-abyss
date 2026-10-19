@@ -21,7 +21,7 @@ func test() ->void:
 
 
 ## =========================
-## 初始化
+## 初始化区
 ## =========================
 
 
@@ -141,7 +141,7 @@ func _init_basic_weapon() -> void:
 ## 区域 运行数据初始化
 func _init_basic_region() -> void:
 	var region = preload("res://resources/region/RotgrassPlains/region_001.tres")
-	var result = database.select_rows("regionState","region_id = %s" % region.region_id,["*"])
+	var result = database.select_rows("regionState","region_id = \"%s\"" % region.region_id,["*"])
 	if result.is_empty():
 		var data = {
 			"region_id": region.region_id,
@@ -156,12 +156,65 @@ func _init_basic_region() -> void:
 			print("DatabaseManager:", region.region_name, "初始化成功")
 		else:
 			print(database.error_message)
+
+## 游戏时间 初始化
+func _init_basic_game_time() -> void:
+	var sql = "SELECT * FROM gameTime"
+	var result = database.query(sql)
 	
+	if !database.query_result:
+		var data = {
+			"id": 1,
+			"day": 1,
+			"game_minutes": 0.0
+		}
+		var success = database.insert_row("gameTime",data)
+
+		if success:
+			print("DatabaseManager: 初始化游戏时间成功")
+		else:
+			print(database.error_message)
+
+
+
+
+
+
+## =========================
+## 游戏时间区
+## =========================
+	
+func save_game_time(day:int,game_minutes) -> void:
+	# 保存游戏时间
+	var sql := """
+		UPDATE gameTime
+		SET day = ?, game_minutes = ?
+		WHERE id = 1
+	"""
+
+	var success = database.query_with_bindings(sql, [day, game_minutes])
+	
+	if success:
+		print("DatabaseManager: 保存当前游戏时间成功")
+	else:
+		print(database.error_message)
+	
+func select_game_time() -> Array:
+	var sql:= """
+		SELECT * FROM gameTime
+	"""
+	var success = database.query(sql)
+	if success:
+		print("DatabaseManager: 获取当前游戏时间成功")
+		return database.query_result
+	else:
+		print(database.error_message)
+		return []
 	
 	
 
 ## =========================
-## 区域
+## 区域区
 ## =========================
 
 func get_regionState_byId(region_id:String):
@@ -184,7 +237,7 @@ func get_regionState_byId(region_id:String):
 
 
 ## =========================
-## 武器
+## 武器区
 ## =========================
 
 
@@ -294,7 +347,7 @@ func select_weapons_table(rarity:int,canDrop:String = "") -> Array:
 
 
 ## =========================
-## 防具
+## 防具区
 ## =========================
 
 
@@ -481,26 +534,6 @@ func select_armors_table(rarity:int,canDrop:String = "") -> Array:
 func insert_playerArmors_table(armor_data:Dictionary) -> void:
 	if !armor_data:
 		return
-		
-	#print("DatabaseManager:获取的武器数据\n",weapon_data)
-	 #伪造数据：
-	#var data = {
-		#"weapon_level": weapon_data.weapon_level,  # 武器等级（整数）
-		#"weapon_name": weapon_data.weapon_name,
-		#"weapon_type": weapon_data.weapon_type,
-		#"weapon_school": weapon_data.weapon_school,
-		#"weapon_rarity": weapon_data.weapon_rarity,
-		#"weapon_animation": weapon_data.weapon_animation,
-		#"weapon_special_effect": weapon_data.weapon_special_effect,
-		#"weapon_special_effect_text": weapon_data.weapon_special_effect_text,  # 特殊效果描述（文本）
-		#"weapon_calculate_final_damage": weapon_data.weapon_calculate_final_damage,  # 伤害表达式（文本，如 "attack_power * 1.5"）
-		#"weapon_calculate_final_damage_text": weapon_data.weapon_calculate_final_damage_text,  # 伤害表达式描述（文本）
-		#"weapon_img": null,  # 图片（BLOB，开发阶段设为 null）
-		#"weapon_attack_speed": 0.8,  # 攻击速度（REAL，浮点数）
-		#"weapon_attack_power": 25.5,  # 基础伤害（REAL，浮点数）
-		#}
-	#var success = database.insert_row("playerWeapons", data)
-	#print(success)
 	var success = database.insert_row("playerArmors", armor_data)
 	if success:
 		print("DatabaseManager:为玩家防具表插入数据成功")
@@ -536,3 +569,62 @@ func get_playerArmors_count() -> int:
 		return 0
 
 	return database.query_result[0]["total"]
+
+
+## =========================
+## 材料区
+## =========================
+
+## 根据 material_name 与 freshness_stage 添加一条新的实例记录或者修改现有的记录
+## 材料名
+## 添加的总数
+## freshness_stage 从 1-5 代表从非常新鲜到非常不新鲜，数字越大越不新鲜，默认最新鲜
+func add_or_update_playerMaterials(material_name:String,add_amount:int,freshness_stage:int = 1,variant:String = ""):
+	## 首先判断 playerMaterials 表里有没有新鲜度一致，名字一致的记录
+	var sql := """
+	SELECT * 
+	FROM playerMaterials 
+	WHERE material_name = ? 
+	AND freshness_stage = ? 
+	AND variant = ?; 
+	"""
+	var bindings = [material_name,freshness_stage,variant]
+	var success = database.query_with_bindings(sql,bindings)
+	if !success:
+		print(database.error_message)
+	## 如果有该新鲜度阶段的相同材料，则修改材料amount记录
+	if database.query_result != []:
+		update_playerMaterials_table(material_name,add_amount,freshness_stage,variant)
+	## 如果没有该新鲜度阶段的相同材料，则添加新材料记录
+	else:
+		insert_playerMaterials_table(material_name,add_amount,freshness_stage,variant)
+	
+
+## 为玩家材料表插入数据
+func insert_playerMaterials_table(material_name:String,add_amount:int,freshness_stage:int = 1,variant:String = ""):
+	var data = {
+		"material_name":material_name,
+		"amount":add_amount,
+		"freshness_stage":freshness_stage,
+		"variant":variant,
+	}
+	var success = database.insert_row("playerMaterials", data)
+	if success:
+		print("DatabaseManager:为玩家材料表插入数据成功")
+	else:
+		print(database.error_message)
+
+
+## 根据材料名和新鲜度修改玩家材料表 amount 数据
+func update_playerMaterials_table(material_name:String,add_amount:int,freshness_stage:int = 1,variant:String = ""):
+	var sql = """
+	UPDATE playerMaterials 
+	SET amount = amount + ? 
+	WHERE material_name = ? 
+	AND freshness_stage = ? 
+	AND variant = ?; 
+	"""
+	var bindings = [add_amount,material_name,freshness_stage,variant]
+	var success = database.query_with_bindings(sql,bindings)
+	if !success:
+		print(database.error_message)

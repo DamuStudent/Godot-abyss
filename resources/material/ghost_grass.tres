@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://cclpagtm84uo1"]
+
+[ext_resource type="Script" uid="uid://ktwrwrdgfglt" path="res://scripts/resources/material/freshness_stage.gd" id="1_yxfd6"]
+[ext_resource type="Script" uid="uid://wqioild0rc7q" path="res://scripts/resources/material/material_data.gd" id="2_vx3od"]
+[ext_resource type="Texture2D" uid="uid://dc5jx2wsrj6li" path="res://assets/art/material/ghost_grass/ghost_grass.png" id="3_vx3od"]
+
+[sub_resource type="Resource" id="Resource_aym1i"]
+script = ExtResource("1_yxfd6")
+attributes = Dictionary[String, float]({
+"活性": 2.0,
+"香味": 2.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_8y306"]
+script = ExtResource("1_yxfd6")
+attributes = Dictionary[String, float]({
+"活性": 1.0,
+"香味": 2.0,
+"魔力": 1.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_f51eu"]
+script = ExtResource("1_yxfd6")
+attributes = Dictionary[String, float]({
+"香味": 1.0,
+"魔力": 2.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_fev3m"]
+script = ExtResource("1_yxfd6")
+attributes = Dictionary[String, float]({
+"活性": 3.0,
+"香味": 3.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_wa20q"]
+script = ExtResource("1_yxfd6")
+attributes = Dictionary[String, float]({
+"香味": 1.0,
+"魔力": 3.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[resource]
+script = ExtResource("2_vx3od")
+material_id = "ghost_grass"
+material_name = "幽光草"
+description = "生长于腐草平原的奇异植物
+采摘时光芒会迅速黯淡，新鲜时带有淡淡清幽的香气，放置过久后会沉淀魔力"
+tags = Array[String](["固体", "基底"])
+hidden_tags = Array[String](["搅拌"])
+density = 0.3
+is_solid = true
+sprite_1_1 = ExtResource("3_vx3od")
+sprite_1_2 = ExtResource("3_vx3od")
+sprite_1_3 = ExtResource("3_vx3od")
+sprite_1_4 = ExtResource("3_vx3od")
+sprite_1_5 = ExtResource("3_vx3od")
+very_fresh = SubResource("Resource_fev3m")
+fresh = SubResource("Resource_aym1i")
+normal = SubResource("Resource_8y306")
+not_fresh = SubResource("Resource_f51eu")
+very_not_fresh = SubResource("Resource_wa20q")
+metadata/_custom_type_script = "uid://wqioild0rc7q"

@@ -19,6 +19,7 @@ radius = 112.0
 height = 224.0
 
 [node name="NormalMeleeEnemy" type="CharacterBody2D" unique_id=698792483]
+z_index = 1
 script = ExtResource("1_f7g32")
 
 [node name="EnemyChaseComponent" parent="." unique_id=522958544 instance=ExtResource("2_iixx6")]

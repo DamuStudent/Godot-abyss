@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://djwqnokltih8q"]
+
+[ext_resource type="Script" uid="uid://dv5csbnwa4uij" path="res://scripts/drink_crafting/drink_crafting.gd" id="1_root"]
+[ext_resource type="PackedScene" uid="uid://5k46lnyxp0xn" path="res://scenes/drink_crafting/cup.tscn" id="2_cup"]
+
+[node name="DrinkCrafting" type="Node2D" unique_id=1944735234]
+script = ExtResource("1_root")
+
+[node name="Cup" parent="." unique_id=1016364733 instance=ExtResource("2_cup")]
+position = Vector2(745, 313)

@@ -35,6 +35,10 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	var enemy
 	if area.is_in_group("enemy_hurtbox"):
 		enemy = area.get_parent().get_parent()
+	elif area.is_in_group("gathering_hurtbox"):
+		enemy = area.get_parent().get_parent()
+		enemy.take_damage()
+		return
 	else:
 		print("攻击box检测这并不是可攻击的对象，确定这是你想要的？")
 		return
@@ -46,3 +50,4 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 	)
 
 	enemy.take_damage(damage_packet)
+	return

@@ -25,6 +25,8 @@ DamageManager="*uid://dmxj8no1kpc8e"
 ItemManager="*uid://djvwr2nlg6kgc"
 ArmorManager="*uid://b45gjmit0f54p"
 GameManager="*uid://dusdeocq0lpkq"
+TimeManager="*uid://b7lp7mcdly2cp"
+AudioManager="*uid://b4jw6sbn0e1ta"
 
 [display]
 
@@ -74,6 +76,8 @@ down={
 2d_physics/layer_4="enemy_hitbox"
 2d_physics/layer_5="enemy_hurtbox"
 2d_physics/layer_6="player"
+2d_physics/layer_7="gathering"
+2d_physics/layer_8="gathering_hurtbox"
 
 [physics]
 

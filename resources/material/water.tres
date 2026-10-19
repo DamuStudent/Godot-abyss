@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://n2fchwm8exdg"]
+
+[ext_resource type="Script" uid="uid://wqioild0rc7q" path="res://scripts/resources/material/material_data.gd" id="1_52516"]
+[ext_resource type="Script" uid="uid://ktwrwrdgfglt" path="res://scripts/resources/material/freshness_stage.gd" id="1_q0pa6"]
+
+[sub_resource type="Resource" id="Resource_5eleu"]
+script = ExtResource("1_q0pa6")
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_bmrt5"]
+script = ExtResource("1_q0pa6")
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_vtpoq"]
+script = ExtResource("1_q0pa6")
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_7q8g6"]
+script = ExtResource("1_q0pa6")
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_57ryf"]
+script = ExtResource("1_q0pa6")
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[resource]
+script = ExtResource("1_52516")
+material_id = "water"
+material_name = "水"
+description = "就是普通的水啦"
+tags = Array[String](["液体"])
+color_1 = Color(0.3, 0.6, 0.9, 0.9)
+color_2 = Color(0.3, 0.6, 0.9, 0.9)
+color_3 = Color(0.3, 0.6, 0.9, 0.9)
+color_4 = Color(0.3, 0.6, 0.9, 0.9)
+color_5 = Color(0.3, 0.6, 0.9, 0.9)
+very_fresh = SubResource("Resource_7q8g6")
+fresh = SubResource("Resource_5eleu")
+normal = SubResource("Resource_bmrt5")
+not_fresh = SubResource("Resource_vtpoq")
+very_not_fresh = SubResource("Resource_57ryf")
+metadata/_custom_type_script = "uid://wqioild0rc7q"

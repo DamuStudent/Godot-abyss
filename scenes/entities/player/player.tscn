@@ -424,6 +424,7 @@ radius = 2634.082
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=138795272]
 z_index = 1
 collision_layer = 32
+collision_mask = 65
 script = ExtResource("1_j0oqr")
 
 [node name="StatusEffectComponent" parent="." unique_id=309627511 instance=ExtResource("2_xy2vv")]
@@ -643,6 +644,7 @@ shape = SubResource("CapsuleShape2D_t25x5")
 
 [node name="FindEnemy" type="Area2D" parent="." unique_id=842193810]
 collision_layer = 0
+collision_mask = 65
 metadata/_edit_lock_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FindEnemy" unique_id=413103510]
@@ -651,7 +653,3 @@ debug_color = Color(0, 0.6, 0.69803923, 0.03137255)
 metadata/_edit_lock_ = true
 
 [node name="FindEnemyTimer" type="Timer" parent="." unique_id=507803019]
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=536020586]
-position = Vector2(0, -128)
-metadata/_edit_lock_ = true

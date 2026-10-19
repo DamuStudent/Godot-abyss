@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CupResource" format=3 uid="uid://dprkmm65lf8w5"]
+
+[ext_resource type="Script" uid="uid://dnk3js4dhpb5a" path="res://scripts/resources/drink_crafting/cup_resource.gd" id="1_gqk31"]
+
+[resource]
+script = ExtResource("1_gqk31")
+name = "圆形杯"
+capacity = 900.0
+magic_tolerance = 9.0
+outline = PackedVector2Array(0, 0, 0, 100, 3.407, 125.882, 13.397, 150, 29.289, 170.711, 50, 186.603, 74.118, 196.593, 100, 200, 125.882, 196.593, 150, 186.603, 170.711, 170.711, 186.603, 150, 196.593, 125.882, 200, 100, 200, 0)
+metadata/_custom_type_script = "uid://dnk3js4dhpb5a"

@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3 uid="uid://c653yaygh7jew"]
+
+[ext_resource type="Script" uid="uid://ktwrwrdgfglt" path="res://scripts/resources/material/freshness_stage.gd" id="1_ehsgi"]
+[ext_resource type="Script" uid="uid://wqioild0rc7q" path="res://scripts/resources/material/material_data.gd" id="2_b3meu"]
+
+[sub_resource type="Resource" id="Resource_3f4r5"]
+script = ExtResource("1_ehsgi")
+attributes = Dictionary[String, float]({
+"活性": 1.0,
+"臭味": 1.0,
+"酸味": 1.0,
+"魔力": 3.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_ih1ij"]
+script = ExtResource("1_ehsgi")
+attributes = Dictionary[String, float]({
+"香味": 1.0,
+"魔力": 1.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_hjdym"]
+script = ExtResource("1_ehsgi")
+attributes = Dictionary[String, float]({
+"甜味": 1.0,
+"香味": 2.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_jx5dq"]
+script = ExtResource("1_ehsgi")
+attributes = Dictionary[String, float]({
+"活性": 3.0,
+"臭味": 2.0,
+"酸味": 2.0,
+"魔力": 4.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[sub_resource type="Resource" id="Resource_y4ymr"]
+script = ExtResource("1_ehsgi")
+attributes = Dictionary[String, float]({
+"甜味": 3.0,
+"香味": 4.0
+})
+metadata/_custom_type_script = "uid://ktwrwrdgfglt"
+
+[resource]
+script = ExtResource("2_b3meu")
+material_id = "slime_mucus"
+material_name = "史莱姆粘液"
+description = "由史莱姆核心析出的黏稠液体，具有轻微的弹性与黏性
+味道有点微酸的臭，同时也具有少量的魔力，也许放置一段时间会对人类的味蕾更友好一点？"
+unit_amount = 200
+tags = Array[String](["液体", "基底"])
+hidden_tags = Array[String](["易溶1", "搅拌1"])
+density = 1.2
+color_1 = Color(0.55, 0.85, 0.35, 0.9)
+color_2 = Color(0.55, 0.85, 0.35, 0.9)
+color_3 = Color(0.55, 0.85, 0.35, 0.9)
+color_4 = Color(0.55, 0.85, 0.35, 0.9)
+color_5 = Color(0.55, 0.85, 0.35, 0.9)
+very_fresh = SubResource("Resource_jx5dq")
+fresh = SubResource("Resource_3f4r5")
+normal = SubResource("Resource_ih1ij")
+not_fresh = SubResource("Resource_hjdym")
+very_not_fresh = SubResource("Resource_y4ymr")
+metadata/_custom_type_script = "uid://wqioild0rc7q"

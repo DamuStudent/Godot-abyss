@@ -212,6 +212,7 @@ color = Color(1, 1, 0.3882353, 1)
 energy = 1.09
 range_item_cull_mask = 2
 texture = ExtResource("5_t17c3")
+metadata/_edit_lock_ = true
 
 [node name="室内光" type="PointLight2D" parent="MainBackground/Shop" unique_id=2139628052]
 light_mask = 2
@@ -222,6 +223,7 @@ color = Color(1, 1, 0.3882353, 1)
 energy = 2.48
 range_item_cull_mask = 4
 texture = ExtResource("6_5rlaa")
+metadata/_edit_lock_ = true
 
 [node name="特效" type="PointLight2D" parent="MainBackground/Shop" unique_id=676139012]
 position = Vector2(1916.3717, 1075.8228)
@@ -230,6 +232,7 @@ scale = Vector2(8.956135, 7.7789173)
 color = Color(0.77898335, 0, 0.20902273, 1)
 energy = 4.0
 texture = ExtResource("11_ujhpr")
+metadata/_edit_lock_ = true
 
 [node name="Effects" type="Node2D" parent="MainBackground" unique_id=537783718]
 position = Vector2(960, 540)
@@ -291,6 +294,16 @@ offset_right = 1998.0
 offset_bottom = 1132.0
 color = Color(0, 0, 0, 0.3019608)
 
+[node name="CurrentTime" type="Label" parent="UI/MainUI" unique_id=1446150938]
+layout_mode = 0
+offset_left = 1720.0
+offset_top = 10.0
+offset_right = 1893.0
+offset_bottom = 98.0
+theme_override_fonts/font = ExtResource("17_5rlaa")
+theme_override_font_sizes/font_size = 64
+text = "00:00"
+
 [node name="LeftButton" type="Button" parent="UI/MainUI" unique_id=1642809411]
 layout_mode = 0
 offset_top = 540.0
@@ -348,10 +361,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -210.0
-offset_top = -540.0
-offset_right = 210.0
-offset_bottom = 540.0
+offset_left = -187.0
+offset_top = -515.0
+offset_right = 233.0
+offset_bottom = 565.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -410,21 +423,17 @@ offset = Vector2(300, 0)
 
 [node name="UpButton" type="Control" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer" unique_id=1967555043]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -253.0
-offset_right = 82.000275
-offset_bottom = -172.99933
+offset_left = -210.0
+offset_right = 210.0
+offset_bottom = 450.0
 grow_horizontal = 2
-grow_vertical = 2
 
 [node name="UpAnimation" type="AnimatedSprite2D" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer/UpButton" unique_id=2113444586]
 modulate = Color(1, 1, 1, 0.6313726)
-position = Vector2(58, 18)
+position = Vector2(233, 334)
 sprite_frames = SubResource("SpriteFrames_48r2t")
 autoplay = "default"
 frame_progress = 0.3352047
@@ -436,16 +445,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = 210.0
-offset_right = 82.000275
-offset_bottom = 290.00067
+offset_left = -187.0
+offset_top = 140.0
+offset_right = 233.0
+offset_bottom = 565.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="DownAnimation" type="AnimatedSprite2D" parent="UI/MainUI/LeftSideMenu/LeftMenuContainer/DownButton" unique_id=262128444]
 modulate = Color(1, 1, 1, 0.6313726)
-position = Vector2(58, 63)
+position = Vector2(210, 114)
 rotation = 3.1415925
 sprite_frames = SubResource("SpriteFrames_48r2t")
 autoplay = "default"

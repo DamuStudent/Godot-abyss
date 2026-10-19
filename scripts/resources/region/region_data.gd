@@ -28,7 +28,7 @@ extends Resource
 
 @export_category("池")
 ## 区域基础材料池
-@export var material_pool: Array[MaterialData] = []
+@export var gathering_pool: Array[GatheringData] = []
 ## 区域怪物池
 @export var enemy_pool: Array[EnemyData] = []
 ## 区域生态状态池

@@ -5,8 +5,8 @@
 [ext_resource type="Script" uid="uid://dyr8s6kcyu1x5" path="res://scripts/resources/region/ecology_state.gd" id="3_r35uf"]
 [ext_resource type="Resource" uid="uid://bx0dsjyxjw300" path="res://resources/ecology/ecology_001.tres" id="4_dvicr"]
 [ext_resource type="Resource" uid="uid://dwfwhvsuge7kh" path="res://resources/enemy/normal_melee_enemy/slime.tres" id="5_ftclr"]
-[ext_resource type="Script" uid="uid://wqioild0rc7q" path="res://scripts/resources/material/material_data.gd" id="6_7dt0w"]
-[ext_resource type="Resource" uid="uid://cclpagtm84uo1" path="res://resources/material/幽光草.tres" id="7_60kpn"]
+[ext_resource type="Script" uid="uid://diwcpbk8ib6ho" path="res://scripts/resources/region/gathering/gathering_data.gd" id="6_epqfr"]
+[ext_resource type="Resource" uid="uid://74r26fs1wd07" path="res://resources/region/Gathering/ghost_grass.tres" id="7_tkqy5"]
 [ext_resource type="Script" uid="uid://dbmvkc0wj45vi" path="res://scripts/resources/region/region_data.gd" id="8_v17kk"]
 
 [resource]
@@ -15,7 +15,7 @@ region_name = "幽光草甸"
 region_id = "001"
 description = "地表松软，遍布浅洼积水，夜间会散发朦胧荧光，可采集幽光草。
 小心些，这里有相当多的史莱姆生活。"
-material_pool = Array[ExtResource("6_7dt0w")]([ExtResource("7_60kpn")])
+gathering_pool = Array[ExtResource("6_epqfr")]([ExtResource("7_tkqy5")])
 enemy_pool = Array[ExtResource("2_86o6t")]([ExtResource("5_ftclr")])
 ecology_state_pool = Array[ExtResource("3_r35uf")]([ExtResource("4_dvicr")])
 activity_rule = ExtResource("1_g1y15")

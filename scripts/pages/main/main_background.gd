@@ -37,7 +37,7 @@ func _on_button_2_pressed() -> void:
 	region_select_page.enter_region.connect(_on_enter_region)
 
 
-func _on_enter_region(final_pr:Dictionary,big_region_id:String,region_id:String) -> void:
+func _on_enter_region(final_pr:Dictionary,big_region_id:String,region_id:String,gathering_data:GatheringData) -> void:
 	for child in canvas_layer.get_children():
 		child.queue_free()
 	ui.visible = false
@@ -49,7 +49,7 @@ func _on_enter_region(final_pr:Dictionary,big_region_id:String,region_id:String)
 		player,
 		"global_position",
 		player.global_position + Vector2(0, 250),
-		1
+		1.5
 	)
 	await tween.finished
 	create_ragdoll()
@@ -79,7 +79,7 @@ func _on_enter_region(final_pr:Dictionary,big_region_id:String,region_id:String)
 	
 	await get_tree().create_timer(1.0).timeout ## 转场
 	
-	SceneManager.goto_region(final_pr,big_region_id,region_id)
+	SceneManager.goto_region(final_pr,big_region_id,region_id,gathering_data)
 	
 	
 ## 创造布娃娃

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://5k46lnyxp0xn"]
+
+[ext_resource type="Script" uid="uid://peeqmmbgrg8p" path="res://scripts/drink_crafting/cup/cup.gd" id="1_cup"]
+[ext_resource type="Script" uid="uid://ddymdixque2lg" path="res://scripts/drink_crafting/cup/cup_inside_view.gd" id="2_inside"]
+[ext_resource type="Script" uid="uid://bdh52dy5abesv" path="res://scripts/drink_crafting/cup/simulation/cup_simulation.gd" id="3_sim"]
+[ext_resource type="Script" uid="uid://ejo7isbxubaa" path="res://scripts/drink_crafting/cup/simulation/liquid_particles.gd" id="4_particles"]
+[ext_resource type="Script" uid="uid://c7gp830rbaxox" path="res://scripts/drink_crafting/cup/simulation/liquid_renderer.gd" id="5_renderer"]
+[ext_resource type="Script" uid="uid://b86fbapjudp8t" path="res://scripts/drink_crafting/cup/simulation/stir_spoon.gd" id="6_spoon"]
+[ext_resource type="Script" uid="uid://b6n7u56wablhd" path="res://scripts/drink_crafting/cup/cup_wall_view.gd" id="7_wall"]
+
+[node name="Cup" type="Node2D" unique_id=931082971]
+scale = Vector2(2, 2)
+script = ExtResource("1_cup")
+
+[node name="CupInsideView" type="Control" parent="." unique_id=1894067328]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("2_inside")
+
+[node name="Sim" type="Node2D" parent="." unique_id=533042673]
+script = ExtResource("3_sim")
+
+[node name="Particles" type="Node2D" parent="Sim" unique_id=1985239219]
+script = ExtResource("4_particles")
+
+[node name="Renderer" type="Node2D" parent="Sim/Particles" unique_id=1078829134]
+script = ExtResource("5_renderer")
+
+[node name="Spoon" type="Node2D" parent="Sim" unique_id=84066682]
+script = ExtResource("6_spoon")
+
+[node name="CupWallView" type="Control" parent="." unique_id=806290354]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("7_wall")

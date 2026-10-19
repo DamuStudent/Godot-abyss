@@ -21,15 +21,16 @@ extends Control
 ## 材料采集区掉落概率倍率
 ## 怪物材料掉落概率
 ## 怪物材料掉落概率倍率
-## 
-##
+## 怪物装备掉落概率
+## 怪物装备掉落概率倍率
 ##
 
 
 signal enter_region(
 	final_pr: Dictionary,
 	big_region_id: String,
-	region_id: String
+	region_id: String,
+	gathering_data: GatheringData
 )
 
 @onready var button: Button = $ColorRect2/Button
@@ -45,10 +46,14 @@ var current_activity:int
 
 
 var region_data:RegionData
+var gathering_data:GatheringData = null
 ## 基础概率和倍率
 ## 最终修正值会改这个
 var base_probability_and_rate := {
+	"region_level": 1,
+	
 	"enemy_material_drop_probability": 0.01,		# 敌人材料掉落概率，1%每个
+	"enemy_equipment_drop_probability": 0.01,		# 敌人装备掉落概率，1%每个
 	"material_point_drop_probability": 0.05,		# 材料收集点材料实例掉落概率，5%每个
 	"enemy_spawn": 5.0,								# 敌人生成频率，5个/s
 	"enemy_power_base_rate": 1.0,					# 敌人强度，1.0表示100%，即强度不变
@@ -64,6 +69,9 @@ var final_probability_and_rate:Dictionary
 func _ready() -> void:
 	button.pressed.connect(goto_region)
 	button_2.pressed.connect(close_page)
+	## 掉落管理器连信号
+	
+	enter_region.connect(DropManager._on_enter_region)
 	
 	
 	
@@ -72,6 +80,8 @@ func open_page() -> void:
 		"01":
 			print("res://resources/region/RotgrassPlains/region_%s.tres" % region_id)
 			region_data = load("res://resources/region/RotgrassPlains/region_%s.tres" % region_id)
+			if not region_data.gathering_pool.is_empty():			# 有些区域是纯战斗区域
+				gathering_data = region_data.gathering_pool.pick_random()
 
 	init_pr()
 	pr_add(get_pr_by_activity())
@@ -175,6 +185,8 @@ func get_pr_by_ecology() -> ProbailityAndRate:
 	
 ## 关掉各种visiable，然后前往关卡
 func goto_region() -> void:
-	enter_region.emit(final_probability_and_rate,big_region_id,region_id)
+	## RegionSelectPage 连接该信号
+	enter_region.emit(final_probability_and_rate,big_region_id,region_id,gathering_data)
+
 	#SceneManager.goto_region(big_region_id,region_id)
 	

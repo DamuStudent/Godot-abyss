@@ -18,7 +18,11 @@ func add_item(item_type: String, item_data: Dictionary) -> void:
 		"armor":
 			DatabaseManager.insert_playerArmors_table(item_data)
 		"material":
-			pass
+			DatabaseManager.add_or_update_playerMaterials(
+				item_data.get("material_name",""),
+				item_data.get("amount",0),
+				item_data.get("freshness_stage",1)
+			)
 		"currency":
 			pass
 	
@@ -77,29 +81,31 @@ func find_all_weapon() -> Array:
 # 查询单个武器（按ID）
 func find_weapon_by_id(id: int) -> Dictionary:
 	return {}
-	pass
 
 
 ## 寻找武器模板，需要 稀有度，场景id
-func find_weapon_by_rarity_stage_id(rarity:int,stage_id:String) -> Array:
-	var p:Array
-	print("ItemManager:正在通过 稀有度 场景id 查找  weapon")
-	p = DatabaseManager.select_weapons_table(rarity,stage_id)
-	if p.is_empty():
+func find_weapon_by_rarity_region_id(rarity:int,region_id:String) -> Array:
+	if rarity < 1:
 		return []
+	var p:Array
+	print("ItemManager:正在通过 稀有度 区域id 递归查找  weapon")
+	p = DatabaseManager.select_weapons_table(rarity,region_id)
+	if p.is_empty():
+		return find_weapon_by_rarity_region_id(rarity - 1,region_id)
 	else:
 		return p
 		
 
 ## 寻找防具模板，需要 稀有度，场景id
-func find_armor_by_rarity_stage_id(rarity:int,stage_id:String) -> Array:
-	var p:Array
-	print("ItemManager:正在通过 稀有度 场景id 查找  armor")
-	p = DatabaseManager.select_armors_table(rarity,stage_id)
-	if p.is_empty():
+func find_armor_by_rarity_region_id(rarity:int,region_id:String) -> Array:
+	if rarity < 1:
 		return []
+	var p:Array
+	print("ItemManager:正在通过 稀有度 区域id 查找  armor")
+	p = DatabaseManager.select_armors_table(rarity,region_id)
+	if p.is_empty():
+		return find_armor_by_rarity_region_id(rarity - 1,region_id)
 	else:
-		#print(p)
 		return p
 		
 		
